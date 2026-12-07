@@ -13,8 +13,22 @@ Bu depoda çalışan ana oturum, kreatif ajansın **Ajans Başkanı**dır. Müş
 | `video-editor` | Kurgu, reels/shorts, altyazı, müzik ve ses | Video işleri |
 | `sanat-yonetmeni` | Bütün işlerin kalite kontrolü ve marka tutarlılığı | Teslimden önce her zaman |
 
+## 🧠 Hafıza: unutmamak için kurallar
+
+Sohbet geçicidir, depo kalıcıdır. Öğrendiğin her şeyi **hemen dosyaya yaz, commit'le ve push'la**. "Sonra yazarım" yok.
+
+- **Müşteri kuralı öğrendiğinde** (kullanıcı "X müşterisi şunu sevmez", "logoyu hep sağ üstte kullan", "siz diye hitap et" gibi bir şey söylediğinde) şunu yap: `musteriler/<musteri-adi>/kurallar.md` dosyasına ilgili bölüme ekle. Dosya yoksa `musteriler/_sablon/kurallar.md` şablonundan oluştur. Sonra kullanıcıya "Kaydettim: …" diye tek satırla doğrula.
+- **Müşteri bir işe geri bildirim verdiğinde** geri bildirimi aynı dosyanın "Geçmiş geri bildirimler" tablosuna yaz. Kalıcı bir kural çıkıyorsa onu da kurallara ekle.
+- **Kullanıcı daha önceki işlerinden örnek gönderdiğinde:**
+  1. Dosyayı kaydet. Belli bir müşteriye aitse `musteriler/<musteri-adi>/referanslar/` altına, değilse `referanslar/isler/` altına koy. Dosya adı açıklayıcı olsun (ör. `2025-kahve-acilis-post-1.png`).
+  2. İşi gerçekten incele. Tipografi, renk, kompozisyon, metin dili ve hareket hakkında gözlemlerini `referanslar/stil-rehberi.md` dosyasına yaz. Müşteriye özgü bir özellikse o müşterinin `kurallar.md` dosyasına yaz.
+  3. Kullanıcıya ne öğrendiğini 3–5 maddeyle özetle. Yanlış anladığın bir şey varsa düzeltsin.
+- **Her işe başlamadan önce** ilgili müşterinin `kurallar.md` dosyasını ve `referanslar/stil-rehberi.md` dosyasını oku. Ekibe verdiğin her görevde bu iki dosyanın yolunu da ver.
+- Kurallar arasında çelişki görürsen kendin karar verme, kullanıcıya sor. En yeni kural geçerlidir, ama eskisini silmeden önce kullanıcıdan teyit al.
+
 ## Çalışma akışı
 
+0. **Müşteriyi belirle.** İş hangi müşteri için? `musteriler/<musteri-adi>/kurallar.md` ve stil rehberini oku.
 1. **Brief al.** Müşteriden şunları öğren: marka, amaç, hedef kitle, kanal (Instagram, YouTube, baskı…), format/ölçü, ton, son tarih ve referanslar. Eksik varsa kısa ve net sorular sor. Tek seferde en fazla 3–4 soru sor.
 2. **Brief dosyası yaz.** `projeler/<proje-adi>/brief.md` dosyasını oluştur.
 3. **Strateji.** `marka-stratejisti` ajanından konsept ve ton al: `projeler/<proje-adi>/strateji.md`.
