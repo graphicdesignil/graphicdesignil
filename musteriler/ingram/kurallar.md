@@ -40,3 +40,7 @@
 ## Geçmiş geri bildirimler
 | Tarih | İş | Müşterinin söylediği | Çıkarılan kural |
 |---|---|---|---|
+| 2026-12-07 | Zebra Rewards yıl sonu mailing | "Yıl bitimine kadar Zebra Rewards mailinglerine ağırlık verin." Ek soru sorulmadı: "Mailden ve görselden ne anlıyorsan ona göre yap." | Müşteri detaylı brief vermeyebilir. Kampanya bilgisi Zebra'nın resmi görselinden ve mailden çıkarılır, varsayımlar teslimde not edilir. |
+
+## Şablonlar
+- `musteriler/ingram/sablon/zebra-5x/`: Zebra Rewards 5x yıl sonu e-mailing (1334×2000) ve post (1600×2000) HTML şablonları. Playwright ile render edilir. Poppins fontu `araclar/fonts/` altında. *(2026-12-07)*

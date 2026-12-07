@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ingram Micro × Zebra Rewards · 5x Puan · Sosyal medya postu 1600×2000 (4:5)</title>
+<link rel="stylesheet" href="../../../../araclar/fonts/poppins.css">
+<style>
+  /* Konsept A · "Yıl Sonu Çarpanı". Düzen referans post ile aynı aile (strateji bölüm 7). */
+  :root{ --ingram:#2376BC; --acik:#4DAEF8; --magenta:#FF40FC; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1600px;height:2000px;overflow:hidden;background:#fff}
+  body{font-family:'Poppins',sans-serif;position:relative;color:#fff;-webkit-font-smoothing:antialiased}
+  .abs{position:absolute}
+  img{display:block}
+
+  /* 1 · Logo şeridi (ölçü ve konum referanstan) */
+  #logolar{left:0;top:0;width:1600px;height:217px;background:#fff}
+  #ingram{left:124px;top:100px;width:382px}
+  #zebra{left:1182px;top:89px;width:333px}
+
+  /* 2+3 · Başlık alanı + kahraman sahne */
+  #sahne{left:0;top:217px;width:1600px;height:1619px;overflow:hidden;background:#06101f}
+  #zemin{left:0;top:0;width:1600px;height:1619px;object-fit:cover}
+  #karartma{inset:0;background:linear-gradient(180deg,#000 0,#000 300px,rgba(0,0,0,.8) 420px,rgba(0,0,0,.3) 600px,rgba(0,0,0,0) 760px,rgba(0,0,0,.3) 1619px)}
+  #baslik{left:122px;top:56px;z-index:8;text-align:left}
+  #baslik .s1{font-weight:800;font-size:80px;line-height:96px;letter-spacing:-.6px;color:#fff;white-space:nowrap}
+  #baslik .s2{font-weight:800;font-size:80px;line-height:96px;letter-spacing:-.6px;color:var(--acik)}
+  #baslik .alt{margin-top:22px;font-weight:300;font-size:40px;line-height:52px;color:#fff}
+
+  /* Dev "5x" sol yarıda */
+  #dev{left:0;top:0;z-index:2;white-space:nowrap;font-weight:800}
+  #dev .bes{position:absolute;left:40px;top:313px;font-size:1080px;line-height:1;color:var(--acik);opacity:.6}
+  #dev .x{position:absolute;left:684px;top:740px;font-size:560px;line-height:1;color:var(--magenta);opacity:.9}
+
+  /* Ürünler */
+  .urun{position:absolute;z-index:4;filter:drop-shadow(0 18px 28px rgba(0,0,0,.6)) drop-shadow(0 0 24px rgba(77,174,248,.28))}
+  #tablet{left:-14px;top:900px;width:380px}
+  #mobil{left:1352px;top:1170px;width:270px;z-index:6}
+  #rulo{left:1170px;top:1318px;width:440px;z-index:5}
+  #barkod{left:560px;top:1358px;width:300px;z-index:6}
+  #yazici{left:-30px;top:1274px;width:620px;z-index:6}
+
+  /* 50 Hoş Geldin Puanı dairesi (sağ kenar Zebra logosuyla 1515 px hizalı) */
+  .daire{position:absolute;z-index:7;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+    /* Tarih etiketi 5x'e bağlı hap (50 dairesine değil) */
+  #etiket{z-index:8;left:580px;top:790px;background:var(--magenta);color:#000;font-weight:700;font-size:42px;line-height:1;padding:18px 32px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+  #d2{left:1045px;top:460px;width:470px;height:470px;background:#fff;
+      background-image:radial-gradient(circle at 35% 30%,#fff 0,#fff 55%,#EEF3F8 100%)}
+  #d2 .n{font-weight:800;font-size:170px;line-height:150px;letter-spacing:-2px;color:#4DAEF8}
+  #d2 .b{margin-top:14px;font-weight:700;font-size:56px;line-height:64px;color:var(--ingram)}
+  #d2 .i{font-weight:400;font-size:52px;line-height:64px;color:var(--ingram)}
+
+  /* 4 · CTA bandı */
+  #cta{left:0;top:1836px;width:1600px;height:164px;background:#000;text-align:center}
+  #cta .buton{position:absolute;left:0;top:48px;width:1600px;font-weight:800;font-size:60px;line-height:70px;letter-spacing:-.3px;color:#fff}
+</style>
+</head>
+<body>
+
+<div id="logolar" class="abs">
+  <img id="ingram" class="abs" src="../../varliklar/ingram-micro-logo-mavi.png" alt="Ingram Micro">
+  <img id="zebra" class="abs" src="../../varliklar/zebra-logo-siyah.png" alt="Zebra">
+</div>
+
+<div id="sahne" class="abs">
+  <img id="zemin" class="abs" src="depo-zemin.png" alt="">
+  <div id="karartma" class="abs"></div>
+  <div id="dev" class="abs"><span class="bes">5</span><span class="x">x</span></div>
+
+  <img id="tablet" class="urun" src="urunler/tablet-r90sol.png" alt="">
+  <img id="mobil"  class="urun" src="urunler/mobil-bilgisayar-r90sag.png" alt="">
+  <img id="rulo"   class="urun" src="urunler/etiket-rulosu.png" alt="">
+  <img id="barkod" class="urun" src="urunler/barkod-okuyucu-r90sol.png" alt="">
+  <img id="yazici" class="urun" src="urunler/yazici.png" alt="">
+
+  <div id="baslik" class="abs">
+    <div class="s1">Yıl sonunda Zebra satışlarınıza</div>
+    <div class="s2">5 kat Puan</div>
+    <div class="alt">Uygun yazıcı, barkod okuyucu ve mobil bilgisayarlarda geçerli.</div>
+  </div>
+
+  <div id="etiket" class="abs">31 Aralık’a kadar</div>
+  <div id="d2" class="daire">
+    <div class="n">50</div>
+    <div class="b">Hoş Geldin<br>Puanı</div>
+    <div class="i">ile başlayın.</div>
+  </div>
+</div>
+
+<div id="cta" class="abs"><div class="buton">Hemen Katılın</div></div>
+
+</body>
+</html>
