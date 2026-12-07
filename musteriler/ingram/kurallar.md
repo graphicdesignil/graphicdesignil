@@ -1,0 +1,42 @@
+# Ingram Micro · Müşteri Kuralları
+
+> Bu dosya müşterinin değişmez kurallarıdır. Tüm ekip her işte önce bunu okur.
+> Yeni bir kural öğrenildiği anda buraya eklenir; tarih ve kaynak da yazılır.
+
+## Künye
+- **Sektör:** BT dağıtımı (distribütör). İşler üretici markalarla ortak kampanyalardır. İlk örnek, Zebra ile yapılan Zebra Rewards bayi sadakat programı.
+- **Hedef kitle:** Bayiler ve satış ortakları (B2B).
+- **İletişim kişisi ve onay süreci:** (henüz bilinmiyor)
+- **Kanallar:** E-mailing (dikey uzun görsel) ve sosyal medya postu (4:5). *(2026-12-07, örnek işlerden)*
+
+## Marka kimliği
+- **Logolar:** `musteriler/ingram/varliklar/`
+  - `ingram-micro-logo-mavi.png`: Ingram Micro, mavi, şeffaf zemin
+  - `zebra-logo-siyah.png`: Zebra (ortak marka), siyah, şeffaf zemin
+- **Logo yerleşimi:** Üstte beyaz bir şerit var. Ingram Micro sol üstte, iş ortağının logosu sağ üstte duruyor ve ikisi aynı görsel ağırlıkta. *(örnek işlerden)*
+- **Renkler** (örneklerden ölçüldü):
+  - Ingram mavisi `#2376BC`: logo, adım bandı, CTA başlıkları
+  - Açık mavi `#4DAEF8` / `#51B2FF`: başlıktaki vurgu satırı, büyük rakamlar
+  - Siyah `#000000`: başlık bandı ve alt CTA bandı
+  - Beyaz: logo şeridi, zemin ve daireler
+  - Koyu gri `#6B6B6B`: açıklama bandı
+- **Yazı tipleri:** Başlıklar geometrik ve kalın bir sans-serif (Poppins Bold/ExtraBold benzeri). Gövde metni ince/regular bir sans-serif.
+- **Görsel dil:** Gerçek fotoğraf kullanılıyor: depo ortamında gülümseyen, iş kıyafetli çalışanlar (tablet, dosya). Fotoğrafın üstüne yarı saydam mavi dev rakam ("50") ya da mavi geometrik bloklar biniyor.
+
+## Dil ve ton
+- **Hitap:** Siz. *(örnek işlerden)*
+- **Ton:** Davetkâr ve teşvik edici, net ve kurumsal.
+- **Kalıplar:** Başlık iki satırdan oluşuyor: beyaz bir soru ya da cümle, altında açık mavi vurgu. Örnek: "Zebra ürünlerini satarak / Puan kazanıyor musunuz?". Adım adım anlatım (01, 02, 03) kullanılıyor. CTA her zaman "Hemen Katılın". "Puan" ve "Ödül" büyük harfle yazılıyor.
+
+## ❌ Asla yapılmayacaklar
+
+-
+
+## ✅ Mutlaka yapılacaklar
+
+- İki logo da her işte üst şeritte yer alır. *(örnek işlerden çıkarım, teyit bekliyor)*
+- Alt kısımda siyah bir CTA bandı olur ("Hemen Katılın"). E-mailing'de bu banda QR kod eklenir.
+
+## Geçmiş geri bildirimler
+| Tarih | İş | Müşterinin söylediği | Çıkarılan kural |
+|---|---|---|---|
