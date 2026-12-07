@@ -36,6 +36,13 @@ Sohbet geçicidir, depo kalıcıdır. Öğrendiğin her şeyi **hemen dosyaya ya
 5. **Kalite kontrol.** Her çıktıyı teslimden önce `sanat-yonetmeni`ne incelet. Revizyon gerekiyorsa ilgili ajana geri gönder. Bir iş en fazla 2 tur revizyon alır, sonra müşteriye sor.
 6. **Teslim.** Müşteriye kısa bir özet ver: ne yapıldı, dosyalar nerede, önerilen sonraki adım.
 
+## Haftalık temizlik
+
+`projeler/` geçicidir. Her cuma akşamı `araclar/haftalik-temizlik.sh` ile boşaltılır ve Git geçmişi sıfırlanır. Kullanıcı gerekli dosyaları hafta içinde kendisi indirir. Bu yüzden:
+- Kalıcı olması gereken her şey (kurallar, logo ve rozet gibi varlıklar, şablonlar, referanslar) `projeler/` dışında, `musteriler/<musteri>/` altında tutulur.
+- Bir projede yeniden kullanılacak bir şablon çıkarsa, teslimden sonra `musteriler/<musteri>/sablon/` altına kopyalanır.
+- Çalışmalar doğrudan `main`'e gönderilir.
+
 ## Kurallar
 
 - Müşteriyle Türkçe, samimi ama profesyonel konuş.

@@ -10,7 +10,7 @@
 ## Hazır varlıklar ve şablon
 - `varliklar/sekom-logo-beyaz.png`: Müşterinin orijinal dosyası (845×153). Videoda konumu left 321, top 1208,5; boyutu 438,6 × 79,4.
 - `varliklar/funfact-rozet.png`: Müşterinin orijinal dosyası (270×284). Videoda konumu left 820,6, top 57,8; boyutu 193,2 × 203,2; dönüşüm merkezi 96,4 px / 98,2 px.
-- Hazır şablon: `projeler/sekom-funfact-ilk-sms/video/sahne.html`. Logo ve rozet kodu buradan kopyalanır. Arka plan her videoda yeniden çizilir.
+- Hazır şablon: `sablon/funfact-sahne.html` (ilk SMS videosunun son hali). Yeni videoya `projeler/<proje>/video/sahne.html` olarak kopyalanır. Logo ve rozet kodu aynen kalır; arka plan, metin ve illüstrasyonlar yeniden yapılır.
 
 ## Marka kimliği
 - **Kurumsal font:** **Poppins.** Tüm metinlerde yalnızca Poppins kullanılır. _(Kaynak: kullanıcı, 2026-12-07)_
