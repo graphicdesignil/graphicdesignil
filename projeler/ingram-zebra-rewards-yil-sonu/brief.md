@@ -36,7 +36,11 @@ Ingram Micro'nun bayileri ve satış ortakları (B2B, Türkiye). Zebra ürünü 
 ## Son tarih
 Kampanya 31 Aralık'ta bitiyor; iş acil. Kesin teslim tarihi: ⚠️ teyit bekleniyor.
 
-## Açık sorular
-- Sarf malzemelerinde "10 kat" mı, "10 Puan" mı?
-- Kapsam: yalnızca 5x kampanyası mı, yoksa iki kampanyayı birleştiren bir mailing mi?
-- Ürün fotoğrafları: yüksek çözünürlüklü Zebra ürün görselleri var mı?
+## Kararlar (2026-12-07)
+Müşteriden ek bilgi gelmeyecek. Ajans Başkanı, mail ve görselden şu kararları aldı:
+- **Sarf oranı:** Zebra'nın resmi görselindeki ifade kullanılacak: "sarf malzemelerinde 10 Puan". Müşteri mailinde "10 kat" yazıyor. Bu ifade tek bir yerde geçecek ve kolayca değiştirilebilecek.
+- **Kapsam:** Tek bir mailing ve tek bir post. Ana mesaj 5x Puan, destekleyici mesaj 50 Hoş Geldin Puanı ("Henüz üye değil misiniz?").
+- **Linkler:** Müşterinin verdiği linkler olduğu gibi kullanılacak. CTA ve QR, partner portal Zebra Rewards linkine gidecek.
+- **Ürün görselleri:** Zebra'nın kampanya görselinden kesilecek. Gerçek ürünler yapay zekâyla üretilmeyecek.
+- **Üyelik şartı:** Metinde "5x için üye olmak şart" iddiası yer almayacak.
+- **Teslim:** Mümkün olan en kısa sürede.
