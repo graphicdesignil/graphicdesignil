@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sekom · Fun Fact Friday · Dünyanın ilk SMS'i</title>
+<link rel="stylesheet" href="../../../araclar/fonts/poppins.css">
+<style>
+  :root { --turuncu:#E86030; --kutu:#F86808; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1080px; height:1350px; overflow:hidden; background:#091837; }
+  body { font-family:'Poppins',sans-serif; color:#fff; position:relative; }
+  .abs { position:absolute; }
+  #bg { left:0; top:0; width:1080px; height:1350px; background:url(../../../musteriler/sekom/varliklar/funfact-arkaplan.jpg) center/cover; transform-origin:60% 40%; }
+  /* Kurallar: logo alt orta, rozet sağ üst. Ölçü ve konum referansla birebir. */
+  #logo { left:300px; top:1190px; width:480px; height:115px; }
+  #rozet { left:820px; top:40px; width:210px; height:213px; transform-origin:97px 116px; }
+  .baslik { left:0; width:1080px; text-align:center; font-weight:700; font-size:54px; line-height:80px; letter-spacing:-0.3px; }
+  .govde  { left:0; width:1080px; text-align:center; font-weight:400; font-size:42px; line-height:62px; }
+  .govde b { font-weight:700; }
+  .o { color:var(--turuncu); }
+  .satir { display:block; }
+  .kutu { left:128px; width:824px; height:200px; border:7px solid var(--kutu); border-radius:34px; }
+  .balon { position:absolute; }
+  svg { overflow:visible; }
+</style>
+</head>
+<body>
+<div id="bg" class="abs"></div>
+
+<!-- ============ SAHNE 1 · Mesaj balonları + kanca ============ -->
+<div id="s1" class="abs" style="inset:0">
+  <div id="balonlar" class="abs" style="inset:0"></div>
+  <div id="s1metin" class="abs baslik" style="top:540px">
+    <span class="satir">Milyarlarca mesajlık</span>
+    <span class="satir">bir hikâye, sadece</span>
+    <span class="satir"><span class="o">iki kelimeyle</span> başladı!</span>
+  </div>
+</div>
+
+<!-- ============ SAHNE 2 · 3 Aralık 1992 + telefon ============ -->
+<div id="s2" class="abs" style="inset:0">
+  <div id="s2kutu" class="abs kutu" style="top:290px; height:170px; display:flex; align-items:center; justify-content:center; gap:28px;">
+    <svg width="74" height="74" viewBox="0 0 74 74" id="takvim">
+      <rect x="5" y="11" width="64" height="58" rx="10" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="5" y1="29" x2="69" y2="29" stroke="#fff" stroke-width="5"/>
+      <line x1="22" y1="3" x2="22" y2="18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="52" y1="3" x2="52" y2="18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <text x="37" y="60" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="26" fill="#fff">3</text>
+    </svg>
+    <div style="font-weight:700; font-size:62px; line-height:1;">3 Aralık 1992</div>
+  </div>
+  <div id="s2metin" class="abs govde" style="top:488px">
+    <span class="satir">Dünyanın <b class="o">ilk SMS'i</b> gönderildi:</span>
+  </div>
+  <!-- 90'lar tuşlu telefon (marka içermeyen genel çizim) -->
+  <svg id="telefon" class="abs" style="left:385px; top:598px" width="310" height="560" viewBox="0 0 310 560">
+    <defs>
+      <linearGradient id="govdeG" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2B3A63"/><stop offset=".5" stop-color="#3B4E82"/><stop offset="1" stop-color="#25335A"/>
+      </linearGradient>
+      <linearGradient id="ekranG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#B9D58A"/><stop offset="1" stop-color="#93B862"/>
+      </linearGradient>
+    </defs>
+    <rect x="232" y="-46" width="26" height="80" rx="11" fill="#1E2848"/>
+    <rect x="8" y="8" width="294" height="552" rx="58" fill="#14204A" opacity=".45"/>
+    <rect x="0" y="0" width="294" height="552" rx="58" fill="url(#govdeG)"/>
+    <rect x="112" y="26" width="70" height="9" rx="4.5" fill="#1A2448"/>
+    <rect x="30" y="56" width="234" height="196" rx="18" fill="#1A2448"/>
+    <rect x="42" y="68" width="210" height="172" rx="10" fill="url(#ekranG)"/>
+    <!-- ekran içeriği -->
+    <g font-family="Poppins" fill="#22381A">
+      <g id="zarf" transform="translate(56 80)">
+        <rect width="34" height="24" rx="3" fill="none" stroke="#22381A" stroke-width="3"/>
+        <path d="M2 3 L17 14 L32 3" fill="none" stroke="#22381A" stroke-width="3"/>
+      </g>
+      <g transform="translate(200 82)"><rect x="0" y="12" width="5" height="8"/><rect x="8" y="7" width="5" height="13"/><rect x="16" y="2" width="5" height="18"/></g>
+      <text id="smsMetin1" x="147" y="148" text-anchor="middle" font-weight="700" font-size="30"></text>
+      <text id="smsMetin2" x="147" y="186" text-anchor="middle" font-weight="700" font-size="30"></text>
+      <rect id="imlec" x="0" y="124" width="3" height="30" fill="#22381A"/>
+      <text id="gonderildi" x="147" y="224" text-anchor="middle" font-weight="600" font-size="17" opacity="0">Gönderildi ✓</text>
+    </g>
+    <!-- tuşlar -->
+    <g id="tuslar">
+      <rect x="40" y="280" width="214" height="56" rx="28" fill="#2A3A6A"/>
+      <circle cx="147" cy="308" r="20" fill="#E86030"/>
+      <rect x="40" y="356" width="62" height="32" rx="16" fill="#2A3A6A"/><rect x="116" y="356" width="62" height="32" rx="16" fill="#2A3A6A"/><rect x="192" y="356" width="62" height="32" rx="16" fill="#2A3A6A"/><rect x="40" y="400" width="62" height="32" rx="16" fill="#2A3A6A"/><rect x="116" y="400" width="62" height="32" rx="16" fill="#2A3A6A"/><rect x="192" y="400" width="62" height="32" rx="16" fill="#2A3A6A"/><rect x="40" y="444" width="62" height="32" rx="16" fill="#2A3A6A"/><rect x="116" y="444" width="62" height="32" rx="16" fill="#2A3A6A"/><rect x="192" y="444" width="62" height="32" rx="16" fill="#2A3A6A"/><rect x="40" y="488" width="62" height="32" rx="16" fill="#2A3A6A"/><rect x="116" y="488" width="62" height="32" rx="16" fill="#2A3A6A"/><rect x="192" y="488" width="62" height="32" rx="16" fill="#2A3A6A"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ SAHNE 3 · 34 yıl: SMS → 5G → Yapay Zekâ ============ -->
+<div id="s3" class="abs" style="inset:0">
+  <div id="s3kutu" class="abs kutu" style="top:290px; height:170px; display:flex; align-items:center; justify-content:space-between; padding:0 70px;">
+    <div style="font-weight:700; font-size:62px; line-height:1;">1992</div>
+    <svg width="200" height="60" viewBox="0 0 200 60" id="s3ok">
+      <path d="M10 18 H186 M166 4 L188 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M190 42 H14 M34 56 L12 42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div style="font-weight:700; font-size:62px; line-height:1;">2026</div>
+  </div>
+  <div id="s3metin" class="abs govde" style="top:488px">
+    <span class="satir"><b class="o">34 yılda</b> iletişim teknolojileri</span>
+    <span class="satir">baş döndürücü bir hızla gelişti.</span>
+  </div>
+  <svg id="s3ikonlar" class="abs" style="left:0; top:700px" width="1080" height="420" viewBox="0 0 1080 420">
+    <line class="cizgi" x1="285" y1="150" x2="415" y2="150" stroke="#F86808" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/>
+    <line class="cizgi" x1="665" y1="150" x2="795" y2="150" stroke="#F86808" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/>
+    <!-- SMS -->
+    <g class="ikon" transform="translate(190 150)">
+      <circle r="95" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+      <path d="M-50 -34 h100 a14 14 0 0 1 14 14 v46 a14 14 0 0 1 -14 14 h-58 l-26 22 v-22 h-16 a14 14 0 0 1 -14 -14 v-46 a14 14 0 0 1 14 -14z" fill="#fff"/>
+      <circle cx="-26" cy="3" r="7" fill="#E86030"/><circle cx="0" cy="3" r="7" fill="#E86030"/><circle cx="26" cy="3" r="7" fill="#E86030"/>
+      <text y="150" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="34" fill="#fff">SMS</text>
+    </g>
+    <!-- 5G -->
+    <g class="ikon" transform="translate(540 150)">
+      <circle r="95" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+      <rect x="-52" y="12" width="16" height="22" rx="4" fill="#fff"/>
+      <rect x="-30" y="-4" width="16" height="38" rx="4" fill="#fff"/>
+      <rect x="-8" y="-20" width="16" height="54" rx="4" fill="#fff"/>
+      <rect x="14" y="-36" width="16" height="70" rx="4" fill="#E86030"/>
+      <text x="36" y="-28" font-family="Poppins" font-weight="800" font-size="30" fill="#fff">5G</text>
+      <text y="150" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="34" fill="#fff">5G</text>
+    </g>
+    <!-- Yapay Zekâ -->
+    <g class="ikon" transform="translate(890 150)">
+      <circle r="95" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+      <path d="M-8 -48 C-4 -16 4 -8 34 -4 C4 0 -4 8 -8 40 C-12 8 -20 0 -50 -4 C-20 -8 -12 -16 -8 -48z" fill="#fff"/>
+      <path d="M32 -46 C34 -36 36 -34 46 -32 C36 -30 34 -28 32 -18 C30 -28 28 -30 18 -32 C28 -34 30 -36 32 -46z" fill="#E86030"/>
+      <path d="M30 18 C31 25 33 27 40 28 C33 29 31 31 30 38 C29 31 27 29 20 28 C27 27 29 25 30 18z" fill="#E86030"/>
+      <text y="150" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="34" fill="#fff">Yapay Zekâ</text>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ SAHNE 4 · Dünya + dilek ============ -->
+<div id="s4" class="abs" style="inset:0">
+  <div id="kar" class="abs" style="inset:0"></div>
+  <div id="s4metin" class="abs baslik" style="top:300px">
+    <span class="satir">Teknoloji değişti,</span>
+    <span class="satir"><span class="o">güzel dileklerimiz</span></span>
+    <span class="satir">değişmedi.</span>
+  </div>
+  <div id="s4alt" class="abs govde" style="top:568px">
+    <span class="satir"><b>2027'ye</b> daha güçlü bağlantılarla!</span>
+  </div>
+  <svg id="dunya" class="abs" style="left:0; top:0" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <defs>
+      <radialGradient id="okyanus" cx=".5" cy=".35" r=".7">
+        <stop offset="0" stop-color="#3A86F0"/><stop offset="1" stop-color="#1D4FB8"/>
+      </radialGradient>
+      <radialGradient id="hale" cx=".5" cy=".5" r=".5">
+        <stop offset=".86" stop-color="#7CC4FF" stop-opacity=".45"/><stop offset="1" stop-color="#7CC4FF" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="kure"><circle cx="540" cy="1880" r="900"/></clipPath>
+    </defs>
+    <g id="kureGrup">
+      <circle cx="540" cy="1880" r="985" fill="url(#hale)"/>
+      <circle cx="540" cy="1880" r="900" fill="url(#okyanus)"/>
+      <g clip-path="url(#kure)" fill="#E86030" stroke="#E86030" stroke-width="26" stroke-linejoin="round">
+        <path d="M40 1040 L120 1000 L210 1010 L260 1060 L240 1110 L190 1130 L200 1180 L240 1230 L230 1300 L180 1340 L150 1290 L130 1220 L90 1180 L50 1130 Z"/>
+        <path d="M470 990 L540 975 L600 990 L620 1020 L590 1045 L640 1070 L660 1120 L630 1180 L600 1250 L560 1300 L530 1260 L510 1190 L470 1150 L450 1100 L480 1060 L455 1030 Z"/>
+        <path d="M700 1000 L800 985 L900 1000 L990 1040 L1050 1080 L1030 1130 L960 1140 L920 1180 L870 1170 L830 1130 L760 1120 L720 1080 L690 1040 Z"/>
+        <path d="M880 1240 L950 1228 L990 1255 L970 1292 L910 1298 L872 1272 Z"/>
+        <path d="M560 1020 L600 1030 L590 1060 L560 1056 Z" fill="#D05030" stroke="#D05030" stroke-width="10"/>
+        <path d="M150 1060 L200 1050 L215 1085 L170 1100 Z" fill="#D05030" stroke="#D05030" stroke-width="10"/>
+        <path d="M850 1030 L930 1030 L950 1070 L880 1085 Z" fill="#D05030" stroke="#D05030" stroke-width="10"/>
+      </g>
+      <!-- bağlantı yayları -->
+      <g fill="none" stroke="#FFB27A" stroke-width="5" stroke-linecap="round">
+        <path class="yay" id="yay1" d="M170 1070 Q370 800 560 1030"/>
+        <path class="yay" id="yay2" d="M560 1030 Q740 790 900 1060"/>
+        <path class="yay" id="yay3" d="M170 1070 Q540 680 900 1060"/>
+      </g>
+      <g fill="#fff">
+        <circle cx="170" cy="1070" r="11"/><circle cx="560" cy="1030" r="11"/><circle cx="900" cy="1060" r="11"/>
+      </g>
+      <g id="mesajlar" fill="#fff">
+        <circle class="msj" r="9"/><circle class="msj" r="9"/><circle class="msj" r="9"/>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<img id="logo" class="abs" src="../../../musteriler/sekom/varliklar/sekom-logo-beyaz.png" alt="sekom">
+<img id="rozet" class="abs" src="../../../musteriler/sekom/varliklar/funfact-rozet.png" alt="Fun Fact Friday">
+
+<script src="../../../araclar/node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+  // Sabit tohumlu rastgele sayı: her render birebir aynı olsun.
+  let tohum = 7;
+  const rnd = () => ((tohum = (tohum * 16807) % 2147483647) / 2147483647);
+
+  // Sahne 1: süzülen mesaj balonları
+  const balonKap = document.getElementById('balonlar');
+  const balonSVG = (w, dolu) => `<svg width="${w}" height="${w * 0.78}" viewBox="0 0 100 78">
+    <path d="M12 2 h76 a10 10 0 0 1 10 10 v38 a10 10 0 0 1 -10 10 h-50 l-18 16 v-16 h-8 a10 10 0 0 1 -10 -10 v-38 a10 10 0 0 1 10 -10z"
+      fill="${dolu ? '#E86030' : '#fff'}" fill-opacity="${dolu ? 0.9 : 0.16}" stroke="#fff" stroke-opacity="${dolu ? 0 : 0.5}" stroke-width="3"/>
+    <circle cx="32" cy="31" r="5" fill="#fff" fill-opacity=".8"/><circle cx="50" cy="31" r="5" fill="#fff" fill-opacity=".8"/><circle cx="68" cy="31" r="5" fill="#fff" fill-opacity=".8"/></svg>`;
+  const balonlar = [];
+  for (let i = 0; i < 26; i++) {
+    const d = document.createElement('div');
+    d.className = 'balon';
+    const w = 40 + rnd() * 70;
+    d.innerHTML = balonSVG(w, rnd() < 0.25);
+    let x = rnd() * 1040 - 20;
+    if (x > 120 && x < 860) x = x < 490 ? rnd() * 110 - 10 : 870 + rnd() * 120; // metnin önünü boş bırak
+    d.style.left = x + 'px';
+    d.style.top = 1350 + rnd() * 200 + 'px';
+    balonKap.appendChild(d);
+    balonlar.push({ el: d, hiz: 380 + rnd() * 520, gecik: rnd() * 1.4, salin: 20 + rnd() * 40 });
+  }
+
+  // Sahne 4: kar taneleri
+  const karKap = document.getElementById('kar');
+  const kar = [];
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement('div');
+    const r = 3 + rnd() * 6;
+    Object.assign(d.style, { position: 'absolute', width: r + 'px', height: r + 'px', borderRadius: '50%',
+      background: '#fff', opacity: 0.35 + rnd() * 0.5, left: rnd() * 1080 + 'px', top: -40 - rnd() * 300 + 'px' });
+    karKap.appendChild(d);
+    kar.push({ el: d, dus: 700 + rnd() * 600, kay: (rnd() - 0.5) * 120 });
+  }
+
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+  const girBlur = (hedef, t, stag = 0.18) =>
+    tl.fromTo(hedef, { opacity: 0, filter: 'blur(18px)', y: 12 }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.7, stagger: stag }, t);
+  const cikBlur = (hedef, t) =>
+    tl.to(hedef, { opacity: 0, filter: 'blur(18px)', duration: 0.45, ease: 'power1.in' }, t);
+
+  // --- Sabitler: arka plan yavaş süzülme, rozet pop, logo sabit ---
+  tl.fromTo('#bg', { scale: 1.0, y: 0 }, { scale: 1.1, y: -30, duration: 15, ease: 'none' }, 0);
+  // Referanstan kare kare ölçüldü: 0,2 sn'de başlar, 0,6 sn'de sine.out ile tam boyuta ulaşır, taşma (overshoot) yok.
+  tl.fromTo('#rozet', { scale: 0 }, { scale: 1, duration: 0.6, ease: 'sine.out' }, 0.2);
+
+  // --- Sahne 1 (0–3.6) ---
+  balonlar.forEach((b) => {
+    tl.fromTo(b.el, { y: 0, x: 0, opacity: 0 }, { y: -(1350 + 400) * (b.hiz / 900), opacity: 1, duration: 3.6, ease: 'none' }, b.gecik * 0.3);
+    tl.to(b.el, { x: b.salin, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 2 }, b.gecik * 0.3);
+  });
+  girBlur('#s1metin .satir', 0.35, 0.22);
+  cikBlur('#s1metin', 3.25);
+  tl.to('#balonlar', { opacity: 0, duration: 0.5 }, 3.2);
+
+  // --- Sahne 2 (3.6–7.6) ---
+  tl.set('#s2', { opacity: 1 }, 0);
+  tl.fromTo('#s2kutu', { opacity: 0, scale: 0.92, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.6 }, 3.6);
+  girBlur('#s2metin .satir', 3.85);
+  tl.fromTo('#telefon', { y: 620, rotation: -8, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.9, ease: 'back.out(1.1)' }, 3.8);
+  const satirlar = ['Merry', 'Christmas!'];
+  const smsEl = [document.getElementById('smsMetin1'), document.getElementById('smsMetin2')];
+  const imlec = document.getElementById('imlec');
+  const yaz = { n: 0 };
+  const toplam = satirlar[0].length + satirlar[1].length;
+  const yazGuncelle = () => {
+    const n = Math.round(yaz.n);
+    const a = Math.min(n, satirlar[0].length), b = Math.max(0, n - satirlar[0].length);
+    smsEl[0].textContent = satirlar[0].slice(0, a);
+    smsEl[1].textContent = satirlar[1].slice(0, b);
+    const aktif = b > 0 ? 1 : 0;
+    const w = smsEl[aktif].textContent ? smsEl[aktif].getComputedTextLength() : 0;
+    imlec.setAttribute('x', 147 + w / 2 + 4);
+    imlec.setAttribute('y', aktif ? 162 : 124);
+  };
+  tl.to(yaz, { n: toplam, duration: 1.5, ease: 'none', onUpdate: yazGuncelle }, 4.75);
+  tl.set(yaz, { n: 0, onComplete: yazGuncelle }, 0); // geri sarılınca boşalsın
+  tl.fromTo('#imlec', { opacity: 1 }, { opacity: 0, duration: 0.25, repeat: 9, yoyo: true, ease: 'steps(1)' }, 4.5);
+  tl.to('#imlec', { opacity: 0, duration: 0.1 }, 6.45);
+  tl.fromTo('#gonderildi', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35 }, 6.5);
+  tl.fromTo('#zarf', { scale: 1 }, { scale: 1.25, duration: 0.18, yoyo: true, repeat: 1, transformOrigin: '50% 50%' }, 6.5);
+  tl.to('#telefon', { y: -8, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 5.6);
+  cikBlur(['#s2kutu', '#s2metin'], 7.3);
+  tl.to('#telefon', { y: 700, opacity: 0.2, filter: 'blur(10px)', duration: 0.55, ease: 'power2.in' }, 7.2);
+
+  // --- Sahne 3 (7.6–11.4) ---
+  tl.fromTo('#s3kutu', { opacity: 0, scale: 0.92, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.6 }, 7.7);
+  tl.fromTo('#s3ok path', { strokeDasharray: 260, strokeDashoffset: 260 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.2 }, 8.0);
+  girBlur('#s3metin .satir', 7.95);
+  tl.fromTo('#s3ikonlar .ikon', { opacity: 0, scale: 0.3, transformOrigin: '50% 50%' },
+    { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)', stagger: 0.55 }, 8.5);
+  tl.fromTo('#s3ikonlar .cizgi', { opacity: 0, attr: { x2: (i) => [285, 665][i] } },
+    { opacity: 1, attr: { x2: (i) => [415, 795][i] }, duration: 0.4, stagger: 0.55, ease: 'none' }, 8.85);
+  tl.to('#s3ikonlar .cizgi', { strokeDashoffset: -52, duration: 2.2, ease: 'none' }, 9.0);
+  tl.to('#s3ikonlar .ikon', { y: -10, duration: 0.7, ease: 'sine.inOut', yoyo: true, repeat: 1, stagger: 0.2 }, 9.9);
+  cikBlur(['#s3kutu', '#s3metin', '#s3ikonlar'], 11.05);
+
+  // --- Sahne 4 (11.4–15) ---
+  tl.fromTo('#kureGrup', { y: 620 }, { y: 0, duration: 1.1, ease: 'power3.out' }, 11.3);
+  tl.to('#logo', { opacity: 0, duration: 0.5 }, 11.35); // referanstaki gibi: gezegen gelince logo kaybolur
+  girBlur('#s4metin .satir', 11.55, 0.22);
+  girBlur('#s4alt .satir', 12.3);
+  ['#yay1', '#yay2', '#yay3'].forEach((y, i) => {
+    const L = document.querySelector(y).getTotalLength();
+    tl.fromTo(y, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.8, ease: 'power1.inOut' }, 12.2 + i * 0.3);
+  });
+  document.querySelectorAll('.msj').forEach((m, i) => {
+    const yol = document.querySelector(['#yay1', '#yay2', '#yay3'][i]);
+    const L = yol.getTotalLength();
+    const p = { t: 0 };
+    tl.fromTo(p, { t: 0 }, { t: 1, duration: 1.6, ease: 'power1.inOut', repeat: 1, onUpdate: () => {
+      const n = yol.getPointAtLength(p.t * L);
+      m.setAttribute('cx', n.x); m.setAttribute('cy', n.y);
+    } }, 12.9 + i * 0.25);
+    tl.fromTo(m, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 12.9 + i * 0.25);
+  });
+  tl.to('#kureGrup', { rotation: 2, transformOrigin: '540px 1880px', duration: 3.6, ease: 'none' }, 11.4);
+  kar.forEach((k, i) => {
+    tl.fromTo(k.el, { y: 0, x: 0 }, { y: k.dus, x: k.kay, duration: 3.6, ease: 'none' }, 11.4);
+  });
+
+  window.SURE = 15;
+  window.seek = (t) => { tl.seek(t, false); };
+  // Tarayıcıda açınca önizleme olarak oynasın; render sırasında render.mjs seek ile kare kare ilerletir.
+  if (!navigator.webdriver) tl.play(0);
+</script>
+</body>
+</html>
