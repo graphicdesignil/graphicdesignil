@@ -15,11 +15,11 @@
 | | 1. satır (beyaz) | 2. satır (açık mavi `#4DAEF8`) |
 |---|---|---|
 | **⭐ FİNAL** | Yıl sonunda Zebra satışlarınıza | 5 kat Puan |
-| Alternatif | 31 Aralık'a kadar | 5 kat Puan kazanın |
+| Alternatif | 31 Aralık’a kadar | 5 kat Puan kazanın |
 
 **Neden final:** 2. satır kısacık ve dev "5x" ile birebir aynı mesajı taşıyor; tarih hemen altındaki etikette ayrıca okunduğu için başlıkta tekrar etmiyor ve görselde yazı yükü azalıyor.
 
-Alternatif, aciliyeti doğrudan başlığa taşır. Seçilirse kahraman sahnedeki "31 Aralık'a kadar" etiketi tekrara düşer; etiket "1 Kasım – 31 Aralık" olarak değiştirilmeli.
+Alternatif, aciliyeti doğrudan başlığa taşır. Seçilirse kahraman sahnedeki "31 Aralık’a kadar" etiketi tekrara düşer; etiket "1 Kasım – 31 Aralık" olarak değiştirilmeli.
 
 Kr.: Final 1. satır 31, 2. satır 10. Alternatif 1. satır 17, 2. satır 18.
 
@@ -49,7 +49,7 @@ Metin yok. Ingram Micro sol üstte, Zebra sağ üstte.
 | Öğe | Metin | Kr. |
 |---|---|---|
 | Dev rakam | **5x** (küçük "x" harfi, "×" değil) | 2 |
-| Tarih etiketi (magenta zemin, siyah yazı) | **31 Aralık'a kadar** | 17 |
+| Tarih etiketi (magenta zemin, siyah yazı) | **31 Aralık’a kadar** | 17 |
 
 ### Bant 4 · Açıklama bandı (koyu gri, sola yaslı)
 | Öğe | Metin | Kr. |
@@ -65,7 +65,7 @@ Metin yok. Ingram Micro sol üstte, Zebra sağ üstte.
 | 02 | **Katılım koşullarını kabul edin.** | 31 |
 | 03 | **Referans e-postası olarak** / **ingram@zebrarewards.com** / **adresini girin.** | 25 / 23 / 15 |
 
-03'te üç parça üç ayrı satırdır. E-posta adresi tek satırda, kalın ve bölünmeden yazılır. Sütuna sığmıyorsa punto küçültülür, adres asla kırılmaz.
+03’te üç parça üç ayrı satırdır. E-posta adresi tek satırda, kalın ve bölünmeden yazılır. Sütuna sığmıyorsa punto küçültülür, adres asla kırılmaz.
 
 ### Bant 6 · Kapanış mesajı (beyaz)
 | Öğe | Metin | Kr. |
@@ -77,14 +77,14 @@ Metin yok. Ingram Micro sol üstte, Zebra sağ üstte.
 | Öğe | Metin | Kr. |
 |---|---|---|
 | CTA (beyaz, kalın, ortada) | **Hemen Katılın** | 13 |
-| Tarih hatırlatması (solda, küçük, magenta) | **5 kat Puan · 31 Aralık'a kadar** | 30 |
+| Tarih hatırlatması (solda, küçük, magenta) | **5 kat Puan · 31 Aralık’a kadar** | 30 |
 | Dipnot (isteğe bağlı, çok küçük) | **Kampanya koşulları: rewards.zebra.com/promotions** | 48 |
 | QR | Sağda. Partner portal Zebra Rewards linkine gider. | – |
 
 Tarih hatırlatmasında "5 kat Puan" ifadesi bilinçli olarak var: "Hemen Katılın"ın yanında yalnızca "31 Aralık" yazarsa 50 Hoş Geldin Puanına da son tarih varmış gibi okunur.
 
 ### HTML için alt metin (görseller kapalıysa)
-**Yıl sonunda Zebra satışlarınıza 5 kat Puan. 31 Aralık'a kadar. Hemen Katılın.**
+**Yıl sonunda Zebra satışlarınıza 5 kat Puan. 31 Aralık’a kadar. Hemen Katılın.**
 
 ---
 
@@ -104,7 +104,7 @@ Metin yok.
 | Öğe | Metin | Kr. |
 |---|---|---|
 | Dev rakam (sol yarı) | **5x** | 2 |
-| Üst daire (magenta vurgu) | **31 Aralık'a kadar** | 17 |
+| Üst daire (magenta vurgu) | **31 Aralık’a kadar** | 17 |
 | Alt daire, büyük rakam (açık mavi) | **50** | 2 |
 | Alt daire, 2. satır (açık mavi, kalın) | **Hoş Geldin Puanı** | 16 |
 | Alt daire, 3. satır (açık mavi, ince) | **ile başlayın.** | 13 |
@@ -118,7 +118,7 @@ QR yok.
 
 ### Post açıklaması (caption)
 
-İlk satır kancadır. Aşağıdaki metin LinkedIn için hazır. Instagram'da son satırdaki link yerine "Bağlantı profilimizde." yazılır.
+İlk satır kancadır. Aşağıdaki metin LinkedIn için hazır. Instagram’da son satırdaki link yerine "Bağlantı profilimizde." yazılır.
 
 ```
 Yıl sonunda Zebra satışlarınıza 5 kat Puan.
