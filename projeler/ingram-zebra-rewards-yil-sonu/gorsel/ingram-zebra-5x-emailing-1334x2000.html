@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ingram Micro × Zebra Rewards · 5x Puan · E-mailing 1334×2000</title>
+<link rel="stylesheet" href="../../../araclar/fonts/poppins.css">
+<style>
+  /* Konsept A · "Yıl Sonu Çarpanı". Bant yapısı referans e-mailing ile aynı aile (strateji bölüm 7). */
+  :root{
+    --ingram:#2376BC; --acik:#4DAEF8; --gri:#6B6B6B; --magenta:#FF40FC; --siyah:#000;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1334px;height:2000px;overflow:hidden;background:#fff}
+  body{font-family:'Poppins',sans-serif;position:relative;color:#fff;-webkit-font-smoothing:antialiased}
+  .abs{position:absolute}
+  img{display:block}
+
+  /* 1 · Logo şeridi (ölçü ve konum referanstan) */
+  #logolar{left:0;top:0;width:1334px;height:198px;background:#fff}
+  #ingram{left:73px;top:100px;width:335px}
+  #zebra{left:980px;top:90px;width:293px}
+
+  /* 2+3 · Başlık bandı + kahraman sahne */
+  #sahne{left:0;top:198px;width:1334px;height:852px;overflow:hidden;background:#06101f}
+  #zemin{left:-133px;top:-40px;width:1600px;height:1500px;object-fit:cover}
+  #karartma{inset:0;background:linear-gradient(180deg,#000 0,#000 190px,rgba(0,0,0,.82) 300px,rgba(0,0,0,.35) 470px,rgba(0,0,0,0) 620px,rgba(0,0,0,.25) 852px)}
+  #baslik{left:0;top:46px;width:1334px;text-align:center;z-index:6}
+  #baslik .s1{font-weight:800;font-size:58px;line-height:74px;letter-spacing:-.4px;color:#fff}
+  #baslik .s2{font-weight:800;font-size:84px;line-height:96px;letter-spacing:-.8px;color:var(--acik)}
+
+  /* Dev "5x": 5 açık mavi yarı saydam, x magenta çarpan (strateji 8.3) */
+  #dev{left:0;top:0;z-index:2;white-space:nowrap;font-weight:800;letter-spacing:-30px}
+  #dev .bes{position:absolute;left:250px;top:106px;font-size:880px;line-height:1;color:var(--acik);opacity:.6}
+  #dev .x{position:absolute;left:772px;top:402px;font-size:520px;line-height:1;color:var(--magenta);opacity:.9}
+
+  /* Ürünler: kaynak görselde kırpık olan kenarlar sahne kenarından taşar */
+  .urun{position:absolute;z-index:4;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(77,174,248,.28))}
+  #tablet{left:-14px;top:300px;width:362px}
+  #yazici{left:-26px;top:604px;width:520px;z-index:5}
+  #barkod{left:520px;top:640px;width:250px;z-index:5}
+  #rulo{left:1018px;top:590px;width:336px;z-index:5}
+  #mobil{left:1162px;top:330px;width:184px}
+
+  /* Tarih etiketi: magenta zemin, siyah yazı, hap */
+  #etiket{z-index:7;left:752px;top:424px;background:var(--magenta);color:#000;font-weight:700;font-size:38px;line-height:1;padding:18px 30px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+
+  /* 4 · Açıklama bandı (koyu gri, sola yaslı) */
+  #aciklama{left:0;top:1050px;width:1334px;height:178px;background:var(--gri);padding:28px 73px 0}
+  #aciklama .govde{font-weight:300;font-size:31px;line-height:44px;color:#fff;text-align:left}
+  #aciklama .govde b{font-weight:600}
+  #aciklama .urunler{margin-top:12px;font-weight:400;font-size:22px;line-height:30px;color:#fff;opacity:.92;white-space:nowrap}
+
+  /* 5 · Adım bandı (Ingram mavisi) */
+  #adimlar{left:0;top:1228px;width:1334px;height:326px;background:var(--ingram)}
+  #adimlar .ara{position:absolute;left:0;top:26px;width:1334px;text-align:center;font-weight:700;font-size:38px;line-height:48px;color:#fff}
+  .kol{position:absolute;top:96px;height:206px;text-align:center}
+  .kol .no{font-weight:800;font-size:58px;line-height:66px;color:#CFE0F3}
+  .kol .t{margin-top:8px;font-weight:300;font-size:32px;line-height:42px;color:#fff}
+  .kol .t b{font-weight:600;white-space:nowrap}
+  #k1{left:40px;width:350px}
+  #k2{left:392px;width:368px}
+  #k3{left:762px;width:540px}
+  .ayrac{position:absolute;top:176px;width:2px;height:126px;background:rgba(255,255,255,.4)}
+
+  /* 6 · Kapanış (beyaz) */
+  #kapanis{left:0;top:1554px;width:1334px;height:226px;background:#fff;text-align:center}
+  #kapanis .ust{position:absolute;left:0;top:34px;width:1334px;font-weight:400;font-size:27px;line-height:36px;color:#000}
+  #kapanis .ana{position:absolute;left:0;top:92px;width:1334px;font-weight:800;font-size:50px;line-height:62px;letter-spacing:-.4px;color:var(--ingram)}
+
+  /* 7 · CTA bandı (siyah) */
+  #cta{left:0;top:1780px;width:1334px;height:220px;background:#000}
+  #cta .hatirlat{position:absolute;left:0;top:40px;width:1334px;text-align:center;font-weight:600;font-size:26px;line-height:32px;color:var(--magenta)}
+  #cta .buton{position:absolute;left:0;top:82px;width:1334px;text-align:center;font-weight:800;font-size:54px;line-height:64px;letter-spacing:-.3px;color:#fff}
+  #cta .dipnot{position:absolute;left:0;top:162px;width:1334px;text-align:center;font-weight:300;font-size:19px;line-height:24px;color:#B5B5B5}
+  #qr{left:1073px;top:1796px;width:188px;height:188px;image-rendering:pixelated;background:#fff}
+</style>
+</head>
+<body>
+
+<!-- 1 · Logo şeridi -->
+<div id="logolar" class="abs">
+  <img id="ingram" class="abs" src="../../../musteriler/ingram/varliklar/ingram-micro-logo-mavi.png" alt="Ingram Micro">
+  <img id="zebra" class="abs" src="../../../musteriler/ingram/varliklar/zebra-logo-siyah.png" alt="Zebra">
+</div>
+
+<!-- 2+3 · Başlık + kahraman sahne -->
+<div id="sahne" class="abs">
+  <img id="zemin" class="abs" src="depo-zemin.png" alt="">
+  <div id="karartma" class="abs"></div>
+  <div id="dev" class="abs"><span class="bes">5</span><span class="x">x</span></div>
+
+  <img id="tablet" class="urun" src="urunler/tablet-r90sol.png" alt="">
+  <img id="mobil"  class="urun" src="urunler/mobil-bilgisayar-r90sag.png" alt="">
+  <img id="yazici" class="urun" src="urunler/yazici.png" alt="">
+  <img id="barkod" class="urun" src="urunler/barkod-okuyucu-r90sol.png" alt="">
+  <img id="rulo"   class="urun" src="urunler/etiket-rulosu.png" alt="">
+
+  <div id="baslik" class="abs">
+    <div class="s1">Yıl sonunda Zebra satışlarınıza</div>
+    <div class="s2">5 kat Puan</div>
+  </div>
+  <div id="etiket" class="abs">31 Aralık'a kadar</div>
+</div>
+
+<!-- 4 · Açıklama -->
+<div id="aciklama" class="abs">
+  <!-- SARF ORANI: tüm dosyada yalnızca burada geçer. Değişirse sadece bu satırı düzeltin. -->
+  <p class="govde">1 Kasım – 31 Aralık arasında uygun yazıcı, barkod okuyucu ve mobil bilgisayarlarda <b>5 kat Puan</b>, sarf malzemelerinde <b>10 Puan</b> kazanın.</p>
+  <p class="urunler">Geçerli ürünler: TC201 · ET401 · DS22X Serisi · ZD400 Serisi · ZD200 Serisi · sarf malzemeleri</p>
+</div>
+
+<!-- 5 · Adımlar -->
+<div id="adimlar" class="abs">
+  <div class="ara">Henüz üye değil misiniz?</div>
+  <div id="k1" class="kol"><div class="no">01</div><div class="t">Zebra Rewards<br>web sitesini<br>ziyaret edin.</div></div>
+  <div class="ayrac" style="left:390px"></div>
+  <div id="k2" class="kol"><div class="no">02</div><div class="t">Katılım<br>koşullarını<br>kabul edin.</div></div>
+  <div class="ayrac" style="left:760px"></div>
+  <div id="k3" class="kol"><div class="no">03</div><div class="t">Referans e-postası olarak<br><b>ingram@zebrarewards.com</b><br>adresini girin.</div></div>
+</div>
+
+<!-- 6 · Kapanış -->
+<div id="kapanis" class="abs">
+  <div class="ust">Üye olduğunuzda hesabınıza 50 Hoş Geldin Puanı yüklenir.</div>
+  <div class="ana">Yılı 5 kat Puanla kapatın,<br>Puanlarınızı Ödüle dönüştürün.</div>
+</div>
+
+<!-- 7 · CTA -->
+<div id="cta" class="abs">
+  <div class="hatirlat">5 kat Puan · 31 Aralık'a kadar</div>
+  <div class="buton">Hemen Katılın</div>
+  <div class="dipnot">Kampanya koşulları: rewards.zebra.com/promotions</div>
+</div>
+<img id="qr" class="abs" src="qr-zebra-rewards-188.png" alt="QR: Zebra Rewards">
+
+</body>
+</html>
