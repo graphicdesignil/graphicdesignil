@@ -8,11 +8,9 @@
 - **Kanallar:** Instagram / LinkedIn feed (4:5)
 
 ## Hazır varlıklar ve şablon
-- `varliklar/sekom-logo-beyaz.png`: Konum left 300, top 1190 (480×115).
-- `varliklar/funfact-rozet.png`: Konum left 820, top 40 (210×213), dönüşüm merkezi 97 px / 116 px.
-- `varliklar/funfact-arkaplan.jpg`: Uzay arka planı.
-- Bu varlıklar referans videodan çıkarıldı. Müşterinin orijinal vektör dosyaları gelirse onlarla değiştirilecek.
-- Hazır şablon: `projeler/sekom-funfact-ilk-sms/video/sahne.html`. Logo, rozet ve arka plan kodu buradan kopyalanır.
+- `varliklar/sekom-logo-beyaz.png`: Müşterinin orijinal dosyası (845×153). Videoda konumu left 321, top 1208,5; boyutu 438,6 × 79,4.
+- `varliklar/funfact-rozet.png`: Müşterinin orijinal dosyası (270×284). Videoda konumu left 820,6, top 57,8; boyutu 193,2 × 203,2; dönüşüm merkezi 96,4 px / 98,2 px.
+- Hazır şablon: `projeler/sekom-funfact-ilk-sms/video/sahne.html`. Logo ve rozet kodu buradan kopyalanır. Arka plan her videoda yeniden çizilir.
 
 ## Marka kimliği
 - **Kurumsal font:** **Poppins.** Tüm metinlerde yalnızca Poppins kullanılır. _(Kaynak: kullanıcı, 2026-12-07)_
@@ -29,13 +27,14 @@ _(Kaynak: kullanıcı, 2026-12-07. Referans: `referanslar/funfact-03-nasa-birim-
 | Boyut (1080 px genişlikte) | Yaklaşık 436 × 76 px (genişliğin %40'ı). Yazı alanı x 322–758, y 1210–1286. | Yaklaşık 195 × 185 px kare. Yazı alanı x 832–1006, y 70–226. |
 | Kenar boşluğu | Alttan yaklaşık 64 px | Sağdan yaklaşık 65 px, üstten yaklaşık 55 px |
 | Animasyon | Videonun ilk karesinden itibaren sabit, animasyonsuz | 0,2. sn'de merkezden 0'dan büyümeye başlar, 0,6 sn içinde tam boyuta ulaşır (yavaşlayarak: sine.out, taşma yok, opaklık geçişi yok), sonra sabit kalır |
-| Not | Son sahnede tam ekran büyük illüstrasyon (gezegen) alttan girince logo yumuşakça kaybolur | Video boyunca görünür kalır |
+| Not | **Logo videonun tamamında görünür kalır, hiçbir sahnede kaybolmaz.** Büyük illüstrasyonlar logonun arkasında kalır. _(Müşteri geri bildirimi, 2026-12-07)_ | Video boyunca görünür kalır |
 
 **Rozet renkleri:** Lacivert ve mavi tonları (#1818A0, #2020B0, #3840D0). "FUN" ve "FRIDAY" beyaz, "FACT" turkuaz (#00F8F8). Sağ üstte beyaz ışın ikonu var.
 
 ## Video formatı (Fun Fact Friday)
 - 1080 × 1350 (4:5), 30 fps, yaklaşık 15 sn, **sessiz** (ses parçası yok)
 - **Arka plan:** Derin uzay mavisi gradyan; üst açık mavi (yaklaşık #5A98D1), alt gece mavisi (yaklaşık #091837). Üzerinde yıldız ve nebula dokusu var.
+- **Her videonun arka planı yeni olmalı.** Referans videonun görüntüsü veya arka planı kullanılmaz; yalnızca stili örnek alınır. _(Müşteri geri bildirimi, 2026-12-07)_
 - **Yapı:** 3 sahne. (1) Kancalı başlık cümlesi, (2) açıklama ve illüstrasyon, (3) sonuç ya da veri ve illüstrasyon.
 - **Başlık:** Poppins Bold, beyaz, ortalı, 2–3 satır. Anahtar kelimeler turuncu (#E86030).
 - **Gövde metni:** Poppins Regular, beyaz, ortalı, kısa (en fazla 2 satır).
@@ -50,6 +49,11 @@ _(Kaynak: kullanıcı, 2026-12-07. Referans: `referanslar/funfact-03-nasa-birim-
 ## ❌ Asla yapılmayacaklar
 - Poppins dışında yazı tipi kullanmak.
 - Logo ya da rozetin yerini, boyutunu veya animasyonunu değiştirmek.
+- Logoyu herhangi bir sahnede gizlemek, soldurmak ya da üstünü kapatmak.
+- Referans videonun görsellerini (arka plan, illüstrasyon) yeni videoda tekrar kullanmak.
+- Hareketli öğeleri metne değecek kadar oynatmak. Öğelerle metin arasında her zaman boşluk kalmalı.
+- İllüstrasyonları logoya çok yaklaştırmak. Arada rahat bir boşluk bırakılmalı.
+- Tarih gibi ikincil bilgileri kutu ya da büyük puntoyla vurgulamak. Vurgu yalnızca ana mesaja yapılır.
 
 ## ✅ Mutlaka yapılacaklar
 - Her Fun Fact Friday videosunda logo ve rozet referanstaki gibi kullanılır.
@@ -57,3 +61,10 @@ _(Kaynak: kullanıcı, 2026-12-07. Referans: `referanslar/funfact-03-nasa-birim-
 ## Geçmiş geri bildirimler
 | Tarih | İş | Müşterinin söylediği | Çıkarılan kural |
 |---|---|---|---|
+| 2026-12-07 | İlk SMS v1 | Arka plan NASA videosuyla aynı olmuş, sadece stili örnek alınmalı | Her videoda yeni arka plan |
+| 2026-12-07 | İlk SMS v1 | İlk sahnedeki mesaj kutucukları daha görünür olabilir | Dekoratif öğeler soluk kalmamalı, net görünmeli |
+| 2026-12-07 | İlk SMS v1 | Telefon bir tık küçük olmalı, logoya çok yaklaşıyor | İllüstrasyonlarla logo arasında rahat boşluk |
+| 2026-12-07 | İlk SMS v1 | "3 Aralık 1992" daha ufak olmalı, vurgulamaya gerek yok | İkincil bilgiler vurgulanmaz |
+| 2026-12-07 | İlk SMS v1 | İkonlar yukarı hareket edince yazıya değiyor | Hareketli öğeler metne değmez |
+| 2026-12-07 | İlk SMS v1 | Son sahnede logo kaybolmuş, logo hep kalmalı | Logo videonun tamamında görünür |
+| 2026-12-07 | İlk SMS v1 | Dilek cümlesi daha küçük; "2027'ye daha güçlü bağlantılarla" daha büyük ve kalın olmalı | Kapanışta en büyük ve kalın metin son dilek/çağrı cümlesidir |

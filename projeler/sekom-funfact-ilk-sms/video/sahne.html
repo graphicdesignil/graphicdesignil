@@ -10,10 +10,12 @@
   html,body { width:1080px; height:1350px; overflow:hidden; background:#091837; }
   body { font-family:'Poppins',sans-serif; color:#fff; position:relative; }
   .abs { position:absolute; }
-  #bg { left:0; top:0; width:1080px; height:1350px; background:url(../../../musteriler/sekom/varliklar/funfact-arkaplan.jpg) center/cover; transform-origin:60% 40%; }
+  /* Arka plan bu videoya özel, kodla çiziliyor (referansın görüntüsü kullanılmaz, sadece stili örnek alınır). */
+  #bg { left:0; top:0; width:1080px; height:1350px; transform-origin:40% 40%; }
   /* Kurallar: logo alt orta, rozet sağ üst. Ölçü ve konum referansla birebir. */
-  #logo { left:300px; top:1190px; width:480px; height:115px; }
-  #rozet { left:820px; top:40px; width:210px; height:213px; transform-origin:97px 116px; }
+  /* Orijinal dosyalar referanstaki ölçüye oturtuldu (ölçek 0,519 ve 0,7154). */
+  #logo { left:321px; top:1208.5px; width:438.6px; height:79.4px; }
+  #rozet { left:820.6px; top:57.8px; width:193.2px; height:203.2px; transform-origin:96.4px 98.2px; }
   .baslik { left:0; width:1080px; text-align:center; font-weight:700; font-size:54px; line-height:80px; letter-spacing:-0.3px; }
   .govde  { left:0; width:1080px; text-align:center; font-weight:400; font-size:42px; line-height:62px; }
   .govde b { font-weight:700; }
@@ -25,7 +27,7 @@
 </style>
 </head>
 <body>
-<div id="bg" class="abs"></div>
+<canvas id="bg" class="abs" width="1080" height="1350"></canvas>
 
 <!-- ============ SAHNE 1 · Mesaj balonları + kanca ============ -->
 <div id="s1" class="abs" style="inset:0">
@@ -39,21 +41,22 @@
 
 <!-- ============ SAHNE 2 · 3 Aralık 1992 + telefon ============ -->
 <div id="s2" class="abs" style="inset:0">
-  <div id="s2kutu" class="abs kutu" style="top:290px; height:170px; display:flex; align-items:center; justify-content:center; gap:28px;">
-    <svg width="74" height="74" viewBox="0 0 74 74" id="takvim">
+  <div id="s2kutu" class="abs" style="left:0; width:1080px; top:330px; display:flex; align-items:center; justify-content:center; gap:16px;">
+    <svg width="46" height="46" viewBox="0 0 74 74" id="takvim">
       <rect x="5" y="11" width="64" height="58" rx="10" fill="none" stroke="#fff" stroke-width="5"/>
       <line x1="5" y1="29" x2="69" y2="29" stroke="#fff" stroke-width="5"/>
       <line x1="22" y1="3" x2="22" y2="18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
       <line x1="52" y1="3" x2="52" y2="18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
       <text x="37" y="60" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="26" fill="#fff">3</text>
     </svg>
-    <div style="font-weight:700; font-size:62px; line-height:1;">3 Aralık 1992</div>
+    <div style="font-weight:600; font-size:42px; line-height:1;">3 Aralık 1992</div>
   </div>
-  <div id="s2metin" class="abs govde" style="top:488px">
+  <div id="s2metin" class="abs govde" style="top:400px">
     <span class="satir">Dünyanın <b class="o">ilk SMS'i</b> gönderildi:</span>
   </div>
   <!-- 90'lar tuşlu telefon (marka içermeyen genel çizim) -->
-  <svg id="telefon" class="abs" style="left:385px; top:598px" width="310" height="560" viewBox="0 0 310 560">
+  <!-- %80 ölçek: alt kenar 988 px, logoya (1190 px) yeterli mesafe -->
+  <svg id="telefon" class="abs" style="left:422px; top:540px" width="248" height="448" viewBox="0 0 310 560">
     <defs>
       <linearGradient id="govdeG" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0" stop-color="#2B3A63"/><stop offset=".5" stop-color="#3B4E82"/><stop offset="1" stop-color="#25335A"/>
@@ -137,13 +140,13 @@
 <!-- ============ SAHNE 4 · Dünya + dilek ============ -->
 <div id="s4" class="abs" style="inset:0">
   <div id="kar" class="abs" style="inset:0"></div>
-  <div id="s4metin" class="abs baslik" style="top:300px">
+  <div id="s4metin" class="abs govde" style="top:320px">
     <span class="satir">Teknoloji değişti,</span>
-    <span class="satir"><span class="o">güzel dileklerimiz</span></span>
-    <span class="satir">değişmedi.</span>
+    <span class="satir"><b class="o">güzel dileklerimiz</b> değişmedi.</span>
   </div>
-  <div id="s4alt" class="abs govde" style="top:568px">
-    <span class="satir"><b>2027'ye</b> daha güçlü bağlantılarla!</span>
+  <div id="s4alt" class="abs baslik" style="top:472px; font-size:58px; line-height:78px;">
+    <span class="satir"><span class="o">2027'ye</span> daha güçlü</span>
+    <span class="satir">bağlantılarla!</span>
   </div>
   <svg id="dunya" class="abs" style="left:0; top:0" width="1080" height="1350" viewBox="0 0 1080 1350">
     <defs>
@@ -160,7 +163,8 @@
       <circle cx="540" cy="1880" r="900" fill="url(#okyanus)"/>
       <g clip-path="url(#kure)" fill="#E86030" stroke="#E86030" stroke-width="26" stroke-linejoin="round">
         <path d="M40 1040 L120 1000 L210 1010 L260 1060 L240 1110 L190 1130 L200 1180 L240 1230 L230 1300 L180 1340 L150 1290 L130 1220 L90 1180 L50 1130 Z"/>
-        <path d="M470 990 L540 975 L600 990 L620 1020 L590 1045 L640 1070 L660 1120 L630 1180 L600 1250 L560 1300 L530 1260 L510 1190 L470 1150 L450 1100 L480 1060 L455 1030 Z"/>
+        <!-- logo alanı (y 1190+) okyanus üstünde kalsın diye kıtalar logonun üstünde biter -->
+        <path d="M470 990 L540 975 L600 990 L620 1020 L590 1045 L640 1070 L660 1110 L630 1145 L585 1160 L540 1150 L505 1125 L470 1105 L450 1078 L480 1050 L455 1030 Z"/>
         <path d="M700 1000 L800 985 L900 1000 L990 1040 L1050 1080 L1030 1130 L960 1140 L920 1180 L870 1170 L830 1130 L760 1120 L720 1080 L690 1040 Z"/>
         <path d="M880 1240 L950 1228 L990 1255 L970 1292 L910 1298 L872 1272 Z"/>
         <path d="M560 1020 L600 1030 L590 1060 L560 1056 Z" fill="#D05030" stroke="#D05030" stroke-width="10"/>
@@ -192,18 +196,60 @@
   let tohum = 7;
   const rnd = () => ((tohum = (tohum * 16807) % 2147483647) / 2147483647);
 
+  // ---- Arka plan: bu videoya özel uzay (referansla aynı stil, farklı görüntü) ----
+  (() => {
+    let t2 = 2026;
+    const r2 = () => ((t2 = (t2 * 48271) % 2147483647) / 2147483647);
+    const c = document.getElementById('bg').getContext('2d');
+    const W = 1080, H = 1350;
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#4A8BD0'); g.addColorStop(0.35, '#1F4E98'); g.addColorStop(0.75, '#0C2252'); g.addColorStop(1, '#06122C');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    // Nebula kuşağı: sol üstten sağ alta kıvrılarak iner (referansta ters yöndeydi).
+    const kusak = (u) => ({ x: -120 + u * 1320, y: 180 + u * 760 + Math.sin(u * 5.5) * 120 });
+    c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 260; i++) {
+      const u = r2(), p = kusak(u);
+      const x = p.x + (r2() - 0.5) * 260, y = p.y + (r2() - 0.5) * 200, rad = 60 + r2() * 190;
+      const rg = c.createRadialGradient(x, y, 0, x, y, rad);
+      const renk = r2() < 0.75 ? '120,175,255' : '170,140,255';
+      rg.addColorStop(0, `rgba(${renk},${0.006 + r2() * 0.012})`); rg.addColorStop(1, `rgba(${renk},0)`);
+      c.fillStyle = rg; c.beginPath(); c.arc(x, y, rad, 0, Math.PI * 2); c.fill();
+    }
+    // Kuşak boyunca yoğun yıldız tozu
+    for (let i = 0; i < 5000; i++) {
+      const u = r2(), p = kusak(u), yay = Math.pow(r2(), 1.8) * (r2() < 0.5 ? -1 : 1);
+      const x = p.x + (r2() - 0.5) * 300, y = p.y + yay * 190;
+      c.fillStyle = `rgba(200,225,255,${0.05 + r2() * 0.3})`;
+      c.fillRect(x, y, r2() < 0.9 ? 1.2 : 2, r2() < 0.9 ? 1.2 : 2);
+    }
+    // Genel yıldızlar
+    for (let i = 0; i < 900; i++) {
+      const x = r2() * W, y = r2() * H, s = r2();
+      c.fillStyle = `rgba(255,255,255,${0.15 + s * 0.6})`;
+      c.beginPath(); c.arc(x, y, s < 0.92 ? 0.8 + s : 1.6 + s, 0, Math.PI * 2); c.fill();
+      if (s > 0.985) {
+        const pr = c.createRadialGradient(x, y, 0, x, y, 14);
+        pr.addColorStop(0, 'rgba(190,220,255,.55)'); pr.addColorStop(1, 'rgba(190,220,255,0)');
+        c.fillStyle = pr; c.beginPath(); c.arc(x, y, 14, 0, Math.PI * 2); c.fill();
+      }
+    }
+    c.globalCompositeOperation = 'source-over';
+  })();
+
   // Sahne 1: süzülen mesaj balonları
   const balonKap = document.getElementById('balonlar');
   const balonSVG = (w, dolu) => `<svg width="${w}" height="${w * 0.78}" viewBox="0 0 100 78">
     <path d="M12 2 h76 a10 10 0 0 1 10 10 v38 a10 10 0 0 1 -10 10 h-50 l-18 16 v-16 h-8 a10 10 0 0 1 -10 -10 v-38 a10 10 0 0 1 10 -10z"
-      fill="${dolu ? '#E86030' : '#fff'}" fill-opacity="${dolu ? 0.9 : 0.16}" stroke="#fff" stroke-opacity="${dolu ? 0 : 0.5}" stroke-width="3"/>
-    <circle cx="32" cy="31" r="5" fill="#fff" fill-opacity=".8"/><circle cx="50" cy="31" r="5" fill="#fff" fill-opacity=".8"/><circle cx="68" cy="31" r="5" fill="#fff" fill-opacity=".8"/></svg>`;
+      fill="${dolu ? '#E86030' : '#fff'}" fill-opacity="${dolu ? 1 : 0.32}" stroke="#fff" stroke-opacity="${dolu ? 0 : 0.95}" stroke-width="4"/>
+    <circle cx="32" cy="31" r="6" fill="#fff"/><circle cx="50" cy="31" r="6" fill="#fff"/><circle cx="68" cy="31" r="6" fill="#fff"/></svg>`;
   const balonlar = [];
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 30; i++) {
     const d = document.createElement('div');
     d.className = 'balon';
-    const w = 40 + rnd() * 70;
-    d.innerHTML = balonSVG(w, rnd() < 0.25);
+    const w = 60 + rnd() * 70;
+    d.innerHTML = balonSVG(w, rnd() < 0.35);
+    d.style.filter = 'drop-shadow(0 6px 14px rgba(0,10,40,.35))';
     let x = rnd() * 1040 - 20;
     if (x > 120 && x < 860) x = x < 490 ? rnd() * 110 - 10 : 870 + rnd() * 120; // metnin önünü boş bırak
     d.style.left = x + 'px';
@@ -283,12 +329,11 @@
   tl.fromTo('#s3ikonlar .cizgi', { opacity: 0, attr: { x2: (i) => [285, 665][i] } },
     { opacity: 1, attr: { x2: (i) => [415, 795][i] }, duration: 0.4, stagger: 0.55, ease: 'none' }, 8.85);
   tl.to('#s3ikonlar .cizgi', { strokeDashoffset: -52, duration: 2.2, ease: 'none' }, 9.0);
-  tl.to('#s3ikonlar .ikon', { y: -10, duration: 0.7, ease: 'sine.inOut', yoyo: true, repeat: 1, stagger: 0.2 }, 9.9);
   cikBlur(['#s3kutu', '#s3metin', '#s3ikonlar'], 11.05);
 
   // --- Sahne 4 (11.4–15) ---
   tl.fromTo('#kureGrup', { y: 620 }, { y: 0, duration: 1.1, ease: 'power3.out' }, 11.3);
-  tl.to('#logo', { opacity: 0, duration: 0.5 }, 11.35); // referanstaki gibi: gezegen gelince logo kaybolur
+  // Müşteri kuralı: logo videonun tamamında görünür kalır (gezegen gelse de kaybolmaz).
   girBlur('#s4metin .satir', 11.55, 0.22);
   girBlur('#s4alt .satir', 12.3);
   ['#yay1', '#yay2', '#yay3'].forEach((y, i) => {
