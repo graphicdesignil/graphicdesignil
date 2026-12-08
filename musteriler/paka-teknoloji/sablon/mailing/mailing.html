@@ -10,121 +10,99 @@
     font-weight: 100 900;
     font-style: normal;
   }
-  :root {
-    --night: #06122E;
-    --navy: #0A1A3F;
-    --electric: #1E5BFF;
-    --electric2: #2F6BFF;
-    --neon: #3FA9FF;
-    --ice: #CFE8FF;
-  }
+  /* Ölçü kuralı: 600 × 1200 @1x  →  1200 × 2400 PNG (deviceScaleFactor 2) */
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--night); }
+  html, body { background: #06122E; }
   body { width: 600px; font-family: "Montserrat", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
 
   .mail {
     position: relative;
-    width: 600px;
+    width: 600px; height: 1200px;
     overflow: hidden;
+    display: flex; flex-direction: column;
     background:
-      radial-gradient(520px 340px at 85% 210px, rgba(47,107,255,.30), transparent 70%),
-      radial-gradient(420px 300px at 0% 900px, rgba(30,91,255,.16), transparent 70%),
-      linear-gradient(180deg, #06122E 0%, #0A1A3F 30%, #0B1E4A 58%, #0D2560 78%, #133A9E 86%, #1A4FE0 94%, #1E5BFF 100%);
+      radial-gradient(360px 220px at 88% 120px, rgba(47,107,255,.32), transparent 70%),
+      radial-gradient(380px 260px at 0% 640px, rgba(30,91,255,.14), transparent 70%),
+      linear-gradient(180deg, #06122E 0%, #0A1A3F 26%, #0B1E4A 56%, #0D2560 76%, #123797 85%, #1A4FE0 94%, #1E5BFF 100%);
   }
-  /* ince yıldız/toz dokusu */
   .mail::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background-image:
       radial-gradient(1px 1px at 40px 60px, rgba(255,255,255,.45), transparent 60%),
-      radial-gradient(1px 1px at 210px 30px, rgba(255,255,255,.35), transparent 60%),
-      radial-gradient(1px 1px at 330px 120px, rgba(255,255,255,.30), transparent 60%),
-      radial-gradient(1px 1px at 520px 40px, rgba(255,255,255,.40), transparent 60%),
-      radial-gradient(1px 1px at 470px 160px, rgba(255,255,255,.25), transparent 60%),
-      radial-gradient(1px 1px at 120px 230px, rgba(255,255,255,.25), transparent 60%);
+      radial-gradient(1px 1px at 230px 24px, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(1px 1px at 330px 70px, rgba(255,255,255,.30), transparent 60%),
+      radial-gradient(1px 1px at 540px 30px, rgba(255,255,255,.40), transparent 60%),
+      radial-gradient(1px 1px at 470px 52px, rgba(255,255,255,.25), transparent 60%);
   }
   section { position: relative; padding: 0 40px; }
 
   /* ---------- HERO ---------- */
-  .hero { height: 420px; padding-top: 34px; }
-  .hero .logo { width: 118px; display: block; position: relative; z-index: 3; }
+  .hero { height: 292px; padding-top: 28px; flex: none; }
+  .hero .logo { width: 96px; display: block; position: relative; z-index: 3; }
   .pill {
-    display: inline-block; margin-top: 40px; position: relative; z-index: 3;
-    padding: 8px 20px 8px 22px;
-    border: 1.5px solid var(--electric2);
-    border-radius: 999px;
+    display: inline-block; margin-top: 24px; position: relative; z-index: 3;
+    padding: 7px 18px 7px 20px;
+    border: 1.5px solid #2F6BFF; border-radius: 999px;
     background: rgba(6,18,46,.7);
-    color: #4D8BFF; font-weight: 800; font-size: 13px; line-height: 17px; letter-spacing: .26em;
+    color: #4D8BFF; font-weight: 800; font-size: 12px; line-height: 16px; letter-spacing: .26em;
     box-shadow: 0 0 14px rgba(47,107,255,.35), inset 0 0 10px rgba(47,107,255,.18);
   }
   h1 {
-    position: relative; z-index: 3;
-    margin-top: 20px;
-    font-weight: 800; font-size: 35px; line-height: 41px; letter-spacing: -.01em;
+    position: relative; z-index: 3; margin-top: 16px;
+    font-weight: 800; font-size: 31px; line-height: 37px; letter-spacing: -.01em;
     text-shadow: 0 2px 18px rgba(6,18,46,.6);
   }
-  .hero-art { position: absolute; right: 6px; top: 252px; width: 300px; height: 188px; z-index: 1; overflow: visible; }
+  .hero-art { position: absolute; left: 380px; top: 66px; width: 216px; height: 135px; z-index: 1; overflow: visible; }
 
   /* ---------- METİN ---------- */
-  .body p {
-    font-size: 15.5px; line-height: 25px; font-weight: 400;
-    color: rgba(255,255,255,.88);
-  }
-  .body p + p { margin-top: 14px; }
-  .divider {
-    height: 1px; margin: 30px 40px;
-    background: linear-gradient(90deg, transparent, rgba(63,169,255,.7), transparent);
-  }
+  .body p { font-size: 14.5px; line-height: 23px; font-weight: 400; color: rgba(255,255,255,.9); }
+  .body p + p { margin-top: 10px; }
+  .divider { flex: none; height: 1px; margin: 24px 40px; background: linear-gradient(90deg, transparent, rgba(63,169,255,.7), transparent); }
 
   /* ---------- HİZMETLER ---------- */
-  .services h2 {
-    font-weight: 600; font-size: 17px; line-height: 22px; color: var(--neon); letter-spacing: .01em;
-    margin-bottom: 16px;
-  }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .services h2 { font-weight: 600; font-size: 15.5px; line-height: 20px; color: #3FA9FF; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
   .card {
-    display: flex; align-items: center; gap: 12px;
-    min-height: 84px; padding: 14px 12px 14px 14px;
-    border-radius: 14px;
+    display: flex; align-items: center; gap: 11px;
+    min-height: 60px; padding: 8px 10px 8px 9px;
+    border-radius: 12px;
     background: linear-gradient(145deg, rgba(63,120,255,.16), rgba(10,26,63,.55) 60%);
     border: 1px solid rgba(80,150,255,.45);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 8px 22px rgba(2,8,24,.35);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 6px 16px rgba(2,8,24,.30);
   }
-  .card.wide { grid-column: 1 / span 2; width: calc(50% - 6px); justify-self: center; }
+  .card.wide { grid-column: 1 / span 2; width: calc(50% - 5px); justify-self: center; }
   .cube {
-    flex: 0 0 54px; width: 54px; min-width: 54px; height: 54px; border-radius: 12px;
-    position: relative;
+    flex: 0 0 40px; width: 40px; min-width: 40px; height: 40px; border-radius: 10px; position: relative;
     background: linear-gradient(160deg, rgba(160,210,255,.30), rgba(47,107,255,.12) 55%, rgba(30,91,255,.28));
     border: 1px solid rgba(150,205,255,.75);
-    box-shadow: 0 0 16px rgba(63,169,255,.45), inset 0 0 12px rgba(120,190,255,.25), inset 0 1px 0 rgba(255,255,255,.45);
+    box-shadow: 0 0 12px rgba(63,169,255,.45), inset 0 0 10px rgba(120,190,255,.25), inset 0 1px 0 rgba(255,255,255,.45);
     display: flex; align-items: center; justify-content: center;
   }
-  .cube::after { /* cam yansıması */
-    content: ""; position: absolute; left: 4px; top: 3px; width: 26px; height: 12px; border-radius: 8px;
-    background: linear-gradient(180deg, rgba(255,255,255,.28), transparent);
-  }
-  .cube svg { width: 32px; height: 32px; filter: drop-shadow(0 0 3px rgba(120,200,255,.9)); }
-  .cube svg * { fill: none; stroke: #E6F4FF; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .card span { font-weight: 600; font-size: 15px; line-height: 20px; color: #fff; }
+  .cube::after { content: ""; position: absolute; left: 3px; top: 2px; width: 19px; height: 9px; border-radius: 6px; background: linear-gradient(180deg, rgba(255,255,255,.28), transparent); }
+  .cube svg { width: 25px; height: 25px; filter: drop-shadow(0 0 2.5px rgba(120,200,255,.9)); }
+  .cube svg * { fill: none; stroke: #E6F4FF; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .card span { font-weight: 600; font-size: 14px; line-height: 18px; color: #fff; }
   .card span.tight { letter-spacing: -.022em; }
 
   /* ---------- CTA ---------- */
-  .cta { padding: 34px 40px 36px; text-align: center; }
+  .cta { padding: 26px 40px 26px; text-align: center; flex: none; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-    width: 300px; height: 52px; border-radius: 999px;
+    width: 300px; height: 50px; border-radius: 999px;
     background: linear-gradient(90deg, #1E5BFF, #2A63FF 60%, #2F6BFF);
     border: 1.5px solid rgba(190,225,255,.85);
     box-shadow: 0 0 22px rgba(47,107,255,.65), 0 6px 18px rgba(2,8,24,.45), inset 0 1px 0 rgba(255,255,255,.35);
-    color: #fff; font-weight: 700; font-size: 16px; letter-spacing: .005em;
+    color: #fff; font-weight: 700; font-size: 16px;
   }
   .btn svg { width: 20px; height: 20px; }
 
-  /* ---------- KAPANIŞ ---------- */
-  .closing { padding-top: 6px; padding-bottom: 40px; }
-  .closing p { font-size: 15.5px; line-height: 25px; color: #fff; }
-  .sign { margin-top: 22px; font-size: 15.5px; line-height: 24px; }
+  /* ---------- KAPANIŞ + İMZA ---------- */
+  .closing { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding-top: 2px; padding-bottom: 32px; }
+  .closing > p { margin-top: 2px; } .closing p { font-size: 14.5px; line-height: 23px; color: #fff; }
+  .sign-row { display: flex; align-items: flex-end; justify-content: space-between; }
+  .closing .logo-big { display: block; width: 150px; }
+  .sign { text-align: right; }
   .sign b { font-weight: 700; }
-  .closing .logo-big { display: block; width: 172px; margin-top: 34px; }
 </style>
 </head>
 <body>
@@ -170,12 +148,12 @@
           <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
         <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-        <linearGradient id="fadeL" gradientUnits="userSpaceOnUse" x1="-320" y1="0" x2="160" y2="0">
+        <linearGradient id="fadeL" gradientUnits="userSpaceOnUse" x1="-660" y1="0" x2="60" y2="0">
           <stop offset="0" stop-color="#fff" stop-opacity="0"/>
           <stop offset="1" stop-color="#fff" stop-opacity="1"/>
         </linearGradient>
-        <mask id="streamMask" maskUnits="userSpaceOnUse" x="-360" y="0" width="780" height="270">
-          <rect x="-360" y="0" width="780" height="270" fill="url(#fadeL)"/>
+        <mask id="streamMask" maskUnits="userSpaceOnUse" x="-720" y="0" width="1160" height="380">
+          <rect x="-720" y="0" width="1160" height="380" fill="url(#fadeL)"/>
         </mask>
         <clipPath id="cloudClip">
           <path d="M118 150 C88 150 74 128 86 108 C96 92 116 90 128 96 C134 70 160 56 186 62 C200 34 238 24 266 40 C292 26 334 40 338 74 C366 76 384 100 376 124 C370 142 354 150 336 150 Z"/>
@@ -184,11 +162,11 @@
 
       <!-- veri akışı çizgileri (bulutun altından sola-aşağı) -->
       <g mask="url(#streamMask)"><g filter="url(#glow)" fill="none" stroke-linecap="round">
-        <path d="M210 152 C204 172 160 180 90 186 C10 192 -150 194 -300 195" stroke="#3FA9FF" stroke-width="2" opacity=".9"/>
-        <path d="M222 152 C216 178 170 188 110 194 C40 200 -120 202 -260 203" stroke="#7CC4FF" stroke-width="1.4" opacity=".8"/>
-        <path d="M234 152 C230 184 190 196 140 202 C80 207 -40 209 -170 210" stroke="#BFE6FF" stroke-width="1.1" opacity=".75"/>
-        <path d="M246 152 C248 188 220 200 180 206 C140 210 60 212 -40 213" stroke="#3FA9FF" stroke-width="1.6" opacity=".7"/>
-        <path d="M198 152 C190 166 130 172 60 176 C-10 180 -160 182 -320 183" stroke="#2F6BFF" stroke-width="1.2" opacity=".6"/>
+        <path d="M210 152 C206 238 150 292 20 302 C-200 312 -420 316 -620 318" stroke="#3FA9FF" stroke-width="2.2" opacity=".9"/>
+        <path d="M222 152 C220 248 170 306 40 316 C-180 324 -400 328 -600 330" stroke="#7CC4FF" stroke-width="1.6" opacity=".8"/>
+        <path d="M234 152 C234 256 190 318 60 328 C-160 336 -380 340 -560 342" stroke="#BFE6FF" stroke-width="1.3" opacity=".75"/>
+        <path d="M246 152 C250 262 216 328 90 338 C-120 346 -300 350 -480 352" stroke="#3FA9FF" stroke-width="1.8" opacity=".7"/>
+        <path d="M198 152 C192 226 130 280 0 290 C-220 298 -440 302 -640 304" stroke="#2F6BFF" stroke-width="1.4" opacity=".6"/>
       </g></g>
       <!-- dikey ışık iplikleri -->
       <g opacity=".75">
@@ -301,8 +279,10 @@
   <!-- KAPANIŞ + İMZA -->
   <section class="closing">
     <p>İlginiz için teşekkür eder, iyi çalışmalar dileriz.</p>
-    <p class="sign">Saygılarımızla,<br><b>Paka Teknoloji</b></p>
-    <img class="logo-big" src="assets/paka-logo-beyaz.png" alt="Paka Teknoloji">
+    <div class="sign-row">
+      <img class="logo-big" src="assets/paka-logo-beyaz.png" alt="Paka Teknoloji">
+      <p class="sign">Saygılarımızla,<br><b>Paka Teknoloji</b></p>
+    </div>
   </section>
 
 </div>
