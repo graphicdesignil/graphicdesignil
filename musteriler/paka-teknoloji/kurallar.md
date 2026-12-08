@@ -29,6 +29,8 @@
 ## ✅ Mutlaka yapılacaklar
 - Montserrat kullan.
 
+
+
 ## Geçmiş geri bildirimler
 | Tarih | İş | Müşterinin söylediği | Çıkarılan kural |
 |---|---|---|---|

@@ -45,7 +45,7 @@
   section { position: relative; padding: 0 40px; }
 
   /* ---------- HERO ---------- */
-  .hero { height: 400px; padding-top: 34px; }
+  .hero { height: 420px; padding-top: 34px; }
   .hero .logo { width: 118px; display: block; position: relative; z-index: 3; }
   .pill {
     display: inline-block; margin-top: 40px; position: relative; z-index: 3;
@@ -62,7 +62,7 @@
     font-weight: 800; font-size: 35px; line-height: 41px; letter-spacing: -.01em;
     text-shadow: 0 2px 18px rgba(6,18,46,.6);
   }
-  .hero-art { position: absolute; right: 4px; top: 190px; width: 352px; height: 220px; z-index: 1; overflow: visible; }
+  .hero-art { position: absolute; right: 6px; top: 252px; width: 300px; height: 188px; z-index: 1; overflow: visible; }
 
   /* ---------- METİN ---------- */
   .body p {
@@ -170,12 +170,12 @@
           <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
         <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-        <linearGradient id="fadeL" gradientUnits="userSpaceOnUse" x1="-200" y1="0" x2="170" y2="0">
+        <linearGradient id="fadeL" gradientUnits="userSpaceOnUse" x1="-320" y1="0" x2="160" y2="0">
           <stop offset="0" stop-color="#fff" stop-opacity="0"/>
           <stop offset="1" stop-color="#fff" stop-opacity="1"/>
         </linearGradient>
-        <mask id="streamMask" maskUnits="userSpaceOnUse" x="-260" y="0" width="680" height="270">
-          <rect x="-260" y="0" width="680" height="270" fill="url(#fadeL)"/>
+        <mask id="streamMask" maskUnits="userSpaceOnUse" x="-360" y="0" width="780" height="270">
+          <rect x="-360" y="0" width="780" height="270" fill="url(#fadeL)"/>
         </mask>
         <clipPath id="cloudClip">
           <path d="M118 150 C88 150 74 128 86 108 C96 92 116 90 128 96 C134 70 160 56 186 62 C200 34 238 24 266 40 C292 26 334 40 338 74 C366 76 384 100 376 124 C370 142 354 150 336 150 Z"/>
@@ -184,11 +184,11 @@
 
       <!-- veri akışı çizgileri (bulutun altından sola-aşağı) -->
       <g mask="url(#streamMask)"><g filter="url(#glow)" fill="none" stroke-linecap="round">
-        <path d="M210 152 C200 182 150 190 90 200 C20 210 -80 214 -190 216" stroke="#3FA9FF" stroke-width="2" opacity=".9"/>
-        <path d="M222 152 C214 188 170 198 110 210 C50 220 -40 224 -150 226" stroke="#7CC4FF" stroke-width="1.4" opacity=".8"/>
-        <path d="M234 152 C230 194 190 206 140 220 C90 230 20 234 -80 236" stroke="#BFE6FF" stroke-width="1.1" opacity=".75"/>
-        <path d="M246 152 C248 198 220 214 180 228 C150 238 90 242 20 244" stroke="#3FA9FF" stroke-width="1.6" opacity=".7"/>
-        <path d="M198 152 C186 176 130 180 60 188 C0 194 -100 198 -210 200" stroke="#2F6BFF" stroke-width="1.2" opacity=".6"/>
+        <path d="M210 152 C204 172 160 180 90 186 C10 192 -150 194 -300 195" stroke="#3FA9FF" stroke-width="2" opacity=".9"/>
+        <path d="M222 152 C216 178 170 188 110 194 C40 200 -120 202 -260 203" stroke="#7CC4FF" stroke-width="1.4" opacity=".8"/>
+        <path d="M234 152 C230 184 190 196 140 202 C80 207 -40 209 -170 210" stroke="#BFE6FF" stroke-width="1.1" opacity=".75"/>
+        <path d="M246 152 C248 188 220 200 180 206 C140 210 60 212 -40 213" stroke="#3FA9FF" stroke-width="1.6" opacity=".7"/>
+        <path d="M198 152 C190 166 130 172 60 176 C-10 180 -160 182 -320 183" stroke="#2F6BFF" stroke-width="1.2" opacity=".6"/>
       </g></g>
       <!-- dikey ışık iplikleri -->
       <g opacity=".75">

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Paka Teknoloji · Hizmet Tanıtım Mailing</title>
+<style>
+  @font-face {
+    font-family: "Montserrat";
+    src: url("fonts/Montserrat-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+  }
+  :root {
+    --night: #06122E;
+    --navy: #0A1A3F;
+    --electric: #1E5BFF;
+    --electric2: #2F6BFF;
+    --neon: #3FA9FF;
+    --ice: #CFE8FF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--night); }
+  body { width: 600px; font-family: "Montserrat", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+
+  .mail {
+    position: relative;
+    width: 600px;
+    overflow: hidden;
+    background:
+      radial-gradient(520px 340px at 85% 210px, rgba(47,107,255,.30), transparent 70%),
+      radial-gradient(420px 300px at 0% 900px, rgba(30,91,255,.16), transparent 70%),
+      linear-gradient(180deg, #06122E 0%, #0A1A3F 30%, #0B1E4A 58%, #0D2560 78%, #133A9E 86%, #1A4FE0 94%, #1E5BFF 100%);
+  }
+  /* ince yıldız/toz dokusu */
+  .mail::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 40px 60px, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(1px 1px at 210px 30px, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(1px 1px at 330px 120px, rgba(255,255,255,.30), transparent 60%),
+      radial-gradient(1px 1px at 520px 40px, rgba(255,255,255,.40), transparent 60%),
+      radial-gradient(1px 1px at 470px 160px, rgba(255,255,255,.25), transparent 60%),
+      radial-gradient(1px 1px at 120px 230px, rgba(255,255,255,.25), transparent 60%);
+  }
+  section { position: relative; padding: 0 40px; }
+
+  /* ---------- HERO ---------- */
+  .hero { height: 420px; padding-top: 34px; }
+  .hero .logo { width: 118px; display: block; position: relative; z-index: 3; }
+  .pill {
+    display: inline-block; margin-top: 40px; position: relative; z-index: 3;
+    padding: 8px 20px 8px 22px;
+    border: 1.5px solid var(--electric2);
+    border-radius: 999px;
+    background: rgba(6,18,46,.7);
+    color: #4D8BFF; font-weight: 800; font-size: 13px; line-height: 17px; letter-spacing: .26em;
+    box-shadow: 0 0 14px rgba(47,107,255,.35), inset 0 0 10px rgba(47,107,255,.18);
+  }
+  h1 {
+    position: relative; z-index: 3;
+    margin-top: 20px;
+    font-weight: 800; font-size: 35px; line-height: 41px; letter-spacing: -.01em;
+    text-shadow: 0 2px 18px rgba(6,18,46,.6);
+  }
+  .hero-art { position: absolute; right: 6px; top: 252px; width: 300px; height: 188px; z-index: 1; overflow: visible; }
+
+  /* ---------- METİN ---------- */
+  .body p {
+    font-size: 15.5px; line-height: 25px; font-weight: 400;
+    color: rgba(255,255,255,.88);
+  }
+  .body p + p { margin-top: 14px; }
+  .divider {
+    height: 1px; margin: 30px 40px;
+    background: linear-gradient(90deg, transparent, rgba(63,169,255,.7), transparent);
+  }
+
+  /* ---------- HİZMETLER ---------- */
+  .services h2 {
+    font-weight: 600; font-size: 17px; line-height: 22px; color: var(--neon); letter-spacing: .01em;
+    margin-bottom: 16px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card {
+    display: flex; align-items: center; gap: 12px;
+    min-height: 84px; padding: 14px 12px 14px 14px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(63,120,255,.16), rgba(10,26,63,.55) 60%);
+    border: 1px solid rgba(80,150,255,.45);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 8px 22px rgba(2,8,24,.35);
+  }
+  .card.wide { grid-column: 1 / span 2; width: calc(50% - 6px); justify-self: center; }
+  .cube {
+    flex: 0 0 54px; width: 54px; min-width: 54px; height: 54px; border-radius: 12px;
+    position: relative;
+    background: linear-gradient(160deg, rgba(160,210,255,.30), rgba(47,107,255,.12) 55%, rgba(30,91,255,.28));
+    border: 1px solid rgba(150,205,255,.75);
+    box-shadow: 0 0 16px rgba(63,169,255,.45), inset 0 0 12px rgba(120,190,255,.25), inset 0 1px 0 rgba(255,255,255,.45);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cube::after { /* cam yansıması */
+    content: ""; position: absolute; left: 4px; top: 3px; width: 26px; height: 12px; border-radius: 8px;
+    background: linear-gradient(180deg, rgba(255,255,255,.28), transparent);
+  }
+  .cube svg { width: 32px; height: 32px; filter: drop-shadow(0 0 3px rgba(120,200,255,.9)); }
+  .cube svg * { fill: none; stroke: #E6F4FF; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .card span { font-weight: 600; font-size: 15px; line-height: 20px; color: #fff; }
+  .card span.tight { letter-spacing: -.022em; }
+
+  /* ---------- CTA ---------- */
+  .cta { padding: 34px 40px 36px; text-align: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    width: 300px; height: 52px; border-radius: 999px;
+    background: linear-gradient(90deg, #1E5BFF, #2A63FF 60%, #2F6BFF);
+    border: 1.5px solid rgba(190,225,255,.85);
+    box-shadow: 0 0 22px rgba(47,107,255,.65), 0 6px 18px rgba(2,8,24,.45), inset 0 1px 0 rgba(255,255,255,.35);
+    color: #fff; font-weight: 700; font-size: 16px; letter-spacing: .005em;
+  }
+  .btn svg { width: 20px; height: 20px; }
+
+  /* ---------- KAPANIŞ ---------- */
+  .closing { padding-top: 6px; padding-bottom: 40px; }
+  .closing p { font-size: 15.5px; line-height: 25px; color: #fff; }
+  .sign { margin-top: 22px; font-size: 15.5px; line-height: 24px; }
+  .sign b { font-weight: 700; }
+  .closing .logo-big { display: block; width: 172px; margin-top: 34px; }
+</style>
+</head>
+<body>
+<div class="mail" id="mail">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <img class="logo" src="assets/paka-logo-beyaz.png" alt="Paka Teknoloji">
+    <div class="pill">HİZMETLERİMİZ</div>
+    <h1>Teknolojik altyapınızı<br>birlikte güçlendirelim</h1>
+
+    <svg class="hero-art" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cloudFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9FD2FF" stop-opacity=".32"/>
+          <stop offset=".55" stop-color="#2F6BFF" stop-opacity=".16"/>
+          <stop offset="1" stop-color="#3FA9FF" stop-opacity=".42"/>
+        </linearGradient>
+        <linearGradient id="cloudStroke" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+          <stop offset=".5" stop-color="#7CC4FF" stop-opacity=".8"/>
+          <stop offset="1" stop-color="#3FA9FF" stop-opacity=".9"/>
+        </linearGradient>
+        <linearGradient id="tower" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1B2C5C"/>
+          <stop offset="1" stop-color="#0A1A3F"/>
+        </linearGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#BFE6FF" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#3FA9FF" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="warm" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#FFC27A" stop-opacity=".95"/>
+          <stop offset=".35" stop-color="#FF9A3D" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#FF9A3D" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="baseGlow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#7CC4FF" stop-opacity=".8"/>
+          <stop offset="1" stop-color="#1E5BFF" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2.2" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+        <linearGradient id="fadeL" gradientUnits="userSpaceOnUse" x1="-320" y1="0" x2="160" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+        </linearGradient>
+        <mask id="streamMask" maskUnits="userSpaceOnUse" x="-360" y="0" width="780" height="270">
+          <rect x="-360" y="0" width="780" height="270" fill="url(#fadeL)"/>
+        </mask>
+        <clipPath id="cloudClip">
+          <path d="M118 150 C88 150 74 128 86 108 C96 92 116 90 128 96 C134 70 160 56 186 62 C200 34 238 24 266 40 C292 26 334 40 338 74 C366 76 384 100 376 124 C370 142 354 150 336 150 Z"/>
+        </clipPath>
+      </defs>
+
+      <!-- veri akışı çizgileri (bulutun altından sola-aşağı) -->
+      <g mask="url(#streamMask)"><g filter="url(#glow)" fill="none" stroke-linecap="round">
+        <path d="M210 152 C204 172 160 180 90 186 C10 192 -150 194 -300 195" stroke="#3FA9FF" stroke-width="2" opacity=".9"/>
+        <path d="M222 152 C216 178 170 188 110 194 C40 200 -120 202 -260 203" stroke="#7CC4FF" stroke-width="1.4" opacity=".8"/>
+        <path d="M234 152 C230 184 190 196 140 202 C80 207 -40 209 -170 210" stroke="#BFE6FF" stroke-width="1.1" opacity=".75"/>
+        <path d="M246 152 C248 188 220 200 180 206 C140 210 60 212 -40 213" stroke="#3FA9FF" stroke-width="1.6" opacity=".7"/>
+        <path d="M198 152 C190 166 130 172 60 176 C-10 180 -160 182 -320 183" stroke="#2F6BFF" stroke-width="1.2" opacity=".6"/>
+      </g></g>
+      <!-- dikey ışık iplikleri -->
+      <g opacity=".75">
+        <rect x="196" y="150" width="1.2" height="40" fill="url(#beam)"/>
+        <rect x="206" y="150" width="1.2" height="54" fill="url(#beam)"/>
+        <rect x="218" y="150" width="1.2" height="34" fill="url(#beam)"/>
+        <rect x="230" y="150" width="1.2" height="60" fill="url(#beam)"/>
+        <rect x="242" y="150" width="1.2" height="44" fill="url(#beam)"/>
+        <rect x="254" y="150" width="1.2" height="30" fill="url(#beam)"/>
+        <rect x="266" y="150" width="1.2" height="48" fill="url(#beam)"/>
+      </g>
+      <ellipse cx="232" cy="154" rx="120" ry="10" fill="url(#baseGlow)" filter="url(#soft)"/>
+
+      <!-- cam bulut -->
+      <g clip-path="url(#cloudClip)">
+        <rect x="60" y="20" width="340" height="140" fill="url(#cloudFill)"/>
+        <!-- sunucu kuleleri -->
+        <g>
+          <rect x="150" y="92" width="26" height="60" fill="url(#tower)" stroke="#3FA9FF" stroke-opacity=".35"/>
+          <rect x="182" y="70" width="34" height="82" fill="url(#tower)" stroke="#3FA9FF" stroke-opacity=".45"/>
+          <rect x="222" y="58" width="40" height="94" fill="url(#tower)" stroke="#7CC4FF" stroke-opacity=".5"/>
+          <rect x="268" y="80" width="32" height="72" fill="url(#tower)" stroke="#3FA9FF" stroke-opacity=".45"/>
+          <rect x="306" y="98" width="24" height="54" fill="url(#tower)" stroke="#3FA9FF" stroke-opacity=".35"/>
+          <g fill="#7CC4FF">
+            <!-- pencere/led noktaları -->
+            <g opacity=".85">
+              <rect x="187" y="78" width="24" height="2"/><rect x="187" y="86" width="24" height="2"/><rect x="187" y="94" width="24" height="2"/><rect x="187" y="102" width="24" height="2"/><rect x="187" y="110" width="24" height="2"/><rect x="187" y="118" width="24" height="2"/><rect x="187" y="126" width="24" height="2"/><rect x="187" y="134" width="24" height="2"/>
+              <rect x="228" y="66" width="28" height="2"/><rect x="228" y="74" width="28" height="2"/><rect x="228" y="82" width="28" height="2"/><rect x="228" y="90" width="28" height="2"/><rect x="228" y="98" width="28" height="2"/><rect x="228" y="106" width="28" height="2"/><rect x="228" y="114" width="28" height="2"/><rect x="228" y="122" width="28" height="2"/><rect x="228" y="130" width="28" height="2"/><rect x="228" y="138" width="28" height="2"/>
+              <rect x="273" y="88" width="22" height="2"/><rect x="273" y="96" width="22" height="2"/><rect x="273" y="104" width="22" height="2"/><rect x="273" y="112" width="22" height="2"/><rect x="273" y="120" width="22" height="2"/><rect x="273" y="128" width="22" height="2"/><rect x="273" y="136" width="22" height="2"/>
+            </g>
+            <g opacity=".6">
+              <rect x="155" y="100" width="16" height="1.6"/><rect x="155" y="108" width="16" height="1.6"/><rect x="155" y="116" width="16" height="1.6"/><rect x="155" y="124" width="16" height="1.6"/><rect x="155" y="132" width="16" height="1.6"/>
+              <rect x="310" y="106" width="16" height="1.6"/><rect x="310" y="114" width="16" height="1.6"/><rect x="310" y="122" width="16" height="1.6"/><rect x="310" y="130" width="16" height="1.6"/>
+            </g>
+            <circle cx="252" cy="66" r="1.3" fill="#BFFFE0"/><circle cx="207" cy="78" r="1.3" fill="#BFFFE0"/><circle cx="291" cy="88" r="1.3" fill="#BFFFE0"/>
+          </g>
+        </g>
+        <!-- iç bulut sisi -->
+        <ellipse cx="300" cy="150" rx="70" ry="14" fill="#CFE8FF" opacity=".35" filter="url(#soft)"/>
+        <ellipse cx="150" cy="150" rx="60" ry="12" fill="#CFE8FF" opacity=".3" filter="url(#soft)"/>
+        <!-- üst cam yansıması -->
+        <path d="M150 70 C170 50 210 40 240 46" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" filter="url(#soft)"/>
+      </g>
+      <path d="M118 150 C88 150 74 128 86 108 C96 92 116 90 128 96 C134 70 160 56 186 62 C200 34 238 24 266 40 C292 26 334 40 338 74 C366 76 384 100 376 124 C370 142 354 150 336 150 Z"
+            fill="none" stroke="url(#cloudStroke)" stroke-width="2.2" filter="url(#glow)"/>
+      <line x1="112" y1="150" x2="342" y2="150" stroke="#CFE8FF" stroke-width="1.6" opacity=".9" filter="url(#glow)"/>
+      <!-- sıcak parlama (yalnızca bulut kenarında) -->
+      <circle cx="126" cy="97" r="16" fill="url(#warm)"/>
+      <circle cx="126" cy="97" r="1.8" fill="#FFE6C2"/>
+    </svg>
+  </section>
+
+  <!-- GİRİŞ -->
+  <section class="body">
+    <p>Telefon görüşmemize istinaden, Paka Teknoloji olarak sunduğumuz hizmet ve çözüm portföyümüz hakkında sizlere kısaca bilgi vermek isteriz.</p>
+    <p>Firmaların teknolojik altyapılarını güçlendirmek, operasyonel süreçlerini kolaylaştırmak ve ihtiyaçlarına uygun çözümler sunmak amacıyla farklı alanlarda hizmet vermekteyiz.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- HİZMETLER -->
+  <section class="services">
+    <h2>Başlıca hizmet alanlarımız:</h2>
+    <div class="grid">
+      <div class="card"><div class="cube">
+        <svg viewBox="0 0 32 32"><path d="M9 22h-.5A5.5 5.5 0 0 1 8 11.1 7.5 7.5 0 0 1 22.6 10 5.8 5.8 0 0 1 24 22h-1"/><path d="M13 16v9M10.5 18.5 13 16l2.5 2.5"/><path d="M19 25v-9M16.5 22.5 19 25l2.5-2.5"/></svg>
+      </div><span>Bulut Sunucu ve Bulut Altyapı Çözümleri</span></div>
+
+      <div class="card"><div class="cube">
+        <svg viewBox="0 0 32 32"><rect x="4" y="5" width="15" height="22" rx="2"/><path d="M4 12.3h15M4 19.6h15"/><circle cx="8" cy="8.7" r=".6"/><circle cx="8" cy="16" r=".6"/><circle cx="8" cy="23.3" r=".6"/><path d="M11.5 8.7h4M11.5 16h4M11.5 23.3h4"/><path d="M22 9h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" stroke-dasharray="2.2 2.2"/></svg>
+      </div><span>Fiziksel ve Sanal Sunucu Hizmetleri</span></div>
+
+      <div class="card"><div class="cube">
+        <svg viewBox="0 0 32 32"><rect x="7" y="11" width="18" height="18" rx="1.6"/><path d="M7 17h18M7 23h18"/><path d="M11 14h6M11 20h6M11 26h6"/><circle cx="21" cy="14" r=".6"/><circle cx="21" cy="20" r=".6"/><circle cx="21" cy="26" r=".6"/><path d="M16 8.2c-2.2-2-3.3-3.4-3.3-4.8a3.3 3.3 0 0 1 6.6 0c0 1.4-1.1 2.8-3.3 4.8Z"/></svg>
+      </div><span class="tight">Sunucu Barındırma (Hosting&nbsp;/&nbsp;Colocation)</span></div>
+
+      <div class="card"><div class="cube">
+        <svg viewBox="0 0 32 32"><ellipse cx="13" cy="8" rx="8" ry="3"/><path d="M5 8v14c0 1.7 3.6 3 8 3"/><path d="M21 8v6"/><path d="M5 15c0 1.7 3.6 3 8 3"/><path d="M28 22a5 5 0 1 1-1.5-3.6"/><path d="M27.2 15.8v3h-3"/></svg>
+      </div><span>Yedekleme ve Veri Güvenliği Çözümleri</span></div>
+
+      <div class="card"><div class="cube">
+        <svg viewBox="0 0 32 32"><path d="M16 3.5 26 7.5v7.3c0 6.3-4.2 11-10 13.7C10.2 25.8 6 21.1 6 14.8V7.5Z"/><rect x="11.5" y="14.5" width="9" height="7" rx="1.3"/><path d="M13.3 14.5v-2a2.7 2.7 0 0 1 5.4 0v2"/><path d="M16 17.4v1.4"/></svg>
+      </div><span>Siber Güvenlik Hizmetleri</span></div>
+
+      <div class="card"><div class="cube">
+        <svg viewBox="0 0 32 32"><circle cx="16" cy="6.5" r="3"/><circle cx="6.5" cy="24" r="3"/><circle cx="25.5" cy="24" r="3"/><circle cx="16" cy="18" r="2.2"/><path d="M16 9.5v6.3M14.2 19.4l-5.3 3M17.8 19.4l5.3 3M9.5 24h13"/></svg>
+      </div><span>Network ve Altyapı Çözümleri</span></div>
+
+      <div class="card wide"><div class="cube">
+        <svg viewBox="0 0 32 32"><rect x="3.5" y="6" width="25" height="19" rx="2.2"/><path d="M3.5 11h25"/><circle cx="7" cy="8.5" r=".5"/><circle cx="9.5" cy="8.5" r=".5"/><path d="M12.5 15l-3 3 3 3M19.5 15l3 3-3 3M17.3 14l-2.6 8"/></svg>
+      </div><span>Lisanslama ve Yazılım Çözümleri</span></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TEKLİF + TOPLANTI -->
+  <section class="body">
+    <p>İhtiyaçlarınıza ve mevcut teknolojik altyapınıza uygun çözümleri değerlendirmek, size özel fiyatlandırma ve teklif çalışması hazırlamak isteriz.</p>
+    <p>Uygun olduğunuz bir zamanda kısa bir toplantı gerçekleştirerek ihtiyaçlarınızı daha detaylı değerlendirmekten memnuniyet duyarız.</p>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <div class="btn" id="btn">Referanslarımızı İnceleyin
+      <svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
+    </div>
+  </section>
+
+  <!-- KAPANIŞ + İMZA -->
+  <section class="closing">
+    <p>İlginiz için teşekkür eder, iyi çalışmalar dileriz.</p>
+    <p class="sign">Saygılarımızla,<br><b>Paka Teknoloji</b></p>
+    <img class="logo-big" src="assets/paka-logo-beyaz.png" alt="Paka Teknoloji">
+  </section>
+
+</div>
+</body>
+</html>
