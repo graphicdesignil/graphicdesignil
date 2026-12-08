@@ -7,17 +7,27 @@
 - **Sektör:** Endüstriyel otomasyon ürünleri distribütörü (web: abmarketotomasyon.com). Market/perakende değil. Reklamlarda temsil ettiği markaların ürünlerini tanıtır (ör. LNC CNC kontrolörleri).
 - **İletişim kişisi ve onay süreci:** (henüz bilinmiyor)
 - **Kanallar:** Sektör dergisi reklamı (baskı) · diğerleri henüz bilinmiyor
+- **Dergi ölçüsü:** 210 × 280 mm net (trim), her yandan **5 mm taşma payı**, kesim işaretli. Adobe Illustrator'da hazırlanıp PDF verilir.
 
 ## Marka kimliği
-- **Logo kullanımı:** (logo dosyası bekleniyor: `varliklar/` altına konacak)
+- **Logo kullanımı:** AB Market logosu dikey (simge üstte, "AB MARKET" yazısı altta) ve **büyük** kullanılır, genelde **sağ alt köşede**. Koyu zeminde yazı beyaz, açık zeminde gri olur. Simge her zaman sarı→turuncu→kırmızı gradyanlı kalır. AB Market logo dosyası henüz gelmedi.
+- **Partner/ürün markası:** Tanıtılan ürünün markası (ör. LNC) da sayfada yer alır; genelde sol üstte veya ürün bilgisinin hemen üstünde. Partner logosu orijinal renkleriyle, bozulmadan kullanılır. LNC logosu: `varliklar/partner-logolar/lnc-logo.ai` (lacivert ≈ #034A8A, sarı ≈ #F5BE00, slogan gri).
 - **Renkler:** Logo renkleri. Logo, sarıdan turuncu-kırmızıya geçen bir sonsuzluk (∞) simgesi ve "AB MARKET" yazısından oluşuyor. Örnek JPEG'den ölçülen yaklaşık değerler: sarı ≈ #ECAC1E, turuncu-kırmızı ≈ #D8552B. Kesin HEX/CMYK değerleri orijinal logo dosyası gelince düzeltilecek.
-  - Logo renkleri yalnızca logoda kalmaz. Görselin bazı kısımlarında **tasarım öğesi** olarak da kullanılır (şerit, blok, çerçeve, vurgu alanı gibi). Hangi biçimlerde kullanıldığı örnek tasarımlar incelenince netleştirilecek. *(Kaynak: müşteri temsilcisi, 2026-12-08)*
-- **Yazı tipleri:** **Futura**. *(Kaynak: müşteri temsilcisi, 2026-12-08)* Hangi kalınlıkların kullanıldığı örnekler incelenince eklenecek.
-- **Görsel dil:** (örnek tasarımlar incelenince doldurulacak)
+  - Örneklerden ölçülen vurgu tonları: sarı ≈ #EAAE18 / #F2C421, kırmızı ≈ #EC2B29.
+  - Zemin olarak **koyu lacivert / gece mavisi** (≈ #0C1D27, #1D3155, #21529C) çok kullanılıyor; partner markası LNC'nin laciverti ile de uyumlu.
+  - Logo renkleri yalnızca logoda kalmaz. Görselin bazı kısımlarında **tasarım öğesi** olarak da kullanılır (şerit, blok, çerçeve, vurgu alanı gibi). *(Kaynak: müşteri temsilcisi, 2026-12-08)* Ajansın kendi işlerinde görülen biçimler:
+    - Sayfayı ikiye bölen, sarıdan kırmızıya geçen **ince çapraz çizgi** (v1).
+    - Özellik kutularının **gradyanlı, yuvarlak köşeli çerçeveleri** ve altlarında parlayan ışık çizgisi (v3).
+    - Arka planda düşük opaklıkta, büyük **sonsuzluk simgesi filigranı** (v3).
+    - Görsel ile metin alanını ayıran **yatay sarı→turuncu→kırmızı şerit** (v4).
+    - Ürün serisinin ikinci satırı ("CNC Kontrolör") logo sarısı veya kırmızısıyla vurgulanır.
+- **Yazı tipleri:** **Futura**. *(Kaynak: müşteri temsilcisi, 2026-12-08)* Başlık ve ürün adı **Futura Bold/Heavy**, madde metinleri **Futura Book/Medium**. Başlık büyük-küçük harf karışık (cümle düzeni), tamamen büyük harf değil. Baskı dosyasında fontlar eğriye çevrilir.
+- **Görsel dil:** Endüstriyel / yüksek teknoloji. Otomotiv üretim hattı, robot kollar, fabrika içi; dijital ızgara, ışık noktaları, ağ çizgileri gibi teknoloji efektleriyle. Fotoğraf üzerine koyu mavi ton/gradyan bindirilir, metin okunur kalır. Ürünler (gerçek ürün fotoğrafları, dekupe) gruplanmış halde, yansımalı zemin üstünde öne çıkar.
+- **Sayfa düzeni (dergi tam sayfa):** Büyük başlık (beyaz veya lacivert) → partner logosu → ürün serisi adı (2 satır, 2. satır renkli) → teknik özellikler (6 madde, bullet ya da kutu içinde) → ürün grubu → sağ altta büyük AB Market logosu. İsteğe bağlı QR kod (v4'te sağ üstte).
 
 ## Dil ve ton
-- **Hitap:** (henüz bilinmiyor)
-- **Ton:** (henüz bilinmiyor)
+- **Hitap:** Siz ("Kontrol Artık Tamamen Sizde.")
+- **Ton:** Kendinden emin, teknik, kısa. Başlık tek güçlü cümle; altında teknik özellikler net ve ölçülebilir (eksen sayısı, protokoller, ekran boyutu).
 - **Kullanılan kalıplar ve imza cümleler:**
 
 ## ❌ Asla yapılmayacaklar
@@ -27,9 +37,19 @@
 ## ✅ Mutlaka yapılacaklar
 
 - Tüm metinlerde Futura kullan.
+- Teslimden önce metinde boşluk ve yazım kontrolü yap (v3'te "ArtıkTamamen" bitişik kalmış; bu tür hata olmayacak).
+- Teknik terimleri üreticinin yazdığı gibi yaz: MECHATROLINK-II, RTEX, EtherCAT, G/M kod, QUI Designer, LNC Motion Macro.
+- Gerçek ürün fotoğrafları kullan; yapay zekayla ürün görseli üretme.
 - Logo renklerini görselin içinde tasarım öğesi olarak da kullan; renk paleti logo dışına çıkmasın.
 
 ## Referans notları
+
+### 2026-12-08 · Ajansın kendi işleri: LNC APAC dergi sayfası, 4 versiyon
+Dosyalar: `referanslar/2026-lnc-apac-dergi-v1…v4*.pdf` (önizlemeler: `referanslar/onizleme/v1–v4.jpg`)
+- **v1:** Solda koyu lacivert panel (logo, ürün adı, 6 madde, ürünler), sağda mavi dijital efektli fabrika fotoğrafı ve dizüstüyle mühendis; ikisini sarı→kırmızı çapraz çizgi böler. AB Market logosu sağ altta.
+- **v2:** Gece şehri + dijital küp ve dokunan el; başlık üstte ortada; alt yarıda LNC logosu, ürün adı, maddeler ve ürün grubu; ağ çizgili mavi zemin.
+- **v3:** Üstte iki logo yan yana (AB Market solda, LNC sağda), lacivert başlık tek satır; sarı robotlu otomotiv hattı fotoğrafı; altta lacivert zemin, sonsuzluk filigranı, 6 özellik gradyan çerçeveli kutularda.
+- **v4:** Açık zemin. Üstte LNC logosu ve QR; ortada mavi tonlu karoser fotoğrafı ve beyaz başlık; yatay gradyan şerit; altta lacivert/kırmızı ürün adı, maddeler, ürünler ve sağ altta büyük AB Market logosu.
 
 ### 2026-12-08 · Müşterinin yapay zekaya yaptırdığı LNC APAC dergi sayfası
 Dosya: `referanslar/2026-musteri-yapay-zeka-lnc-apac-dergi-ornegi.jpg`
