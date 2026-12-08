@@ -1,13 +1,13 @@
 # Brief · AB Market × LNC APAC dergi sayfası
 
 **Müşteri:** AB Market (endüstriyel otomasyon distribütörü). Kurallar: `musteriler/ab-market/kurallar.md` · Stil rehberi: `referanslar/stil-rehberi.md`
-**Tarih:** 2026-12-08 · **Son tarih:** (bekleniyor)
+**Tarih:** 2026-12-08 · **Dergi:** otomotiv otomasyon dergisi
 
 ## Amaç
 LNC APAC Serisi CNC kontrolörünü sektör dergisinde tanıtmak; AB Market'i LNC'nin Türkiye'deki çözüm ortağı olarak göstermek.
 
 ## Hedef kitle
-Takım tezgâhı üreticileri, makine imalatçıları, otomasyon mühendisleri, fabrika teknik yöneticileri.
+Otomotiv sektöründeki üretim ve otomasyon profesyonelleri; takım tezgâhı üreticileri, makine imalatçıları, otomasyon mühendisleri, fabrika teknik yöneticileri.
 
 ## Kanal ve format
 Sektör dergisi, tam sayfa baskı. **210 × 280 mm net + her yandan 5 mm taşma**, kesim işaretli. CMYK, fontlar eğrili PDF, görseller 300 dpi hedef.
@@ -27,7 +27,7 @@ Müşteri ajansın 4 versiyonunu seçmedi, yapay zekaya yaptırdığı örneği 
 - **Başlık (değişmez):** "Kontrol Artık Tamamen Sizde."
 - **Ürün:** LNC APAC Serisi CNC Kontrolör.
 - **Web:** www.abmarketotomasyon.com · QR bu adrese gider (vektör: `musteriler/ab-market/varliklar/qr/`).
-- **Telefon:** +90 212 320 20 00 (müşteri örneğinden; teyit bekleniyor).
+- **Telefon kullanılmaz** (müşteri kuralı).
 - Teknik bilgiler (ajans versiyonlarındaki onaylı metinden): Linux tabanlı, grafik arayüzlü 10.4" dokunmatik ekran · 2 eksen pulse, maksimum 32 eksen desteği · MECHATROLINK-II / RTEX / EtherCAT ve pulse/step kontrol desteği · G/M kod desteği, gerçek zamanlı PLC, LNC Motion Macro altyapısı · QUI Designer ile sürükle-bırak özel ekran tasarımı, DLL ile PC'den kontrol · Aynı anda 2 iş dosyası (path) ile tek veya çift kafalı makine otomasyonu.
 
 ## Varlıklar
@@ -40,4 +40,4 @@ Müşteri ajansın 4 versiyonunu seçmedi, yapay zekaya yaptırdığı örneği 
 ## Açık konular
 - Futura font dosyası (sistemde yok).
 - Arka plan fotoğrafının kaynağı.
-- Telefon teyidi, son tarih.
+- "LNC Türkiye Çözüm Ortağı" ifadesi teyit edilmedi, kullanılmayacak.

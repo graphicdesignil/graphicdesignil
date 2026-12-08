@@ -6,7 +6,7 @@
 ## Künye
 - **Sektör:** Endüstriyel otomasyon ürünleri distribütörü (web: abmarketotomasyon.com). Market/perakende değil. Reklamlarda temsil ettiği markaların ürünlerini tanıtır (ör. LNC CNC kontrolörleri).
 - **İletişim kişisi ve onay süreci:** (henüz bilinmiyor)
-- **Kanallar:** Sektör dergisi reklamı (baskı) · diğerleri henüz bilinmiyor
+- **Kanallar:** Sektör dergisi reklamı (baskı; LNC APAC işi otomotiv otomasyon dergisi için) · diğerleri henüz bilinmiyor
 - **Dergi ölçüsü:** 210 × 280 mm net (trim), her yandan **5 mm taşma payı**, kesim işaretli. Adobe Illustrator'da hazırlanıp PDF verilir.
 
 ## Marka kimliği
@@ -45,6 +45,7 @@
 - Teknik terimleri üreticinin yazdığı gibi yaz: MECHATROLINK-II, RTEX, EtherCAT, G/M kod, QUI Designer, LNC Motion Macro.
 - Gerçek ürün fotoğrafları kullan; yapay zekayla ürün görseli üretme.
 - **Ürün görselleri birebir kullanılır, üründe hiçbir değişiklik yapılmaz** (renk, şekil, ekran içeriği, etiket, logo dahil; yapay zeka ile yeniden üretme, büyütme/iyileştirme yok). Sadece dekupe, ölçekleme, yerleşim, gölge ve yansıma serbest. *(Kaynak: müşteri temsilcisi, 2026-12-08)*
+- **Reklamlarda telefon numarası kullanılmaz.** İletişim bandında logo, web adresi ve QR yeterli. *(Kaynak: müşteri temsilcisi, 2026-12-08)*
 - QR kod web sitesine gider: http://www.abmarketotomasyon.com. Vektör dosya: `varliklar/qr/ab-market-qr-web.pdf` / `.svg` (22 × 22 mm, okutma testi yapıldı). Baskıda siyahı K100 olarak ayarla.
 - Baskı dosyası: 210 × 280 mm net + 5 mm taşma, CMYK, fontlar eğrili, görseller 300 dpi hedef.
 - Logo renklerini görselin içinde tasarım öğesi olarak da kullan; renk paleti logo dışına çıkmasın.
