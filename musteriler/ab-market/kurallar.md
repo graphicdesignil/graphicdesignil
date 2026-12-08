@@ -22,6 +22,7 @@
     - Görsel ile metin alanını ayıran **yatay sarı→turuncu→kırmızı şerit** (v4).
     - Ürün serisinin ikinci satırı ("CNC Kontrolör") logo sarısı veya kırmızısıyla vurgulanır.
 - **Yazı tipleri:** **Futura**. *(Kaynak: müşteri temsilcisi, 2026-12-08)* Başlık ve ürün adı **Futura Bold/Heavy**, madde metinleri **Futura Book/Medium**. Başlık büyük-küçük harf karışık (cümle düzeni), tamamen büyük harf değil. Baskı dosyasında fontlar eğriye çevrilir.
+- **Ürün görselleri:** `varliklar/urunler/<marka-urun>/` altında. LNC APAC: 4 dekupe (şeffaf zeminli) WEBP, her biri 1000×1000 px. Baskıda 300 dpi'da en fazla ≈ 80 mm genişliğe kadar kullanılabilir; daha büyük kullanılacaksa daha yüksek çözünürlüklü dosya istenir. Arka ünitedeki küçük yazılar biraz bulanık, ürünü büyütüp yazıları öne çıkarma.
 - **Görsel dil:** Endüstriyel / yüksek teknoloji. Otomotiv üretim hattı, robot kollar, fabrika içi; dijital ızgara, ışık noktaları, ağ çizgileri gibi teknoloji efektleriyle. Fotoğraf üzerine koyu mavi ton/gradyan bindirilir, metin okunur kalır. Ürünler (gerçek ürün fotoğrafları, dekupe) gruplanmış halde, yansımalı zemin üstünde öne çıkar.
 - **Sayfa düzeni (dergi tam sayfa):** Büyük başlık (beyaz veya lacivert) → partner logosu → ürün serisi adı (2 satır, 2. satır renkli) → teknik özellikler (6 madde, bullet ya da kutu içinde) → ürün grubu → sağ altta büyük AB Market logosu. İsteğe bağlı QR kod (v4'te sağ üstte).
 
