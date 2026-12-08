@@ -27,3 +27,4 @@
 | `musteriler/sekom/referanslar/funfact-03-nasa-birim-karisikligi.mp4` | Sekom | Fun Fact Friday videosu, 15 sn | Poppins, turuncu vurgulu başlık, turuncu çizgili bilgi kutusu, flat illüstrasyon, sabit logo + açılan rozet |
 | `musteriler/ingram/referanslar/zebra-rewards-emailing-1334x2000.jpg` | Ingram Micro × Zebra | E-mailing, dikey 1334×2000 | Bantlı düzen, "50" dev rakam overlay, 01-02-03 adım bandı, QR'lı siyah CTA |
 | `musteriler/ingram/referanslar/zebra-rewards-post-4x5-1600x2000.jpg` | Ingram Micro × Zebra | Sosyal post 4:5, 1600×2000 | Soru başlık, fotoğraf üstünde zincir beyaz daireler (adımlar), siyah CTA |
+| `musteriler/ingram/referanslar/2026-ingram-ofis-ekip-post-1080.jpg` | Ingram Micro | Kurumsal ekip postu, 1080×1080 | Tam kadraj fotoğraf, sağ kenarda dikey mavi kenar grafiği (bloklar ve yarım daire), sol altta beyaz Ingram logosu |
