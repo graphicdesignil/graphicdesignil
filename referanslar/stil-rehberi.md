@@ -21,3 +21,4 @@
 | Dosya | Müşteri | İş türü | Öne çıkan özellikler |
 |---|---|---|---|
 | `musteriler/sekom/referanslar/funfact-03-nasa-birim-karisikligi.mp4` | Sekom | Fun Fact Friday videosu, 15 sn | Poppins, turuncu vurgulu başlık, turuncu çizgili bilgi kutusu, flat illüstrasyon, sabit logo + açılan rozet |
+| `musteriler/paka-teknoloji/referanslar/2026-blog-bulut-bilisim-post.jpg` | Paka Teknoloji | Blog postu, 4:5 statik | Gece laciverti → elektrik mavisi gradyan, cam bulut + sunucular + ışık akışı, cam küp ikonlar, sol üstte mavi çerçeveli "BLOG" hap etiketi, beyaz kalın 2 satır başlık, sol altta beyaz logo |

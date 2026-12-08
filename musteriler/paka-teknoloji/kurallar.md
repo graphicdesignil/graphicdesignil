@@ -1,0 +1,34 @@
+# Paka Teknoloji · Müşteri Kuralları
+
+> Bu dosya müşterinin değişmez kurallarıdır. Tüm ekip her işte önce bunu okur.
+> Yeni bir kural öğrenildiği anda buraya eklenir; tarih ve kaynak da yazılır.
+
+## Künye
+- **Sektör:** BT altyapı hizmetleri (bulut sunucu, fiziksel/sanal sunucu, colocation, yedekleme, siber güvenlik, network, lisanslama)
+- **Kanallar:** Instagram/LinkedIn feed (4:5, blog postları), e-posta (mailing)
+
+## Hazır varlıklar
+- `varliklar/paka-logo-beyaz.png`: Müşterinin orijinal dosyası (350×121, şeffaf, beyaz). Altıgen "P" sembolü + "PAKA" + altında "TEKNOLOJİ". Yalnızca koyu/mavi zeminde kullanılır.
+
+## Marka kimliği
+- **Font:** **Montserrat.** _(Kaynak: kullanıcı, 2026-12-08, mailing işi)_
+- **Logo:** Beyaz logo, sol altta, zeminin en açık (elektrik mavisi) bölümünde. _(Referans posttan gözlem)_
+- **Renkler (referans posttan gözlem):** Gece lacivert (~#06122E / #0A1A3F) → elektrik/kraliyet mavisi (~#1E5BFF / #2F6BFF). Vurgu: neon mavi ışık (~#3FA9FF), çok az sıcak turuncu parlama.
+- **Görsel dil:** Gece, koyu lacivert atmosfer; cam (glassmorphism) bulut, sunucu kuleleri, parlayan veri akışı çizgileri, cam küp içinde ince çizgili ikonlar (bulut, kalkan-kilit, dişli, sunucu, grafik). Gerçekçi 3B render hissi.
+- **Etiket/rozet:** Mavi çerçeveli, içi koyu, yuvarlatılmış hap (pill) kutu; içinde geniş harf aralıklı, kalın, mavi büyük harf (ör. "BLOG").
+- **Başlık:** Beyaz, kalın (Bold/ExtraBold), sola dayalı, 2 satır, sol üstte.
+
+## Dil ve ton
+- **Hitap:** Siz (kurumsal, resmî ve nazik). _(Mail metninden)_
+- **Ton:** Kurumsal, güven veren, çözüm odaklı.
+- **İmza:** "Saygılarımızla, Paka Teknoloji"
+
+## ❌ Asla yapılmayacaklar
+-
+
+## ✅ Mutlaka yapılacaklar
+- Montserrat kullan.
+
+## Geçmiş geri bildirimler
+| Tarih | İş | Müşterinin söylediği | Çıkarılan kural |
+|---|---|---|---|
