@@ -17,7 +17,7 @@
   - "AB MARKET" yazısı: **gri C45 M36 Y35 K1 (ekran ≈ #9D9D9C)**. Koyu zeminde beyaz kullanılır.
   - Baskıda CMYK değerleri esas alınır; HEX değerleri yalnızca ekran önizlemesi içindir.
   - Örneklerden ölçülen vurgu tonları: sarı ≈ #EAAE18 / #F2C421, kırmızı ≈ #EC2B29.
-  - Zemin olarak **koyu lacivert / gece mavisi** (≈ #0C1D27, #1D3155, #21529C) çok kullanılıyor; partner markası LNC'nin laciverti ile de uyumlu.
+  - Ajansın reddedilen versiyonlarında zemin **koyu lacivert / gece mavisi** idi (≈ #0C1D27, #1D3155, #21529C). Müşteri aydınlık zemini tercih etti; lacivert artık zemin olarak değil, üst bant, başlık rengi gibi vurgu alanlarında kullanılmalı.
   - Logo renkleri yalnızca logoda kalmaz. Görselin bazı kısımlarında **tasarım öğesi** olarak da kullanılır (şerit, blok, çerçeve, vurgu alanı gibi). *(Kaynak: müşteri temsilcisi, 2026-12-08)* Ajansın kendi işlerinde görülen biçimler:
     - Sayfayı ikiye bölen, sarıdan kırmızıya geçen **ince çapraz çizgi** (v1).
     - Özellik kutularının **gradyanlı, yuvarlak köşeli çerçeveleri** ve altlarında parlayan ışık çizgisi (v3).
@@ -49,6 +49,8 @@
 ## Referans notları
 
 ### 2026-12-08 · Ajansın kendi işleri: LNC APAC dergi sayfası, 4 versiyon
+> ⚠️ **Müşteri bu 4 versiyonun hiçbirini seçmedi.** Yerine kendi yapay zeka örneğini gönderdi (aşağıda). Bu versiyonlar yön olarak değil, sadece teknik standart (ölçü, logo renk kullanımı, Futura) için referanstır.
+
 Dosyalar: `referanslar/2026-lnc-apac-dergi-v1…v4*.pdf` (önizlemeler: `referanslar/onizleme/v1–v4.jpg`)
 - **v1:** Solda koyu lacivert panel (logo, ürün adı, 6 madde, ürünler), sağda mavi dijital efektli fabrika fotoğrafı ve dizüstüyle mühendis; ikisini sarı→kırmızı çapraz çizgi böler. AB Market logosu sağ altta.
 - **v2:** Gece şehri + dijital küp ve dokunan el; başlık üstte ortada; alt yarıda LNC logosu, ürün adı, maddeler ve ürün grubu; ağ çizgili mavi zemin.
@@ -58,7 +60,12 @@ Dosyalar: `referanslar/2026-lnc-apac-dergi-v1…v4*.pdf` (önizlemeler: `referan
 ### 2026-12-08 · Müşterinin yapay zekaya yaptırdığı LNC APAC dergi sayfası
 Dosya: `referanslar/2026-musteri-yapay-zeka-lnc-apac-dergi-ornegi.jpg`
 
-**Bu bizim standardımız değil.** Müşteri fikir vermek için gönderdi; temsilcimizin talimatı: aynısını yapmayacağız, bizimki daha profesyonel ve hatasız olacak. Buradan yalnızca müşterinin beklediği içerik ve kurgu öğrenilir:
+**Müşterinin istediği yön budur** (ajansın 4 versiyonunu reddedip bunu "böyle bir şey istiyorum" diye gönderdi). Ama kalite ve uygulama standardımız değil; temsilcimizin talimatı: aynısını yapmayacağız, bizimki daha profesyonel ve hatasız olacak. Bu örnekten çıkan müşteri tercihleri (ajans versiyonlarıyla karşılaştırınca):
+- **Aydınlık, ferah, temiz** sayfa: beyaz/açık gri zemin, parlak ve net fabrika atmosferi. Karanlık, gece, dijital efektli ve kalabalık sayfalar tercih edilmedi.
+- **Tek kahraman ürün görseli**, sayfanın ortasında büyük. 6 ürünlük grup yerine 1–2 ürün.
+- **Az metin:** 6 maddelik teknik liste yerine **3 özellik**, her biri ikon + kısa başlık + tek satır açıklama.
+- **Düzenli ve kurumsal kurgu:** üstte iki logoyu taşıyan bant, altta iletişim bandı (logo, telefon, web, QR). Net bölümler, bol boşluk.
+Diğer gözlemler:
 - Sayfa iki marka taşıyor: üstte ürün markası (LNC) solda, AB Market sağda. Altta AB Market iletişim bandı (logo, telefon, web, QR).
 - Kurgu: büyük başlık + ürün adı, ürün fotoğrafı, 3 özellik ikonu ve kısa açıklaması, altta iletişim.
 - Hitap "siz" ("Kontrol Artık Tamamen Sizde.").
@@ -69,3 +76,4 @@ Kaçınılacak yapay zeka hataları: ürün ekranındaki ve cihaz etiketlerindek
 ## Geçmiş geri bildirimler
 | Tarih | İş | Müşterinin söylediği | Çıkarılan kural |
 |---|---|---|---|
+| 2026-12-08 | LNC APAC dergi sayfası (ajansın 4 versiyonu) | Hiçbirini seçmedi; yapay zekaya kendi örneğini yaptırıp "böyle bir şey istiyorum" diye gönderdi. | Aydınlık ve sade sayfa, tek büyük ürün, 3 ikonlu özellik, üst logo bandı + alt iletişim bandı. Koyu/gece/dijital efektli ve metin yoğun tasarımlardan kaçın. Örneğin aynısı yapılmaz; aynı yön, daha profesyonel ve hatasız uygulanır. |
