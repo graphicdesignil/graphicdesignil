@@ -13,7 +13,7 @@
 - **Logolar:** `musteriler/ingram/varliklar/`
   - `ingram-micro-logo-mavi.png`: Ingram Micro, mavi, şeffaf zemin
   - `zebra-logo-siyah.png`: Zebra (ortak marka), siyah, şeffaf zemin
-  - `hpe-logo-renkli.svg`: HPE (ortak marka). "HP" siyah, "E" HPE yeşili `#01A982`. Koyu zeminde "HP" kısmı beyaz yapılır. Orijinal dosya: `hpe-logo-renkli-orijinal.svg`.
+  - `hpe-logo-renkli.svg`: HPE (ortak marka). "HP" siyah, "E" HPE yeşili `#01A982`. Koyu zeminde siyah katmanın tamamı (HP ve E'nin üst çubuğu) beyaz yapılır, yeşil element değişmez. Orijinal dosya: `hpe-logo-renkli-orijinal.svg`.
   - `ingram-kenar-grafigi-sag.png`: Ingram'ın dikey kenar grafiği. Mavi `#0078BC` bloklardan ve yarım daire kesiklerinden oluşuyor, 55×736 px. *(2026-12-08)*
 - **Logo yerleşimi:** Üstte beyaz bir şerit var. Ingram Micro sol üstte, iş ortağının logosu sağ üstte duruyor ve ikisi aynı görsel ağırlıkta. *(Zebra Rewards örneklerinden)* Bu düzen her iş için zorunlu değil. Kullanıcı HPE işinde logoları yan yana istedi; koyu zeminde beyaz şerit olmadan da kullanılabilir. *(2026-12-08)*
 - **Renkler** (örneklerden ölçüldü):
@@ -29,7 +29,7 @@
 ## Dil ve ton
 - **Hitap:** Siz. *(örnek işlerden)*
 - **Ton:** Davetkâr ve teşvik edici, net ve kurumsal.
-- **Kalıplar:** Başlık iki satırdan oluşuyor: beyaz bir soru ya da cümle, altında açık mavi vurgu. Örnek: "Zebra ürünlerini satarak / Puan kazanıyor musunuz?". Adım adım anlatım (01, 02, 03) kullanılıyor. CTA her zaman "Hemen Katılın". "Puan" ve "Ödül" büyük harfle yazılıyor.
+- **Kalıplar:** Başlık iki satırdan oluşuyor: beyaz bir soru ya da cümle, altında açık mavi vurgu. Örnek: "Zebra ürünlerini satarak / Puan kazanıyor musunuz?". Adım adım anlatım (01, 02, 03) kullanılıyor. CTA her zaman "Hemen Katılın" (Türkçe işlerde; İngilizce işlerde müşteri metnindeki CTA kullanılır). "Puan" ve "Ödül" büyük harfle yazılıyor.
 
 ## ❌ Asla yapılmayacaklar
 
@@ -39,7 +39,7 @@
 
 - Font her zaman Inter olur. *(2026-12-08, kullanıcı)*
 - Ortak marka işlerinde Ingram logosu ile iş ortağının logosu yan yana kullanılır. *(2026-12-08, kullanıcı, HPE davetiyesi)*
-- Kenar grafiği (`ingram-kenar-grafigi-sag.png`) tasarımın sağ kenarına bitişik ve tam yükseklikte kullanılır. Örnek: `referanslar/2026-ingram-ofis-ekip-post-1080.jpg`. *(2026-12-08, kullanıcı)*
+- Kenar grafiği (`ingram-kenar-grafigi-sag.png`) tasarımın sağ kenarına bitişik ve tam yükseklikte kullanılır. Örnek: `referanslar/2026-ingram-ofis-ekip-post-1080.jpg`. Ölçü: 1080 px genişlikte mavi bant yaklaşık 75 px olur (genişliğin yaklaşık %7'si). 55×736'lık PNG oranı korunarak büyütülürse bant 50 px çıkar; bu yanlış. Vektör versiyonu: `varliklar/ingram-kenar-grafigi-sag-1080.svg`. *(2026-12-08, kullanıcı)*
 - Ortak marka işlerinde iş ortağının renkleri kullanılabilir. HPE işinde HPE yeşili `#01A982` kullanıldı. *(2026-12-08, kullanıcı)*
 - İki logo da her işte görünür olur, eşit ağırlıkta yan yana durur. Beyaz üst şerit isteğe bağlıdır. *(2026-12-08 güncellendi)*
 - Alt kısımda siyah bir CTA bandı olur ("Hemen Katılın"). E-mailing'de bu banda QR kod eklenir.
