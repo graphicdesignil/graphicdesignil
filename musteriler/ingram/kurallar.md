@@ -20,7 +20,8 @@
   - Siyah `#000000`: başlık bandı ve alt CTA bandı
   - Beyaz: logo şeridi, zemin ve daireler
   - Koyu gri `#6B6B6B`: açıklama bandı
-- **Yazı tipleri:** Başlıklar geometrik ve kalın bir sans-serif (Poppins Bold/ExtraBold benzeri). Gövde metni ince/regular bir sans-serif.
+- **Yazı tipi: Inter.** Ingram işlerinde tüm metinlerde (başlık, gövde, CTA) yalnızca Inter kullanılır. Başlıklar Bold/ExtraBold, gövde Regular/Light olur. Font dosyaları `araclar/fonts/inter/inter.css` altında. *(2026-12-08, kullanıcı)*
+  - Önceki notta örneklerden çıkarılan "Poppins benzeri" tahmini geçersizdir. 2026-12-07 Zebra 5x işi Poppins ile teslim edildi.
 - **Görsel dil:** Gerçek fotoğraf kullanılıyor: depo ortamında gülümseyen, iş kıyafetli çalışanlar (tablet, dosya). Fotoğrafın üstüne yarı saydam mavi dev rakam ("50") ya da mavi geometrik bloklar biniyor.
 
 ## Dil ve ton
@@ -34,6 +35,7 @@
 
 ## ✅ Mutlaka yapılacaklar
 
+- Font her zaman Inter olur. *(2026-12-08, kullanıcı)*
 - İki logo da her işte üst şeritte yer alır. *(örnek işlerden çıkarım, teyit bekliyor)*
 - Alt kısımda siyah bir CTA bandı olur ("Hemen Katılın"). E-mailing'de bu banda QR kod eklenir.
 
@@ -43,4 +45,4 @@
 | 2026-12-07 | Zebra Rewards yıl sonu mailing | "Yıl bitimine kadar Zebra Rewards mailinglerine ağırlık verin." Ek soru sorulmadı: "Mailden ve görselden ne anlıyorsan ona göre yap." | Müşteri detaylı brief vermeyebilir. Kampanya bilgisi Zebra'nın resmi görselinden ve mailden çıkarılır, varsayımlar teslimde not edilir. |
 
 ## Şablonlar
-- `musteriler/ingram/sablon/zebra-5x/`: Zebra Rewards 5x yıl sonu e-mailing (1334×2000) ve post (1600×2000) HTML şablonları. Playwright ile render edilir. Poppins fontu `araclar/fonts/` altında. *(2026-12-07)*
+- `musteriler/ingram/sablon/zebra-5x/`: Zebra Rewards 5x yıl sonu e-mailing (1334×2000) ve post (1600×2000) HTML şablonları. Playwright ile render edilir. Bu şablon Poppins ile yapıldı. Yeniden kullanırken fontu Inter'e çevirin: `araclar/fonts/inter/inter.css`, `font-family:'Inter'`. *(2026-12-07)*
