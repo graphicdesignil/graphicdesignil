@@ -62,7 +62,7 @@
     font-weight: 800; font-size: 35px; line-height: 41px; letter-spacing: -.01em;
     text-shadow: 0 2px 18px rgba(6,18,46,.6);
   }
-  .hero-art { position: absolute; right: 4px; top: 206px; width: 368px; height: 230px; z-index: 1; }
+  .hero-art { position: absolute; right: 4px; top: 206px; width: 368px; height: 230px; z-index: 1; overflow: visible; }
 
   /* ---------- METİN ---------- */
   .body p {
@@ -111,7 +111,7 @@
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 12px;
     width: 300px; height: 52px; border-radius: 999px;
-    background: linear-gradient(90deg, #1E5BFF, #2F6BFF 60%, #3A7BFF);
+    background: linear-gradient(90deg, #1E5BFF, #2A63FF 60%, #2F6BFF);
     border: 1.5px solid rgba(190,225,255,.85);
     box-shadow: 0 0 22px rgba(47,107,255,.65), 0 6px 18px rgba(2,8,24,.45), inset 0 1px 0 rgba(255,255,255,.35);
     color: #fff; font-weight: 700; font-size: 16px; letter-spacing: .005em;
@@ -169,19 +169,26 @@
           <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
         <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+        <linearGradient id="fadeL" gradientUnits="userSpaceOnUse" x1="-20" y1="0" x2="190" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+        </linearGradient>
+        <mask id="streamMask" maskUnits="userSpaceOnUse" x="-40" y="0" width="460" height="270">
+          <rect x="-40" y="0" width="460" height="270" fill="url(#fadeL)"/>
+        </mask>
         <clipPath id="cloudClip">
           <path d="M118 150 C88 150 74 128 86 108 C96 92 116 90 128 96 C134 70 160 56 186 62 C200 34 238 24 266 40 C292 26 334 40 338 74 C366 76 384 100 376 124 C370 142 354 150 336 150 Z"/>
         </clipPath>
       </defs>
 
       <!-- veri akışı çizgileri (bulutun altından sola-aşağı) -->
-      <g filter="url(#glow)" fill="none" stroke-linecap="round">
+      <g mask="url(#streamMask)"><g filter="url(#glow)" fill="none" stroke-linecap="round">
         <path d="M210 152 C200 190 150 196 90 214 C50 226 20 236 -10 248" stroke="#3FA9FF" stroke-width="2" opacity=".9"/>
         <path d="M222 152 C214 196 170 206 110 224 C70 236 40 244 10 252" stroke="#7CC4FF" stroke-width="1.4" opacity=".8"/>
         <path d="M234 152 C230 200 190 214 140 232 C110 242 80 250 60 256" stroke="#BFE6FF" stroke-width="1.1" opacity=".75"/>
         <path d="M246 152 C248 200 220 222 180 240 C160 248 140 254 120 258" stroke="#3FA9FF" stroke-width="1.6" opacity=".7"/>
         <path d="M198 152 C186 182 130 186 60 200 C30 206 10 212 -10 218" stroke="#2F6BFF" stroke-width="1.2" opacity=".6"/>
-      </g>
+      </g></g>
       <!-- dikey ışık iplikleri -->
       <g opacity=".75">
         <rect x="196" y="150" width="1.2" height="40" fill="url(#beam)"/>
