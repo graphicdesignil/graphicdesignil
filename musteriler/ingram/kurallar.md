@@ -15,7 +15,7 @@
   - `zebra-logo-siyah.png`: Zebra (ortak marka), siyah, şeffaf zemin
   - `hpe-logo-renkli.svg`: HPE (ortak marka). "HP" siyah, "E" HPE yeşili `#01A982`. Koyu zeminde "HP" kısmı beyaz yapılır. Orijinal dosya: `hpe-logo-renkli-orijinal.svg`.
   - `ingram-kenar-grafigi-sag.png`: Ingram'ın dikey kenar grafiği. Mavi `#0078BC` bloklardan ve yarım daire kesiklerinden oluşuyor, 55×736 px. *(2026-12-08)*
-- **Logo yerleşimi:** Üstte beyaz bir şerit var. Ingram Micro sol üstte, iş ortağının logosu sağ üstte duruyor ve ikisi aynı görsel ağırlıkta. *(örnek işlerden)*
+- **Logo yerleşimi:** Üstte beyaz bir şerit var. Ingram Micro sol üstte, iş ortağının logosu sağ üstte duruyor ve ikisi aynı görsel ağırlıkta. *(Zebra Rewards örneklerinden)* Bu düzen her iş için zorunlu değil. Kullanıcı HPE işinde logoları yan yana istedi; koyu zeminde beyaz şerit olmadan da kullanılabilir. *(2026-12-08)*
 - **Renkler** (örneklerden ölçüldü):
   - Ingram mavisi `#2376BC`: logo, adım bandı, CTA başlıkları
   - Açık mavi `#4DAEF8` / `#51B2FF`: başlıktaki vurgu satırı, büyük rakamlar
@@ -41,7 +41,7 @@
 - Ortak marka işlerinde Ingram logosu ile iş ortağının logosu yan yana kullanılır. *(2026-12-08, kullanıcı, HPE davetiyesi)*
 - Kenar grafiği (`ingram-kenar-grafigi-sag.png`) tasarımın sağ kenarına bitişik ve tam yükseklikte kullanılır. Örnek: `referanslar/2026-ingram-ofis-ekip-post-1080.jpg`. *(2026-12-08, kullanıcı)*
 - Ortak marka işlerinde iş ortağının renkleri kullanılabilir. HPE işinde HPE yeşili `#01A982` kullanıldı. *(2026-12-08, kullanıcı)*
-- İki logo da her işte üst şeritte yer alır. *(örnek işlerden çıkarım, teyit bekliyor)*
+- İki logo da her işte görünür olur, eşit ağırlıkta yan yana durur. Beyaz üst şerit isteğe bağlıdır. *(2026-12-08 güncellendi)*
 - Alt kısımda siyah bir CTA bandı olur ("Hemen Katılın"). E-mailing'de bu banda QR kod eklenir.
 
 ## Geçmiş geri bildirimler
