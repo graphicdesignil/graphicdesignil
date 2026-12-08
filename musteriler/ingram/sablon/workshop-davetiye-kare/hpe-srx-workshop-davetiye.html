@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ingram Micro × HPE · SRX Firewall Hands-on Workshop · 1080×1080</title>
+<!--
+  Kaynak dosya. 1080×1080 CSS px; 2160×2160 için deviceScaleFactor 2 ile render edilir.
+  Font: yalnızca Inter (araclar/fonts/inter/inter.css). Konsept: "Güvenli Hat".
+-->
+<link rel="stylesheet" href="../../../../araclar/fonts/inter/inter.css">
+<style>
+  :root{
+    --zemin:#0B1622; --ingram:#0078BC; --acik:#4DAEF8; --yesil:#01A982;
+    --beyaz:#FFFFFF; --govde:#C9D6E3; --sol:64px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1080px;overflow:hidden;background:var(--zemin)}
+  body{font-family:'Inter',sans-serif;color:var(--beyaz);-webkit-font-smoothing:antialiased;
+       font-feature-settings:"ss01" 0,"cv11" 0}
+  .kanvas{position:relative;width:1080px;height:1080px;overflow:hidden;
+    background:
+      radial-gradient(ellipse 620px 520px at 860px 330px, rgba(0,120,188,.20), rgba(0,120,188,0) 70%),
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px) 0 0/40px 40px,
+      var(--zemin);}
+
+  /* Topoloji katmanı */
+  .topoloji{position:absolute;left:0;top:0;width:1080px;height:1080px;pointer-events:none}
+
+  /* Logolar */
+  .logolar{position:absolute;left:var(--sol);top:56px;height:44px;display:flex;align-items:center;gap:28px}
+  .logolar .ingram{height:40px;display:block}
+  .logolar .ayrac{width:1px;height:44px;background:rgba(255,255,255,.30)}
+  .logolar .hpe{height:44px;display:block}
+
+  /* Başlık */
+  .baslik{position:absolute;left:var(--sol);top:158px;font-weight:800;font-size:76px;line-height:1.04;letter-spacing:-0.025em}
+  .baslik .s2{color:var(--yesil);display:block}
+
+  /* Slogan */
+  .slogan{position:absolute;left:var(--sol);top:344px;display:flex;align-items:center;gap:12px}
+  .cip{font-weight:600;font-size:26px;line-height:1;padding:11px 18px 12px;border:2px solid var(--ingram);border-radius:4px;
+       background:rgba(0,120,188,.14);letter-spacing:-0.01em;display:flex;align-items:center;gap:10px}
+  .cip i{width:8px;height:8px;border-radius:50%;background:var(--yesil);display:block}
+  .eylem{position:absolute;left:var(--sol);top:412px;font-weight:600;font-size:26px;color:var(--acik);letter-spacing:-0.01em}
+
+  /* Gövde */
+  .govde{position:absolute;left:var(--sol);top:472px;width:800px;font-weight:400;font-size:22px;line-height:1.48;color:var(--govde)}
+  .govde b{font-weight:600;color:var(--beyaz)}
+
+  /* Bilgi satırı */
+  .bilgi{position:absolute;left:var(--sol);top:612px;width:876px;display:flex;align-items:stretch;
+         border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+  .bilgi .k{display:flex;align-items:center;gap:12px;padding:22px 18px 22px 0}
+  .bilgi .k + .k{padding-left:18px;border-left:1px solid rgba(255,255,255,.14)}
+  .bilgi svg{width:32px;height:32px;flex:none}
+  .bilgi span{font-weight:700;font-size:25px;line-height:1.18;letter-spacing:-0.018em;white-space:nowrap}
+  .bilgi .konum{flex:1;padding-right:0}
+
+  /* Laptop notu */
+  .not{position:absolute;left:var(--sol);top:752px;width:860px;display:flex;align-items:flex-start;gap:16px}
+  .not svg{width:30px;height:30px;flex:none;margin-top:1px}
+  .not p{font-weight:400;font-size:20px;line-height:1.45;color:var(--govde)}
+
+  /* Hayalet "20" */
+  .hayalet{position:absolute;right:112px;top:612px;font-weight:900;font-size:440px;line-height:1;letter-spacing:-0.06em;
+           color:rgba(1,169,130,.08);-webkit-text-stroke:2px rgba(1,169,130,.14);pointer-events:none}
+
+  /* CTA bandı */
+  .bant{position:absolute;left:0;right:0;bottom:0;height:196px;background:#000}
+  .bant::before{content:"";position:absolute;left:0;top:0;width:1005px;height:2px;background:var(--yesil)}
+  .bant .ic{position:absolute;left:var(--sol);top:0;bottom:0;width:876px;display:flex;align-items:center;justify-content:space-between}
+  .kontenjan .ust{font-weight:500;font-size:24px;color:var(--govde);letter-spacing:-0.005em}
+  .kontenjan .alt{font-weight:800;font-size:54px;line-height:1.05;letter-spacing:-0.03em;margin-top:2px}
+  .kontenjan .alt em{font-style:normal;color:var(--yesil)}
+  .buton{height:68px;padding:0 24px 0 28px;background:var(--yesil);color:var(--zemin);border-radius:4px;
+         display:flex;align-items:center;gap:14px;font-weight:700;font-size:23px;letter-spacing:-0.01em;white-space:nowrap}
+  .buton svg{width:26px;height:26px}
+
+  /* Kenar grafiği */
+  .kenar{position:absolute;top:0;right:0;width:75px;height:1080px;display:block}
+</style>
+</head>
+<body>
+<div class="kanvas">
+
+  <!-- Güvenli Hat topolojisi: soldan gelen düzensiz hatlar, yeşil firewall çizgisi, sağda düzenli çıkış -->
+  <svg class="topoloji" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="giris" x1="0" x2="1">
+        <stop offset="0" stop-color="#0078BC" stop-opacity="0"/>
+        <stop offset="1" stop-color="#0078BC" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="fw" gradientUnits="userSpaceOnUse" x1="0" y1="96" x2="0" y2="600">
+        <stop offset="0" stop-color="#01A982" stop-opacity="0"/>
+        <stop offset=".18" stop-color="#01A982" stop-opacity="1"/>
+        <stop offset=".82" stop-color="#01A982" stop-opacity="1"/>
+        <stop offset="1" stop-color="#01A982" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="isilti" x="-200%" y="-10%" width="500%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+    </defs>
+
+    <!-- giriş hatları (firewall öncesi, düzensiz). Küçük metnin arkasından geçmez. -->
+    <g stroke="url(#giris)" stroke-width="1.5" fill="none" opacity=".5">
+      <polyline points="560,128 690,128 742,180 870,180"/>
+      <polyline points="780,112 830,152 830,262 868,300"/>
+      <polyline points="620,330 704,330 764,390 870,390"/>
+      <polyline points="430,458 640,458 660,450 870,450"/>
+    </g>
+    <g fill="#4DAEF8" opacity=".6">
+      <circle cx="690" cy="128" r="3"/><circle cx="742" cy="180" r="3"/>
+      <circle cx="830" cy="152" r="3"/><circle cx="830" cy="262" r="3"/>
+      <circle cx="704" cy="330" r="3"/><circle cx="764" cy="390" r="3"/>
+      <circle cx="640" cy="458" r="3"/><circle cx="760" cy="450" r="3"/>
+    </g>
+    <!-- engellenen trafik: firewall'da kesilen kesikli hat -->
+    <g stroke="#4DAEF8" stroke-width="1.5" fill="none" opacity=".4" stroke-dasharray="4 6">
+      <polyline points="740,592 820,592 860,560"/>
+    </g>
+
+    <!-- firewall -->
+    <line x1="870" y1="96" x2="870" y2="600" stroke="url(#fw)" stroke-width="10" filter="url(#isilti)" opacity=".55"/>
+    <line x1="870" y1="96" x2="870" y2="600" stroke="url(#fw)" stroke-width="3"/>
+    <g fill="#0B1622" stroke="#01A982" stroke-width="2">
+      <circle cx="870" cy="180" r="6"/><circle cx="870" cy="300" r="6"/><circle cx="870" cy="390" r="6"/>
+      <circle cx="870" cy="450" r="6"/>
+    </g>
+    <!-- engellenen paket: firewall üzerinde çarpı -->
+    <g stroke="#01A982" stroke-width="2" stroke-linecap="round">
+      <line x1="864" y1="548" x2="876" y2="560"/><line x1="876" y1="548" x2="864" y2="560"/>
+    </g>
+
+    <!-- çıkış hatları (firewall sonrası, düzenli, kenar grafiğinin bloklarına bağlanır) -->
+    <g stroke="#0078BC" stroke-width="1.5" opacity=".8">
+      <line x1="876" y1="180" x2="1012" y2="180"/>
+      <line x1="876" y1="300" x2="1012" y2="300"/>
+      <line x1="876" y1="390" x2="1012" y2="390"/>
+      <line x1="876" y1="450" x2="1012" y2="450"/>
+    </g>
+    <g fill="#4DAEF8">
+      <circle cx="952" cy="180" r="3"/><circle cx="952" cy="300" r="3"/><circle cx="952" cy="390" r="3"/>
+      <circle cx="952" cy="450" r="3"/>
+    </g>
+  </svg>
+
+  <div class="hayalet" aria-hidden="true">20</div>
+
+  <!-- Logolar -->
+  <div class="logolar">
+    <img class="ingram" src="../../varliklar/ingram-micro-logo-beyaz.png" alt="Ingram Micro">
+    <div class="ayrac"></div>
+    <svg class="hpe" viewBox="0 0 504 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HPE">
+      <path fill="#01A982" d="M391.2,81.27v35.46h112.8v27.27h-141.6V54h141.6v27.27h-112.8Z"/>
+      <path fill="#FFFFFF" d="M276.672594,0h-89.254102v144h28.8v-36.607031h60.008203c37.913732,0,59.691797-21.58976,59.691797-53.394507,0-32.012974-21.778065-53.998462-59.245898-53.998462ZM274.791734,79.792969h-58.573242V27.27h58.573242c22.679354,0,31.280859,10.483755,31.280859,26.728462,0,16.079472-8.601505,25.794507-31.280859,25.794507ZM391.2,40.629932h-28.8V0h141.6v27.27h-112.8v13.359932ZM151.2,0v144h-28.8v-59.015918H28.8v59.015918H0V0h28.8v57.384082h93.6V0h28.8Z"/>
+    </svg>
+  </div>
+
+  <!-- Başlık -->
+  <h1 class="baslik">HPE SRX Firewall <span class="s2">Hands-on Workshop</span></h1>
+
+  <!-- Slogan -->
+  <div class="slogan">
+    <div class="cip"><i></i>Configure.</div>
+    <div class="cip"><i></i>Secure.</div>
+    <div class="cip"><i></i>Monitor.</div>
+  </div>
+  <div class="eylem">Experience SRX in Action!</div>
+
+  <!-- Gövde (müşteri metni, 2. paragraf, birebir) -->
+  <p class="govde">Guided by the Ingram Micro technical team, you will gain firsthand experience with SRX Firewall and Security Director solutions through four virtual lab exercises based on real-world security scenarios.</p>
+
+  <!-- Bilgi satırı -->
+  <div class="bilgi">
+    <div class="k">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#4DAEF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2"/>
+      </svg>
+      <span>16 March 2027</span>
+    </div>
+    <div class="k">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#4DAEF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
+      </svg>
+      <span>09:00–16:00</span>
+    </div>
+    <div class="k konum">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#4DAEF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 21.5s-7-6.2-7-11.8A7 7 0 0 1 19 9.7c0 5.6-7 11.8-7 11.8z"/><circle cx="12" cy="9.7" r="2.6"/>
+      </svg>
+      <span>Ingram Micro Türkiye Office,<br>Istanbul</span>
+    </div>
+  </div>
+
+  <!-- Laptop notu (birebir) -->
+  <div class="not">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#4DAEF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/><path d="M10 19.5h4"/>
+    </svg>
+    <p>Please bring your own laptop with Google Chrome installed to participate in the hands-on exercises.</p>
+  </div>
+
+  <!-- CTA bandı -->
+  <div class="bant">
+    <div class="ic">
+      <div class="kontenjan">
+        <div class="ust">Places are limited to</div>
+        <div class="alt"><em>20</em> participants!</div>
+      </div>
+      <div class="buton">Reserve your spot today!
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0B1622" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ingram kenar grafiği: sağ kenara bitişik, tam yükseklik, 75×1080 (örnek postla aynı ölçü) -->
+  <img class="kenar" src="../../varliklar/ingram-kenar-grafigi-sag-1080.svg" alt="">
+</div>
+</body>
+</html>

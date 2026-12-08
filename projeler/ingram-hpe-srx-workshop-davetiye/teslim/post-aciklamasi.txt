@@ -1,0 +1,16 @@
+HPE SRX Firewall Hands-on Workshop
+Configure. Secure. Monitor. Experience SRX in Action!
+
+We invite you to join our hands-on workshop hosted by Ingram Micro to explore HPE SRX Firewall technologies and enhance your technical expertise in network security.
+
+Guided by the Ingram Micro technical team, you will gain firsthand experience with SRX Firewall and Security Director solutions through four virtual lab exercises based on real-world security scenarios.
+
+📅 16 March 2027
+⏰ 09:00–16:00
+📍 Ingram Micro Türkiye Office, Istanbul
+
+💻 Please bring your own laptop with Google Chrome installed to participate in the hands-on exercises.
+
+Places are limited to 20 participants!
+
+Go beyond theory, experience real-world security scenarios, and strengthen your technical expertise. Reserve your spot today!

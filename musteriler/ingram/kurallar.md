@@ -14,7 +14,9 @@
   - `ingram-micro-logo-mavi.png`: Ingram Micro, mavi, şeffaf zemin
   - `zebra-logo-siyah.png`: Zebra (ortak marka), siyah, şeffaf zemin
   - `hpe-logo-renkli.svg`: HPE (ortak marka). "HP" siyah, "E" HPE yeşili `#01A982`. Koyu zeminde siyah katmanın tamamı (HP ve E'nin üst çubuğu) beyaz yapılır, yeşil element değişmez. Orijinal dosya: `hpe-logo-renkli-orijinal.svg`.
-  - `ingram-kenar-grafigi-sag.png`: Ingram'ın dikey kenar grafiği. Mavi `#0078BC` bloklardan ve yarım daire kesiklerinden oluşuyor, 55×736 px. *(2026-12-08)*
+  - `ingram-kenar-grafigi-sag-1080.svg`: Kenar grafiğinin vektörü, örnek posttan çizildi. 75×1080, `#0078BC`. **Kullanılacak dosya bu.**
+  - `ingram-micro-logo-beyaz.png`: Ingram logosu, beyaz, koyu zeminler için.
+  - `ingram-kenar-grafigi-sag.png`: Ingram'ın dikey kenar grafiği (eski, düşük çözünürlüklü; geometrisi örnek postla tam tutmuyor). Mavi `#0078BC` bloklardan ve yarım daire kesiklerinden oluşuyor, 55×736 px. *(2026-12-08)*
 - **Logo yerleşimi:** Üstte beyaz bir şerit var. Ingram Micro sol üstte, iş ortağının logosu sağ üstte duruyor ve ikisi aynı görsel ağırlıkta. *(Zebra Rewards örneklerinden)* Bu düzen her iş için zorunlu değil. Kullanıcı HPE işinde logoları yan yana istedi; koyu zeminde beyaz şerit olmadan da kullanılabilir. *(2026-12-08)*
 - **Renkler** (örneklerden ölçüldü):
   - Ingram mavisi `#2376BC`: logo, adım bandı, CTA başlıkları
@@ -51,3 +53,4 @@
 
 ## Şablonlar
 - `musteriler/ingram/sablon/zebra-5x/`: Zebra Rewards 5x yıl sonu e-mailing (1334×2000) ve post (1600×2000) HTML şablonları. Playwright ile render edilir. Bu şablon Poppins ile yapıldı. Yeniden kullanırken fontu Inter'e çevirin: `araclar/fonts/inter/inter.css`, `font-family:'Inter'`. *(2026-12-07)*
+- `musteriler/ingram/sablon/workshop-davetiye-kare/`: Koyu temalı, 1080 kare etkinlik/workshop davetiyesi (HPE SRX işi, "Güvenli Hat"). Font Inter. Kenar grafiği `varliklar/ingram-kenar-grafigi-sag-1080.svg` dosyasından gelir. Render: 1080 viewport, deviceScaleFactor 2. *(2026-12-08)*

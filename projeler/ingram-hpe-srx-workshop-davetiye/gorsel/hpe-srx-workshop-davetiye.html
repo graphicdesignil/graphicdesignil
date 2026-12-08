@@ -31,7 +31,7 @@
   .logolar{position:absolute;left:var(--sol);top:56px;height:44px;display:flex;align-items:center;gap:28px}
   .logolar .ingram{height:40px;display:block}
   .logolar .ayrac{width:1px;height:44px;background:rgba(255,255,255,.30)}
-  .logolar .hpe{height:38px;display:block}
+  .logolar .hpe{height:44px;display:block}
 
   /* Başlık */
   .baslik{position:absolute;left:var(--sol);top:158px;font-weight:800;font-size:76px;line-height:1.04;letter-spacing:-0.025em}
@@ -67,7 +67,8 @@
            color:rgba(1,169,130,.08);-webkit-text-stroke:2px rgba(1,169,130,.14);pointer-events:none}
 
   /* CTA bandı */
-  .bant{position:absolute;left:0;right:0;bottom:0;height:196px;background:#000;border-top:2px solid var(--yesil)}
+  .bant{position:absolute;left:0;right:0;bottom:0;height:196px;background:#000}
+  .bant::before{content:"";position:absolute;left:0;top:0;width:1005px;height:2px;background:var(--yesil)}
   .bant .ic{position:absolute;left:var(--sol);top:0;bottom:0;width:876px;display:flex;align-items:center;justify-content:space-between}
   .kontenjan .ust{font-weight:500;font-size:24px;color:var(--govde);letter-spacing:-0.005em}
   .kontenjan .alt{font-weight:800;font-size:54px;line-height:1.05;letter-spacing:-0.03em;margin-top:2px}
@@ -77,7 +78,7 @@
   .buton svg{width:26px;height:26px}
 
   /* Kenar grafiği */
-  .kenar{position:absolute;top:0;right:0;height:1080px;width:auto;display:block}
+  .kenar{position:absolute;top:0;right:0;width:75px;height:1080px;display:block}
 </style>
 </head>
 <body>
@@ -131,10 +132,10 @@
 
     <!-- çıkış hatları (firewall sonrası, düzenli, kenar grafiğinin bloklarına bağlanır) -->
     <g stroke="#0078BC" stroke-width="1.5" opacity=".8">
-      <line x1="876" y1="180" x2="1034" y2="180"/>
-      <line x1="876" y1="300" x2="1034" y2="300"/>
-      <line x1="876" y1="390" x2="1034" y2="390"/>
-      <line x1="876" y1="450" x2="1034" y2="450"/>
+      <line x1="876" y1="180" x2="1012" y2="180"/>
+      <line x1="876" y1="300" x2="1012" y2="300"/>
+      <line x1="876" y1="390" x2="1012" y2="390"/>
+      <line x1="876" y1="450" x2="1012" y2="450"/>
     </g>
     <g fill="#4DAEF8">
       <circle cx="952" cy="180" r="3"/><circle cx="952" cy="300" r="3"/><circle cx="952" cy="390" r="3"/>
@@ -211,8 +212,8 @@
     </div>
   </div>
 
-  <!-- Ingram kenar grafiği: sağ kenara bitişik, tam yükseklik (SVG, 55×736 oranı) -->
-  <img class="kenar" src="ingram-kenar-grafigi-sag.svg" alt="">
+  <!-- Ingram kenar grafiği: sağ kenara bitişik, tam yükseklik, 75×1080 (örnek postla aynı ölçü) -->
+  <img class="kenar" src="../../../musteriler/ingram/varliklar/ingram-kenar-grafigi-sag-1080.svg" alt="">
 </div>
 </body>
 </html>

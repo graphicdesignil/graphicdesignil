@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 75 1080" width="75" height="1080">
+  <!-- Ingram Micro dikey kenar grafigi (sag), 1080x1080 kare postlar icin. 75x1080, sag kenara bitisik ve tam yukseklikte kullanilir.
+       Ornek posttaki banttan (2026-ingram-ofis-ekip-post-1080.jpg, x 1005-1080) vektore trace edildi. Yaylar daire fitiyle cizildi. Renk #0078BC, bosluklar saydam. -->
+  <path fill="#0078BC" d="M0 0H75V55.3H0Z M0 103.3H75V205.8H0Z M0 268.8L75 247.9V427.95A157.21 157.21 0 0 0 0 519.85Z M0 644A437.35 437.35 0 0 0 53 770.6L75 764.8V826.3H0Z M0 906.7L75 895.3V1080H0Z"/>
+</svg>
