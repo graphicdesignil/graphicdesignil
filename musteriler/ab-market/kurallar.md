@@ -10,9 +10,12 @@
 - **Dergi ölçüsü:** 210 × 280 mm net (trim), her yandan **5 mm taşma payı**, kesim işaretli. Adobe Illustrator'da hazırlanıp PDF verilir.
 
 ## Marka kimliği
-- **Logo kullanımı:** AB Market logosu dikey (simge üstte, "AB MARKET" yazısı altta) ve **büyük** kullanılır, genelde **sağ alt köşede**. Koyu zeminde yazı beyaz, açık zeminde gri olur. Simge her zaman sarı→turuncu→kırmızı gradyanlı kalır. AB Market logo dosyası henüz gelmedi.
+- **Logo kullanımı:** AB Market logosu dikey (simge üstte, "AB MARKET" yazısı altta) ve **büyük** kullanılır, genelde **sağ alt köşede**. Koyu zeminde yazı beyaz, açık zeminde gri olur. Simge her zaman sarı→turuncu→kırmızı gradyanlı kalır. Logo dosyası: `varliklar/logo/ab-market-logo-dikey.ai` (vektör, Illustrator), şeffaf önizleme: `varliklar/logo/ab-market-logo-dikey-onizleme.png`. Yatay (simge solda) versiyonun dosyası yok; gerekirse istenecek.
 - **Partner/ürün markası:** Tanıtılan ürünün markası (ör. LNC) da sayfada yer alır; genelde sol üstte veya ürün bilgisinin hemen üstünde. Partner logosu orijinal renkleriyle, bozulmadan kullanılır. LNC logosu: `varliklar/partner-logolar/lnc-logo.ai` (lacivert ≈ #034A8A, sarı ≈ #F5BE00, slogan gri).
-- **Renkler:** Logo renkleri. Logo, sarıdan turuncu-kırmızıya geçen bir sonsuzluk (∞) simgesi ve "AB MARKET" yazısından oluşuyor. Örnek JPEG'den ölçülen yaklaşık değerler: sarı ≈ #ECAC1E, turuncu-kırmızı ≈ #D8552B. Kesin HEX/CMYK değerleri orijinal logo dosyası gelince düzeltilecek.
+- **Renkler (orijinal logo dosyasından, 2026-12-08):**
+  - Sonsuzluk simgesi soldan sağa doğrusal gradyan: **sarı C2 M9 Y100 K0 (ekran ≈ #FFD500)** → **kırmızı C0 M99 Y97 K0 (ekran ≈ #E30A17)**. Arada ayrı bir turuncu durak yok; turuncu bu iki rengin geçişinden doğuyor.
+  - "AB MARKET" yazısı: **gri C45 M36 Y35 K1 (ekran ≈ #9D9D9C)**. Koyu zeminde beyaz kullanılır.
+  - Baskıda CMYK değerleri esas alınır; HEX değerleri yalnızca ekran önizlemesi içindir.
   - Örneklerden ölçülen vurgu tonları: sarı ≈ #EAAE18 / #F2C421, kırmızı ≈ #EC2B29.
   - Zemin olarak **koyu lacivert / gece mavisi** (≈ #0C1D27, #1D3155, #21529C) çok kullanılıyor; partner markası LNC'nin laciverti ile de uyumlu.
   - Logo renkleri yalnızca logoda kalmaz. Görselin bazı kısımlarında **tasarım öğesi** olarak da kullanılır (şerit, blok, çerçeve, vurgu alanı gibi). *(Kaynak: müşteri temsilcisi, 2026-12-08)* Ajansın kendi işlerinde görülen biçimler:
