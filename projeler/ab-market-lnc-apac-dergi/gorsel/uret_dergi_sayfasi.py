@@ -12,6 +12,8 @@ Gereken paketler: reportlab, pymupdf, pikepdf, pillow, numpy, fonttools, uharfbu
 
 Notlar:
   * Tüm metinler Jost glif konturlarından vektör path olarak çizilir (PDF'te font yok).
+  * Ürün altı ince ışık çizgisi raster katmandadır (uçları alfa rampasıyla söner).
+  * Toplam mürekkep (TAC) rasterlarda %300 ile sınırlanır (UCR); ürün karosu kayıpsız gömülür.
   * Vektör renkler doğrudan CMYK verilir. Raster (arka plan + ürün) FOGRA39 profiliyle
     (AB Market logo dosyasına gömülü "Coated FOGRA39 (ISO 12647-2:2004)") CMYK'ya çevrilir.
   * Ürün pikselleri yeniden örneklenmez: ürün karosu ürünün kendi piksel ızgarasında
@@ -36,6 +38,8 @@ from fontTools.ttLib import TTFont
 from reportlab.lib.colors import CMYKColor
 from reportlab.pdfgen import canvas as rl_canvas
 from reportlab import rl_config
+
+from reportlab.lib.utils import ImageReader
 
 rl_config.useA85 = 0  # görüntüler ham DCT/Flate kalsın
 
@@ -70,8 +74,8 @@ def cmyk(c, m, y, k):
 SARI = cmyk(2, 9, 100, 0)          # logo gradyanı başı
 KIRMIZI = cmyk(0, 99, 97, 0)       # logo gradyanı sonu
 LACI = cmyk(100, 78, 18, 22)       # LNC lacivertinin bir tık koyusu (başlık / ürün adı)
-GRI_METIN = cmyk(55, 46, 44, 32)   # AB Market grisinin koyusu (açıklamalar, okunurluk için)
-GRI_CIZGI = cmyk(20, 15, 15, 0)    # ince ayraçlar
+GRI_METIN = cmyk(0, 0, 0, 80)     # tek kanal K80 (küçük metinde kayıt kayması riski yok)
+GRI_CIZGI = cmyk(0, 0, 0, 25)     # ayraçlar ve alt çizgi, tek kanal K25
 BEYAZ = cmyk(0, 0, 0, 0)
 K100 = cmyk(0, 0, 0, 100)
 REG = cmyk(100, 100, 100, 100)     # kesim işaretleri (registration)
@@ -90,13 +94,14 @@ WEB = "www.abmarketotomasyon.com"
 # ---------------------------------------------------------------- yerleşim (net sayfa, sol üst köşe orijinli mm)
 BANT_ALT = 31.0            # üst logo bandının altı
 HAT_Y, HAT_H = 31.0, 1.5   # kontrol hattı (gradyan şerit)
-BASLIK_X = 14.0
+BASLIK_X = 12.0           # mürekkep (ilk harfin sol kenarı) hizası; LNC logosu ve QR ile aynı
 BASLIK_PT = 47.0
 URUN_GEN_PX = (16, 985)    # ürünün görünür piksel aralığı (yatay)
 URUN_TABAN_PX = 870        # ürün tabanı (alfa > 200 son satır)
 URUN_MERKEZ_X = 105.0
 URUN_TABAN_Y = 181.0
-OZ_UST = 196.0
+OZ_UST = 197.0
+TAC_MAX = 300.0           # toplam mürekkep sınırı (%)
 ALT_CIZGI_Y = 244.0
 QR_MM = 22.0
 
@@ -149,6 +154,12 @@ class Yazi:
         hb.shape(self.hbfont, buf, {"kern": True, "liga": True})
         return buf.glyph_infos, buf.glyph_positions
 
+    def sol_bosluk(self, text, pt):
+        """İlk glifin sol yan boşluğu (mm): mürekkep hizası için."""
+        infos, _ = self.shape(text)
+        g = self.order[infos[0].codepoint]
+        return self.tt["glyf"][g].xMin * pt / self.upem / MM if hasattr(self.tt["glyf"][g], "xMin") else 0.0
+
     def genislik(self, text, pt, iz=0.0):
         infos, pos = self.shape(text)
         s = pt / self.upem
@@ -191,6 +202,29 @@ def rgb2cmyk_im(im, icc, intent=ImageCms.Intent.PERCEPTUAL):
     return ImageCms.applyTransform(im, tr)
 
 
+def tac_sinirla(im, sinir=TAC_MAX):
+    """Toplam mürekkebi sınırlar (UCR): fazlalık için ortak CMY payı K'ya aktarılır,
+    yetmezse CMY oranlı azaltılır. Piksel geometrisi değişmez (yeniden örnekleme yok)."""
+    a = np.asarray(im).astype(np.float32) / 255 * 100
+    c, m, y, k = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    tac = c + m + y + k
+    fazla = np.maximum(tac - sinir, 0)
+    r = np.minimum.reduce([fazla / 2, np.minimum(np.minimum(c, m), y), 100 - k])
+    c, m, y, k = c - r, m - r, y - r, k + r
+    tac = c + m + y + k
+    fazla = np.maximum(tac - sinir, 0)
+    cmy = c + m + y
+    olc = np.where(fazla > 0, (cmy - fazla) / np.maximum(cmy, 1e-6), 1)
+    c, m, y = c * olc, m * olc, y * olc
+    out = np.stack([c, m, y, k], -1) / 100 * 255
+    out = np.floor(out + 0.5)
+    # yuvarlama sonrası güvence
+    t = out.sum(-1) / 255 * 100
+    asim = t > sinir
+    out[asim, :3] = np.floor(out[asim, :3] * ((sinir / 100 * 255 - out[asim, 3]) / out[asim, :3].sum(-1))[:, None])
+    return Image.fromarray(out.astype(np.uint8), "CMYK")
+
+
 def raster_uret(icc):
     px = lambda mm: int(round(mm / 25.4 * DPI))
     BW, BH = px(W + 2 * B), px(H + 2 * B)                # 2598 x 3425
@@ -203,10 +237,9 @@ def raster_uret(icc):
     fw, fh = int(foto.width * olc), int(foto.height * olc)
     foto = foto.resize((fw, fh), Image.LANCZOS)
     ofx = (fw - BW) // 2 + int(fw * 0.02)
-    ofy = int(px(-6))                                    # fotoğrafı bir miktar yukarı al
-    foto = foto.crop((ofx, ofy, ofx + BW, ofy + BH)).filter(ImageFilter.GaussianBlur(7))
+    ofy = int(px(14))                                    # fotoğraf ~20 mm yukarı: robot hattı ürünün iki yanında
+    foto = foto.crop((ofx, ofy, ofx + BW, ofy + BH)).filter(ImageFilter.GaussianBlur(4))
     a = np.asarray(foto).astype(np.float32) / 255.0
-    a = 1 - (1 - a) * 0.92   # genel aydınlatma
 
     # --- beyaz örtü (yukarıdan aşağı) + başlık arkası sol örtü
     yy = (np.arange(BH)[:, None] / DPI * 25.4) - B       # net mm
@@ -215,9 +248,9 @@ def raster_uret(icc):
         t = np.clip((v - v0) / (v1 - v0), 0, 1)
         t = t * t * (3 - 2 * t)
         return a0 + (a1 - a0) * t
-    ort = rampa(yy, 40, 150, 0.40, 0.55)
-    ort = np.maximum(ort, rampa(yy, 150, 200, 0.55, 1.0))
-    sol = rampa(xx, 95, 175, 0.42, 0.0) * rampa(yy, 105, 135, 1.0, 0.0)
+    ort = rampa(yy, 40, 150, 0.15, 0.30)
+    ort = np.maximum(ort, rampa(yy, 165, 205, 0.30, 1.0))
+    sol = rampa(xx, 110, 185, 0.50, 0.0) * rampa(yy, 100, 130, 1.0, 0.0)   # başlık arkası okunurluk örtüsü
     ort = 1 - (1 - ort) * (1 - sol)
     ort = np.broadcast_to(ort, (BH, BW))
     a = a * (1 - ort[..., None]) + ort[..., None]
@@ -267,6 +300,20 @@ def raster_uret(icc):
     renk = sari[None, :] * (1 - tx[:, None]) + kir[None, :] * tx[:, None]   # BW x 3
     z = np.asarray(zemin).astype(np.float32)
     z = z * (1 - hl[..., None]) + renk[None, :, :] * hl[..., None]
+    # ince ışık çizgisi (0,35 mm): gx0+2 mm … gx1-2 mm, uçlarda 7 mm alfa rampası (beyaz uç yok)
+    cx0, cx1 = gx0 + px(2), gx1 - px(2)
+    xs = np.arange(BW, dtype=np.float32)
+    ax = np.clip(np.minimum(xs - cx0, cx1 - xs) / px(7), 0, 1)
+    ax = ax * ax * (3 - 2 * ax)
+    tc = np.clip((xs - cx0) / (cx1 - cx0), 0, 1)
+    renk2 = sari[None, :] * (1 - tc[:, None]) + kir[None, :] * tc[:, None]
+    ly0 = gy + px(0.45)
+    for r in range(int(ly0) - 1, int(ly0 + px(0.35)) + 2):
+        kap = np.clip(min(r + 1, ly0 + px(0.35)) - max(r, ly0), 0, 1)   # dikey kenar yumuşatma
+        if kap <= 0:
+            continue
+        aa = (ax * kap)[:, None]
+        z[r] = z[r] * (1 - aa) + renk2 * aa
     zemin = Image.fromarray(np.clip(z, 0, 255).astype(np.uint8), "RGB")
 
     # --- ürün karosu: ürün piksel ızgarasında (240 dpi) zemin örneklenir, ürün olduğu gibi kalır
@@ -289,6 +336,8 @@ def raster_uret(icc):
     zemin_c = rgb2cmyk_im(zemin, icc)
     karo_c = rgb2cmyk_im(karo, icc)
     # saf beyaz -> mürekkepsiz garantisi
+    zemin_c = tac_sinirla(zemin_c)
+    karo_c = tac_sinirla(karo_c)
     zc = np.asarray(zemin_c).copy()
     zc[(np.asarray(zemin) >= 254).all(-1)] = 0
     zemin_c = Image.fromarray(zc, "CMYK")
@@ -345,7 +394,7 @@ def ucgen(p0, p1, p2):
 
 def ikon_sekilleri(tip, s=1.0):
     """10 x 10 birimlik kutuda, y yukarı. Çizgi kalınlığı w."""
-    w = 0.42
+    w = 0.55
     S = []
     if tip == 0:  # eksen üçlüsü: X, Y, Z ve çoklu eksen yayı
         o = (3.6, 3.2)
@@ -400,7 +449,8 @@ def ikon_ciz(c, tip, cx_mm, ust_mm, boy_mm):
         p.close()
     c.saveState()
     c.clipPath(p, stroke=0, fill=0, fillMode=1)  # nonzero
-    c.linearGradient(x0, 0, x0 + 10.4 * s * MM, 0, (SARI, KIRMIZI), extend=True)
+    gen = 10.4 * s * MM
+    c.linearGradient(x0 - 0.2 * gen, 0, x0 + gen, 0, (SARI, KIRMIZI), extend=True)
     c.restoreState()
 
 
@@ -461,7 +511,8 @@ def main():
         return yol
     c.drawImage(jpg(zemin_c, "zemin-cmyk.jpg"), X(-B), Y(H + B), (W + 2 * B) * MM, (H + 2 * B) * MM)
     kx, ky, kw, kh = karo_mm
-    c.drawImage(jpg(karo_c, "urun-karo-cmyk.jpg"), X(kx), Y(ky + kh), kw * MM, kh * MM)
+    # ürün karosu kayıpsız (Flate): JPEG kaybı TAC sınırını aşmasın
+    c.drawImage(ImageReader(karo_c), X(kx), Y(ky + kh), kw * MM, kh * MM)
 
     # --- kontrol hattı: taşmadan taşmaya gradyan şerit
     c.saveState()
@@ -474,39 +525,31 @@ def main():
     # --- başlık + ürün adı
     satir = BASLIK_PT * 0.3528 * 1.02
     y1 = 54.0
-    bold.ciz(c, BASLIK[0], BASLIK_PT, BASLIK_X, y1, LACI, iz=-8)
-    bold.ciz(c, BASLIK[1], BASLIK_PT, BASLIK_X, y1 + satir, LACI, iz=-8)
+    bold.ciz(c, BASLIK[0], BASLIK_PT, BASLIK_X - bold.sol_bosluk(BASLIK[0], BASLIK_PT), y1, LACI, iz=-8)
+    bold.ciz(c, BASLIK[1], BASLIK_PT, BASLIK_X - bold.sol_bosluk(BASLIK[1], BASLIK_PT), y1 + satir, LACI, iz=-8)
     ad_pt = 21.0
     ya = y1 + satir + 15.5
-    semi.ciz(c, URUN_ADI_1, ad_pt, BASLIK_X, ya, LACI)
-    semi.ciz(c, URUN_ADI_2, ad_pt, BASLIK_X, ya + ad_pt * 0.3528 * 1.18, KIRMIZI)
+    semi.ciz(c, URUN_ADI_1, ad_pt, BASLIK_X - semi.sol_bosluk(URUN_ADI_1, ad_pt), ya, LACI)
+    semi.ciz(c, URUN_ADI_2, ad_pt, BASLIK_X - semi.sol_bosluk(URUN_ADI_2, ad_pt), ya + ad_pt * 0.3528 * 1.18, KIRMIZI)
 
-    # --- ürün altı ışık çizgisi (ince, uçları beyaza sönen gradyan)
-    lx0, lx1 = isik_x[0] - 3, isik_x[1] + 3
-    ly = URUN_TABAN_Y + 0.45
-    c.saveState()
-    p = c.beginPath()
-    p.rect(X(lx0), Y(ly + 0.35), (lx1 - lx0) * MM, 0.35 * MM)
-    c.clipPath(p, stroke=0, fill=0)
-    c.linearGradient(X(lx0), 0, X(lx1), 0, (BEYAZ, SARI, KIRMIZI, BEYAZ), (0, 0.12, 0.88, 1), extend=False)
-    c.restoreState()
+    # ürün altı ince ışık çizgisi raster katmanda (uçları alfa rampasıyla söner)
 
     # --- 3 özellik
     sut = [W / 2 - 63.0, W / 2, W / 2 + 63.0]
     for i, (bas, acik) in enumerate(OZELLIKLER):
         cx = sut[i]
-        ikon_ciz(c, i, cx, OZ_UST, 11.0)
-        semi.ciz(c, bas, 12.5, cx, OZ_UST + 20.5, LACI, hiza="orta")
+        ikon_ciz(c, i, cx, OZ_UST, 14.0)
+        semi.ciz(c, bas, 12.5, cx, OZ_UST + 23.5, LACI, hiza="orta")
         for j, s in enumerate(acik):
-            reg.ciz(c, s, 9.6, cx, OZ_UST + 27.5 + j * 4.5, GRI_METIN, hiza="orta")
+            med.ciz(c, s, 10.0, cx, OZ_UST + 30.5 + j * 4.7, GRI_METIN, hiza="orta")
     c.setStrokeColor(GRI_CIZGI)
-    c.setLineWidth(0.4)
+    c.setLineWidth(0.5)
     for xd in (W / 2 - 31.5, W / 2 + 31.5):
-        c.line(X(xd), Y(OZ_UST + 1), X(xd), Y(OZ_UST + 33))
+        c.line(X(xd), Y(OZ_UST + 1), X(xd), Y(OZ_UST + 37))
 
     # --- alt bant: ince çizgi, QR, web
-    c.setLineWidth(0.4)
-    c.line(X(10), Y(ALT_CIZGI_Y), X(W - 10), Y(ALT_CIZGI_Y))
+    c.setLineWidth(0.5)
+    c.line(X(12), Y(ALT_CIZGI_Y), X(W - 12), Y(ALT_CIZGI_Y))
     qd = fitz.open(QR_PDF)
     qp = qd[0]
     qs = QR_MM / (qp.rect.width / MM)
@@ -525,7 +568,7 @@ def main():
                 raise RuntimeError("QR: beklenmeyen öğe " + it[0])
     c.drawPath(pth, stroke=0, fill=1, fillMode=1)
     tx = qx + QR_MM + 6.0
-    med.ciz(c, WEB, 13.0, tx, qy + QR_MM / 2 + 1.6, LACI)
+    med.ciz(c, WEB, 14.0, tx, qy + QR_MM / 2 + 1.7, LACI)
 
     # --- kesim işaretleri (taşma dışında, 5–11 mm)
     c.setStrokeColor(REG)
