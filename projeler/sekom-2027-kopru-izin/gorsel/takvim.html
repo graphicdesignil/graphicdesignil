@@ -35,7 +35,7 @@ const AYAR = {
   // B  = resmi/dini bayram (açık mavi)
   // K  = köprü izni (koyu lacivert)
   // KB = yarım gün: sol yarı köprü (lacivert), sağ yarı arife (açık mavi)
-  // -B = yarım gün: sol yarı boş, sağ yarı arife (açık mavi)
+  // -B = yarım gün: sol kama boş, sağ kısım arife (açık mavi); kesim rakamın solundan geçer, rakam tamamen beyaz
   gunler: {
     1:  { 1: 'B' },
     3:  { 8: 'KB', 9: 'B', 10: 'B', 11: 'B', 12: 'K' },
@@ -74,6 +74,7 @@ const GUNADI_TABAN = 80;                   // bant üstünden gün adı taban ç
 const ILK_SATIR_TABAN = 118, SATIR_ARALIK = 38;
 const RAKAM_ORTA = 8.5;                    // taban çizgisinden rakam ortasına
 const SERIT_H = 38, SERIT_YARI_W = 19.5, SERIT_R = 8, CAPRAZ = 8;
+const YARIM_KESIM = 17.5; // '-B' hücresinde çapraz kesimin merkezi: hücre merkezinin 17,5 px solu (rakama değmez)
 
 const NS = 'http://www.w3.org/2000/svg';
 const sayfa = document.getElementById('sayfa');
@@ -114,17 +115,19 @@ function ciz() {
   el('path', { fill: R.dalgaKoyu, d: 'M159,59.5 C215.8,31.4 266.7,6.8 324,1 L336,0 H393 V108 L390,107 C305.8,109.2 242.5,91.4 159,59.5 Z' }, dalga);
 
   // ---- Logo (musteriler/sekom/varliklar/sekom-logo-mavi.svg, değiştirilmeden) ----
-  sayfa.appendChild(document.getElementById('logo-kaynak').content.firstElementChild.cloneNode(true));
+  el('g', { id: 'logo' }).appendChild(document.getElementById('logo-kaynak').content.firstElementChild.cloneNode(true));
 
   // ---- Başlık ----
-  const bas = el('text', { id: 'baslik', x: 678, y: 306, 'text-anchor': 'middle', 'font-size': 71, fill: R.baslik });
+  const basG = el('g', { id: 'baslik' });
+  const bas = el('text', { id: 'baslik-metin', x: 678, y: 306, 'text-anchor': 'middle', 'font-size': 71, fill: R.baslik }, basG);
   el('tspan', { 'font-weight': 700 }, bas, AYAR.yil + ' Yılı ');
   el('tspan', { 'font-weight': 500 }, bas, 'Köprü İzin Takvimi');
 
   // ---- 12 ay ----
+  const aylarG = el('g', { id: 'aylar' });
   for (let ay = 0; ay < 12; ay++) {
     const L = SUTUN_X[ay % 3], T = SATIR_Y[Math.floor(ay / 3)];
-    const g = el('g', { id: 'ay-' + (ay + 1) });
+    const g = el('g', { id: 'ay-' + (ay + 1) }, aylarG);
     const cx = i => L + HUCRE_X0 + i * HUCRE_ARALIK;
     el('rect', { x: L, y: T, width: BANT_W, height: BANT_H, fill: R.bant }, g);
     el('text', { x: f(L + BANT_W / 2), y: T + 38, 'text-anchor': 'middle', 'font-size': 32, 'font-weight': 700, fill: '#FFFFFF' }, g, AYLAR[ay]);
@@ -138,7 +141,6 @@ function ciz() {
 
     // Şeritler: aynı hafta satırındaki ardışık işaretli günler
     const seritG = el('g', { class: 'seritler' }, g);
-    const klipler = [];
     let d = 1;
     while (d <= gunSayisi) {
       if (!isaret[d]) { d++; continue; }
@@ -152,7 +154,7 @@ function ciz() {
         if (t === 'B') yarimlar.push([R.acik, c - 27.05, c + 27.05]);
         else if (t === 'K') yarimlar.push([R.lacivert, c - 27.05, c + 27.05]);
         else if (t === 'KB') { yarimlar.push([R.lacivert, c - 27.05, c]); yarimlar.push([R.acik, c, c + 27.05]); }
-        else if (t === '-B') { yarimlar.push([null, c - 27.05, c]); yarimlar.push([R.acik, c, c + 27.05]); }
+        else if (t === '-B') { yarimlar.push([null, c - 27.05, c - YARIM_KESIM]); yarimlar.push([R.acik, c - YARIM_KESIM, c + 27.05]); }
       });
       const birles = [];
       yarimlar.forEach(p => {
@@ -169,7 +171,6 @@ function ciz() {
         const solTip = solUc ? 'yuvarlak' : 'capraz';
         const pth = parca(x0, x1, yt, solTip, sagUc ? 'yuvarlak' : 'capraz');
         el('path', { fill: p[0], d: pth }, seritG);
-        if (birles[0][0] === null) klipler.push({ d: pth });
       });
     }
 
@@ -180,21 +181,13 @@ function ciz() {
       const t = isaret[gn];
       const hs = s >= 5;
       const att = { x: f(cx(s)), y: taban(r), 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 400 };
-      if (t === '-B') {
-        // Yarım arife (sol yarı boş): rakamın şerit dışındaki kısmı normal renkte, şerit üstündeki kısmı beyaz.
-        const id = `klip-${ay + 1}-${gn}`;
-        const cp = el('clipPath', { id }, rakamG);
-        klipler.forEach(k => el('path', { d: k.d }, cp));
-        el('text', Object.assign({}, att, { fill: hs ? R.mavi : R.gri }), rakamG, String(gn));
-        el('text', Object.assign({}, att, { fill: '#FFFFFF', 'clip-path': `url(#${id})` }), rakamG, String(gn));
-      } else {
-        el('text', Object.assign({}, att, { fill: t ? '#FFFFFF' : (hs ? R.mavi : R.gri) }), rakamG, String(gn));
-      }
+      el('text', Object.assign({}, att, { fill: t ? '#FFFFFF' : (hs ? R.mavi : R.gri) }), rakamG, String(gn));
     }
   }
 
   // ---- Alt bilgi ----
-  el('line', { x1: 71, y1: 1769.5, x2: 1285, y2: 1769.5, stroke: R.cizgi, 'stroke-width': 1.2 });
+  const sayaclarG = el('g', { id: 'sayaclar' });
+  el('line', { x1: 71, y1: 1769.5, x2: 1285, y2: 1769.5, stroke: R.cizgi, 'stroke-width': 1.2 }, sayaclarG);
   sayac(71, R.sayacAcik, 'izgara', AYAR.sayac.bayram + ' Gün', ['Resmi ve Dini Bayram', 'Sayısı'], 'sayac-bayram');
   sayac(809, R.sayacLac, 'kalp', AYAR.sayac.kopru + ' Gün', ['Planlanan Köprü İzin', 'Gün Sayısı'], 'sayac-kopru');
 }
@@ -202,7 +195,7 @@ function ciz() {
 // Jenerik çizgisel takvim ikonu + sayaç metni
 function sayac(ox, renk, ic, sayi, etiket, id) {
   const oy = 1827, sw = 4.4;
-  const g = el('g', { id });
+  const g = el('g', { id }, document.getElementById('sayaclar'));
   const ik = el('g', { fill: 'none', stroke: renk, 'stroke-width': sw, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', transform: `translate(${ox},${oy})` }, g);
   el('rect', { x: 2.2, y: 9.2, width: 81.6, height: 78.6, rx: 10 }, ik);
   el('line', { x1: 2.2, y1: 28.5, x2: 83.8, y2: 28.5 }, ik);
@@ -226,7 +219,7 @@ document.fonts.ready.then(() => Promise.all([400, 500, 600, 700].map(w => docume
 });
 </script>
 <template id="logo-kaynak">
-<svg xmlns="http://www.w3.org/2000/svg" id="logo" x="447.91" y="123" width="460.25" height="82.66" viewBox="0 0 422.936 75.9597">
+<svg xmlns="http://www.w3.org/2000/svg" id="logo-svg" x="447.91" y="123" width="460.25" height="82.66" viewBox="0 0 422.936 75.9597">
 <defs>
 <clipPath id="clip-0">
 <path clip-rule="nonzero" d="M 0.0820312 19 L 81 19 L 81 57 L 0.0820312 57 Z M 0.0820312 19 "/>

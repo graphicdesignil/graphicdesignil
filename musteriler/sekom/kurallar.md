@@ -66,6 +66,8 @@ _(Kaynak: kullanıcı, 2026-12-09. Referans: `referanslar/redhat-openshift-virtu
 
 ## Kurumsal takvim işleri (köprü izin takvimi)
 _(Kaynak: kullanıcı, 2026-12-09. Referans: `referanslar/2026-kopru-izin-takvimi.jpg`)_
+- Hazır şablon: `sablon/kopru-izin-takvimi.html` (2027 takviminin son hali). Yeni yılda `projeler/<proje>/gorsel/takvim.html` olarak kopyalanır (font ve logo yolları bu konuma göre yazılı). Baştaki `AYAR` nesnesinde yıl, işaretli günler ve sayaçlar değiştirilir. Vektör PDF Playwright `page.pdf()` ile alınır ve AI olarak da teslim edilir.
+- Bayram sayacında aynı güne denk gelen bayramlar bir kez sayılır (2027'de 19 Mayıs + Kurban Bayramı 4. günü). _(Kullanıcı, 2026-12-09)_
 - Her yıl geçen yılın formatında hazırlanır. Ölçü 1356 × 2000, beyaz zemin.
 - Sol üst köşede açık mavi–lila dalga bandı vardır (#95ACD8, #8A97CC tonları). Mavi Sekom logosu üstte ortalıdır. Başlıkta "2026 Yılı" Bold, "Köprü İzin Takvimi" Medium ağırlıktadır; renk lacivert #104F9F.
 - 3 × 4 ay ızgarası kullanılır. Ay başlıkları lacivert (#0E4FA1) bant üzerinde beyaz Bold büyük harftir. Gün kısaltmaları Pt Sa Ça Pe Cu Ct Pa şeklindedir. Hafta içi günler gri, Ct ve Pa günleri mavi yazılır.
