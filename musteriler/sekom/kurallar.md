@@ -11,13 +11,13 @@
 - `varliklar/sekom-logo-beyaz.png`: Müşterinin orijinal dosyası (845×153). Videoda konumu left 321, top 1208,5; boyutu 438,6 × 79,4.
 - `varliklar/redhat-logo-reverse.svg`: Red Hat resmi logosu, koyu zemin versiyonu (müşteriden, 2026-12-09).
 - `varliklar/redhat-logo-standard.svg`: Red Hat resmi logosu, standart (siyah yazılı) versiyon, açık zemin için (müşteriden, 2026-12-09).
-- **Eksik:** Sekom'un mavi orijinal logosu (açık zemin çalışmaları için) henüz gelmedi.
+- `varliklar/sekom-logo-mavi.ai` (müşterinin orijinal dosyası) ve ondan dönüştürülen `sekom-logo-mavi.svg` ile `sekom-logo-mavi.png` (3525×633, şeffaf). Açık zeminde kullanılır. Renkleri: yazı #2B77BC, dalgalar #2F67B0 ve #214496. (müşteriden, 2026-12-09)
 - `varliklar/funfact-rozet.png`: Müşterinin orijinal dosyası (270×284). Videoda konumu left 820,6, top 57,8; boyutu 193,2 × 203,2; dönüşüm merkezi 96,4 px / 98,2 px.
 - Hazır şablon: `sablon/funfact-sahne.html` (ilk SMS videosunun son hali). Yeni videoya `projeler/<proje>/video/sahne.html` olarak kopyalanır. Logo ve rozet kodu aynen kalır; arka plan, metin ve illüstrasyonlar yeniden yapılır.
 
 ## Marka kimliği
 - **Kurumsal font:** **Poppins.** Tüm metinlerde yalnızca Poppins kullanılır. _(Kaynak: kullanıcı, 2026-12-07)_
-- **Logo:** Beyaz "sekom" logosu (sembol ve yazı birlikte). Dosya: `varliklar/`.
+- **Logo:** Sembol ve "sekom" yazısı birlikte kullanılır. Koyu zeminde beyaz versiyon (`varliklar/sekom-logo-beyaz.png`), açık zeminde mavi orijinal versiyon (`varliklar/sekom-logo-mavi.svg`).
 
 ## Fun Fact Friday serisi · Standartlar
 _(Kaynak: kullanıcı, 2026-12-07. Referans: `referanslar/funfact-03-nasa-birim-karisikligi.mp4`)_
@@ -53,7 +53,7 @@ _(Kaynak: kullanıcı, 2026-12-09. Referans: `referanslar/redhat-openshift-virtu
 - **Logoların yeri ve büyüklüğü her çalışmada aynıdır.** 1080 × 1350 ölçüsünde referanstan ölçülen değerler şöyle: Sekom logosu x 76–432, y 1185–1248 (yaklaşık 356 × 63 px). Red Hat logosu x 699–1010, y 1176–1249 (yaklaşık 311 × 73 px). Yan boşluklar yaklaşık 70–76 px, alttan boşluk yaklaşık 100 px. İki logo aynı yatay hizadadır.
 - **Renkler Red Hat paletine uyumlu olur.** Ana vurgu Red Hat kırmızısı #EE0000.
 - **Koyu zeminli çalışmalarda** Sekom beyaz logosu ile Red Hat reverse (beyaz yazılı) logosu kullanılır: `varliklar/sekom-logo-beyaz.png`, `varliklar/redhat-logo-reverse.svg`.
-- **Açık zeminli çalışmalarda** Sekom mavi orijinal logosu ile Red Hat standart (siyah yazılı) logosu kullanılır: `varliklar/redhat-logo-standard.svg`.
+- **Açık zeminli çalışmalarda** Sekom mavi orijinal logosu ile Red Hat standart (siyah yazılı) logosu kullanılır: `varliklar/sekom-logo-mavi.svg`, `varliklar/redhat-logo-standard.svg`.
 - Red Hat logosu çizilmez, değiştirilmez; yalnızca bu resmi dosyalar kullanılır.
 
 **Koyu stil referansındaki gözlemler:**

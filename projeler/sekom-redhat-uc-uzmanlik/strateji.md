@@ -2,26 +2,27 @@
 
 - **Hazırlayan:** Marka stratejisti
 - **Tarih:** 2026-12-09
-- **Dayanak:** `brief.md`, `musteriler/sekom/kurallar.md`, `referanslar/stil-rehberi.md`, `referans/ornek-redhat-rhcsa-infografik.png`
-- **İş türü:** Statik, infografik tarzı kurumsal duyuru görseli. **Fun Fact Friday serisi değildir.** Uzay zemini, Fun Fact rozeti, turuncu vurgu ve blur animasyonu gibi seriye özgü öğeler bu işte kullanılmaz. Sekom marka kimliği (Poppins, Sekom logosu) geçerlidir.
+- **Revizyon:** v2 (2026-12-09). "Sekom × Red Hat ortak paylaşımları" kurallarına göre güncellendi. Zemin açık. Logolar sabit alt bölgede. Ana kırmızı #EE0000. Rozet yer tutucuları, koyu alt şerit ve yatay format notu çıkarıldı.
+- **Dayanak:** `brief.md`, `musteriler/sekom/kurallar.md` (özellikle "Sekom × Red Hat ortak paylaşımları" bölümü), `referanslar/stil-rehberi.md`, `referans/ornek-redhat-rhcsa-infografik.png` (müşterinin gösterdiği örnek), `musteriler/sekom/referanslar/redhat-openshift-virtualization-2027-post.jpg` (Sekom × Red Hat koyu stil referansı)
+- **İş türü:** Statik, infografik tarzında kurumsal duyuru görseli. **Fun Fact Friday serisi değildir.** Seriye özgü öğeler (uzay zemini, Fun Fact rozeti, turuncu vurgu, blur animasyonu) bu işte kullanılmaz. Geçerli olanlar: Sekom marka kimliği (yalnızca Poppins) ve **Sekom × Red Hat ortak paylaşım kuralları** (sabit logo yerleri, Red Hat paleti, #EE0000). Bu iş, **açık zeminli** bir ortak paylaşımdır.
 
 ---
 
 ## 1. Tek cümlelik özet
 
-BT karar vericilerine şunu söylüyor: **Sekom, üç alanda Red Hat uzmanlığına sahip ilk iş ortağı. Altyapıdan otomasyona, oradan uygulamaya kadar tüm yolculuğu tek bir uzman ekiple yürütüyor.**
+BT karar vericilerine şunu söylüyor: **Sekom, üç alanda Red Hat uzmanlığına sahip ilk iş ortağı. Altyapıdan otomasyona, oradan uygulamaya kadar tüm yolculukta müşterilerine tek bir uzman ekiple eşlik ediyor.**
 
 ---
 
 ## 2. Hedef kitle
 
-1. **CIO / CTO ve BT direktörleri (karar vericiler).** 40–55 yaş. Büyük ve orta ölçekli kurumlar (finans, telekom, kamu, perakende; _Varsayım:_ sektörler brief'te yok, Sekom'un kurumsal BT müşteri profiline göre tahmin). LinkedIn'i sektör haberi ve iş ortağı değerlendirmesi için kullanırlar.
-   - **İhtiyaç:** Modernizasyonu riske atmadan yürütecek, sorumluluğu üstlenecek tek bir yetkin ortak.
-   - **İtiraz:** "Her iş ortağı Red Hat ortağı olduğunu söylüyor. Fark ne?" Buna cevap: **"üç alan" + "ilk"** ve bu iddianın resmi uzmanlık rozetleriyle görünür olması.
-2. **BT altyapı ve platform yöneticileri, DevOps liderleri (etkileyiciler).** 30–45 yaş. OpenShift ve Ansible'ı bilen ya da kullanan teknik kişiler. Görseli 3–5 saniye tarar, ürün adlarını arar.
-   - **İhtiyaç:** Eski uygulamaları taşırken, teslimatı hızlandırırken ve operasyonu otomatikleştirirken birden çok tedarikçiyle uğraşmamak.
-   - **İtiraz:** "Pazarlama sözü, teknik derinlik var mı?" Buna cevap: somut ürün ve iş adları (OpenShift, Ansible, konteyner/mikroservis), slogan değil.
-3. **Genel LinkedIn kitlesi: Red Hat ekosistemi, iş ortakları, aday çalışanlar.** Paylaşımı beğenir ve yayar. Bu kitle için başarı ölçütü: görsel tek bakışta "tebrikler" dedirtecek kadar net bir başarı duyurusu olmalı.
+1. **CIO, CTO ve BT direktörleri (karar vericiler).** 40–55 yaş, büyük ve orta ölçekli kurumlarda çalışıyorlar. _Varsayım:_ Sektörler (finans, telekom, kamu, perakende) brief'te yok; Sekom'un kurumsal BT müşteri profiline göre tahmin edildi. LinkedIn'i sektör haberlerini izlemek ve iş ortaklarını değerlendirmek için kullanırlar.
+   - **İhtiyaç:** Modernizasyonu riske atmadan yürütecek, sorumluluğu üstlenecek tek ve yetkin bir ortak.
+   - **İtiraz:** "Her iş ortağı Red Hat ortağı olduğunu söylüyor. Fark ne?" Cevabımız **"üç alan" + "ilk"**. Üç uzmanlığın adı açıkça yazılır, Red Hat logosu da altta resmi dosyasıyla yer alır.
+2. **BT altyapı ve platform yöneticileri, DevOps liderleri (etkileyiciler).** 30–45 yaş. OpenShift ve Ansible'ı bilen ya da kullanan teknik kişiler. Görsele 3–5 saniye bakar, ürün adlarını arar.
+   - **İhtiyaç:** Eski uygulamaları taşırken, teslimatı hızlandırırken ve operasyonu otomatikleştirirken birden fazla tedarikçiyle uğraşmamak.
+   - **İtiraz:** "Bu pazarlama sözü; teknik derinlik var mı?" Cevabımız slogan değil, somut ürün ve iş adları: OpenShift, Ansible, konteyner/mikroservis.
+3. **Genel LinkedIn kitlesi: Red Hat ekosistemi, iş ortakları, aday çalışanlar.** Paylaşımı beğenir ve yayar. Bu kitle için ölçüt: görsel ilk bakışta "tebrikler" dedirtecek kadar net bir başarı duyurusu olmalı.
 
 ---
 
@@ -29,20 +30,20 @@ BT karar vericilerine şunu söylüyor: **Sekom, üç alanda Red Hat uzmanlığ�
 
 - **Ana mesaj:** Üç alanda Red Hat uzmanlığına sahip ilk iş ortağı.
 - **Vaat:** Altyapıdan uygulamaya tek yolculuk, tek uzman ekip.
-- **Kitle ne hissetmeli:** "Bu ekip, modernizasyonun her katmanında yetkin. Üç ayrı firmayla uğraşmama gerek yok." Bir de güven: resmi Red Hat uzmanlıklarıyla belgelenmiş bir iddia.
-- **Kitle ne yapmalı:** Paylaşımı kaydetmeli ya da beğenmeli, karar verici Sekom'u bir sonraki OpenShift/Ansible/modernizasyon projesinde aday listesine almalı. _Varsayım:_ Brief'te CTA (web adresi, iletişim) yok. Görselde CTA öngörmüyorum; istenirse fayda şeridinin altına küçük bir web adresi eklenebilir.
+- **Kitle ne hissetmeli:** "Bu ekip modernizasyonun her katmanında yetkin. Üç ayrı firmayla uğraşmama gerek yok." Bir de güven hissetmeli: bu iddia Red Hat ile ortak imzalı ve resmi uzmanlıklara dayanıyor.
+- **Kitle ne yapmalı:** Paylaşımı kaydetmeli ya da beğenmeli. Karar verici, bir sonraki OpenShift, Ansible ya da modernizasyon projesinde Sekom'u aday listesine almalı. _Varsayım:_ Brief'te CTA (web adresi, iletişim) yok, bu yüzden görselde CTA öngörülmedi.
 
 ### Görsel hiyerarşi (büyükten küçüğe)
 
 | Sıra | Öğe | Ağırlık |
 |---|---|---|
-| 1 | **"3"** rakamı ve ana başlık "Üç alanda Red Hat uzmanlığına sahip **ilk iş ortağı**" | En büyük. Göz önce buraya düşer. "3" ve "ilk iş ortağı" kırmızı. |
-| 2 | Üç uzmanlık adı: Container Platform · Mission Critical Automation · Application Platform | İkinci seviye. Kartlarda ya da katmanlarda kalın. "Application Platform" yanında küçük **"YENİ"** etiketi. |
-| 3 | Yolculuk ifadesi: Altyapı → Otomasyon → Uygulama · Tek uzman ekip | Üçüncü seviye. Katmanları birbirine bağlayan ok/çizgi ile birlikte. |
-| 4 | Üç madde (konteyner/mikroservis, OpenShift, Ansible) | Kısa gövde metni, ikonlu. |
-| 5 | Sekom logosu, Red Hat resmi logo/rozet yer tutucuları | Net görünür ama başlıkla yarışmaz. |
+| 1 | **"3"** rakamı ve ana başlık: "Üç alanda Red Hat uzmanlığına sahip **ilk iş ortağı**" | En büyük öğe, göz önce buraya düşer. "3" ve "ilk iş ortağı" #EE0000. |
+| 2 | Üç uzmanlık adı: Container Platform · Mission Critical Automation · Application Platform | İkinci seviye. Kartlarda kalın tipografiyle yazılır. "Application Platform" yanında küçük bir **"YENİ"** etiketi olur. |
+| 3 | Yolculuk ifadesi: Altyapı → Otomasyon → Uygulama · Tek uzman ekip | Üçüncü seviye. Katmanları bağlayan çizgiyle birlikte gösterilir. |
+| 4 | Kart satırları ve fayda şeridi | Kısa gövde metni, ikonlu. |
+| 5 | Sekom ve Red Hat logoları (sabit alt bölge) | Her Red Hat işinde aynı yerde ve aynı boyutta durur. Net görünür ama başlıkla yarışmaz. |
 
-**Kural hatırlatması:** Vurgu yalnızca ana mesaja yapılır (Sekom kuralı: ikincil bilgiler büyük punto ya da kutuyla vurgulanmaz). Tarih gibi bilgiler görsele girmez.
+**Kural hatırlatması:** Vurgu yalnızca ana mesaja yapılır. Sekom kuralına göre ikincil bilgiler büyük punto ya da kutuyla öne çıkarılmaz. Tarih gibi bilgiler görsele girmez.
 
 ---
 
@@ -52,131 +53,128 @@ BT karar vericilerine şunu söylüyor: **Sekom, üç alanda Red Hat uzmanlığ�
 |---|---|---|
 | **Gururlu ama ölçülü** | "Üç alanda Red Hat uzmanlığına sahip ilk iş ortağı." | "Türkiye'nin tartışmasız 1 numarası!!! Rakipsiziz!" |
 | **Net ve teknik** | "Ansible ile operasyonu uçtan uca otomatikleştiriyoruz." | "Dijital dönüşüm yolculuğunuzda inovatif çözümler sunuyoruz." |
-| **Güven veren (tek muhatap)** | "Altyapıdan uygulamaya, tek uzman ekip." | "Her ihtiyacınıza her an yanınızdayız, siz yeter ki isteyin." |
+| **Güven veren (tek muhatap)** | "Altyapıdan uygulamaya, tek uzman ekip." | "Her ihtiyacınızda her an yanınızdayız, siz yeter ki isteyin." |
 
-- Hitap: Görselde "biz" dili (müşterinin metniyle uyumlu). Ünlem en fazla bir kez, yalnızca ana başlıkta kullanılabilir; tercihim ünlemsiz.
-- Emoji görselde yok (paylaşım metnindeki 🔹 yerine görselde ikon kullanılır).
+- Görselde müşterinin metnindeki gibi "biz" dili kullanılır. Ünlem en fazla bir kez, yalnızca ana başlıkta olabilir; benim tercihim ünlemsiz.
+- Görselde emoji yok. Paylaşım metnindeki 🔹 yerine ikon kullanılır.
 - Fun Fact serisinin "meraklı, eğlenceli" tonu bu işe taşınmaz.
 
 ---
 
 ## 5. Kreatif konsept
 
-Ortak fikir: **"Altyapıdan uygulamaya tek yolculuk."** Üç uzmanlık, tek bir yapının üç katmanı ya da tek bir yolun üç durağı olarak gösterilir. Referanstaki infografik dilini (beyaz zemin, kırmızı-siyah, ikonlu kartlar, fayda şeridi) korur, ama onun düzenini kopyalamaz: referansta merkezde tek rozet ve etrafında altı kart var, bizde **dikey ya da yatay akan üç katman** var.
+Ortak fikir **"Altyapıdan uygulamaya tek yolculuk."** Üç uzmanlık, tek bir yapının üç katmanı ya da tek bir yolun üç durağı olarak gösterilir. Müşterinin örneğindeki infografik dili korunur: beyaz zemin, kırmızı-siyah, ikonlu kartlar, fayda şeridi. Ama örneğin düzeni kopyalanmaz. Örnekte merkezde tek bir rozet ve etrafında altı kart var; bizde **dikey akan üç katman** var. Sekom × Red Hat koyu referansındaki izometrik platform ve küçük, büyük harfli adım etiketleri açık zemine uyarlanarak kullanılır. Böylece bu iş ortak paylaşım serisiyle akraba görünür.
 
 ### Yön A · "Üç Katman, Tek Ekip" (katmanlı yığın)
 
-- **Fikir:** Üç uzmanlık, üst üste oturan üç platform katmanı olarak çizilir. Altta **Altyapı / Container Platform**, ortada **Otomasyon / Mission Critical Automation**, üstte **Uygulama / Application Platform (YENİ)**. Katmanların yanında dikey ince kırmızı bir çizgi alttan üste akar ve tepede "Tek uzman ekip" etiketinde biter.
-- **Görsel atmosfer:** Beyaz zemin. Hafif izometrik (yaklaşık 30°), düz renkli üç ince levha. Alt levha antrasit, orta levha koyu gri, üst levha kırmızı (yeni olan en canlı renkte). Her levhanın sağında, ince kırmızı kenarlı beyaz bir bilgi kartı: ikon + uzmanlık adı + tek satır açıklama. Levhaların üstünde küçük, flat sembol ikonlar: sunucu/konteyner kutuları, dişli, uygulama pencereleri.
-- **Neden işe yarar:** "Altyapıdan uygulamaya" ifadesinin birebir görsel karşılığı. Teknik kitlenin zaten kafasında olan "stack" (yığın) metaforunu kullanır, açıklamaya gerek bırakmaz. "Üç" sayısını tek bakışta saydırır. Yeni eklenen uzmanlık en üstte ve kırmızı olduğu için "artık tamamlandı" hissi verir.
+- **Fikir:** Üç uzmanlık üst üste oturan üç platform katmanı olarak çizilir. Altta **Altyapı / Container Platform**, ortada **Otomasyon / Mission Critical Automation**, üstte **Uygulama / Application Platform (YENİ)**. Katmanların solunda ince kırmızı bir çizgi alttan yukarı çıkar ve tepede "Tek uzman ekip" etiketinde biter.
+- **Görsel atmosfer:** Beyaz zemin. Hafif izometrik (yaklaşık 30°), düz renkli üç ince levha. Alt levha antrasit, orta levha gri, üst levha #EE0000; yeni eklenen uzmanlık en canlı renkte durur. Her levhanın sağında, ince kırmızı kenarlı beyaz bir bilgi kartı var: ikon, tipografiyle yazılmış uzmanlık adı ve tek satırlık açıklama. Levhaların üstünde küçük flat ikonlar yer alır: altyapıda sunucu ve konteyner kutuları, otomasyonda dişliler, uygulamada uygulama pencereleri.
+- **Neden işe yarar:** "Altyapıdan uygulamaya" ifadesini birebir çizer. Teknik kitlenin zaten bildiği "stack" (yığın) metaforunu kullandığı için ek açıklama gerektirmez. "Üç" ilk bakışta sayılır. Yeni uzmanlık en üstte ve kırmızı olduğu için "artık tamamlandı" hissi verir.
 
 ### Yön B · "Yolculuk Hattı" (metro/rota)
 
-- **Fikir:** Görselin bir kenarından diğerine kıvrılan tek kalın kırmızı hat, üç durakta durur: Altyapı → Otomasyon → Uygulama. Her durak bir uzmanlık rozeti yer tutucusu ve kart taşır. Hattın başında "Başlangıç: eski uygulama", sonunda "Hedef: modern uygulama" gibi küçük etiketler.
-- **Görsel atmosfer:** Beyaz zemin, metro haritası sadeliği. Kalın (yaklaşık 10 px) kırmızı hat, durak noktaları beyaz içli halka. Kartlar hattın iki yanına dönüşümlü dizilir.
-- **Neden işe yarar:** Müşteri metnindeki "yolculuk" kelimesini sahiplenir, ilerleme ve süreklilik hissi güçlüdür. Yatay 1200×627 formatta özellikle iyi çalışır.
+- **Fikir:** Tek ve kalın bir kırmızı hat görselin içinde kıvrılarak üç durakta durur: Altyapı → Otomasyon → Uygulama. Her durakta bir kart vardır. Hattın başında "Eski uygulama", sonunda "Modern uygulama" gibi küçük etiketler bulunur.
+- **Görsel atmosfer:** Beyaz zemin, metro haritası sadeliği. Hat yaklaşık 10 px kalınlıkta ve kırmızı, duraklar içi beyaz halkalar. Uzmanlık adları tipografiyle yazılır.
+- **Neden işe yarar:** Müşteri metnindeki "yolculuk" kelimesini sahiplenir; ilerleme ve süreklilik hissi güçlüdür.
 - **Zayıf yanı:** 4:5 dikey formatta hat kıvrılmak zorunda kalır, kartlar sıkışır. "Katman" fikri (altyapı altta, uygulama üstte) kaybolur.
 
 ### Yön C · "Sekom Merkezde" (hub)
 
-- **Fikir:** Merkezde Sekom ekibini temsil eden bir çekirdek daire ("Tek uzman ekip"), çevresinde 120° arayla üç uzmanlık kartı. Kartlar merkeze ince kırmızı çizgilerle bağlı.
-- **Görsel atmosfer:** Referansa en yakın yön: beyaz zemin, merkez öğe ve etrafında ikonlu kartlar.
-- **Neden işe yarar:** Referansı seven müşteri için tanıdık. "Tek ekip" vurgusu güçlü.
-- **Zayıf yanı:** Referansın düzenine fazla yakın (kopya riski). Sıralama ve "altyapıdan uygulamaya" akışı görünmez, üç uzmanlık eşit ve sırasız durur.
+- **Fikir:** Merkezde Sekom ekibini temsil eden bir çekirdek daire ("Tek uzman ekip"). Çevresinde 120° arayla üç uzmanlık kartı durur ve ince kırmızı çizgilerle merkeze bağlanır.
+- **Görsel atmosfer:** Müşterinin örneğine en yakın yön.
+- **Neden işe yarar:** Örneği beğenen müşteriye tanıdık gelir. "Tek ekip" vurgusu güçlüdür.
+- **Zayıf yanı:** Örneğin düzenine fazla yakın, kopya riski taşır. "Altyapıdan uygulamaya" sırası görünmez.
 
 ### Öneri: **Yön A · "Üç Katman, Tek Ekip"**
 
 Gerekçe:
-1. Brief'teki asıl fikri ("altyapıdan otomasyona, oradan uygulama katmanına") doğrudan çiziyor. B yalnızca "yolculuk"u, C yalnızca "tek ekip"i anlatıyor; A ikisini birlikte anlatıyor (katmanlar + yandaki tek kırmızı hat).
-2. Referansın ailesinde (beyaz zemin, kırmızı-siyah, ikonlu kartlar, fayda şeridi) ama düzeni farklı, kopya riski yok.
-3. 4:5 dikey formatta doğal oturuyor (yığın dikey). Yatay formata da kolay uyarlanıyor (yığın solda, kartlar sağda).
-4. "Yeni" olan Application Platform'u en üste, en canlı renge koyarak duyurunun haber değerini görünür kılıyor.
-
-B'deki "hat" fikri A'ya küçük ölçekte taşındı: katmanları bağlayan dikey kırmızı çizgi.
+1. Brief'teki asıl fikri ("altyapıdan otomasyona, oradan uygulama katmanına") doğrudan çiziyor. B yalnızca "yolculuk"u, C yalnızca "tek ekip"i anlatıyor. A ikisini birlikte anlatıyor: katmanlar ve yanlarındaki tek kırmızı çizgi.
+2. Müşterinin örneğiyle aynı ailede ama düzeni farklı. Sekom × Red Hat koyu referansıyla da akraba: izometrik platform, kırmızı vurgu ve adım etiketleri.
+3. 4:5 dikey formata doğal oturuyor ve y 1150'nin altındaki logo bölgesine taşmadan sığıyor.
+4. Yeni eklenen Application Platform'u en üste ve en canlı renge koyarak duyurunun haber değerini görünür kılıyor.
 
 ---
 
 ## 6. Görsel yön
 
-### Renk paleti
+### Renk paleti (Red Hat paletiyle uyumlu)
 
 | Rol | Renk | HEX | Kullanım |
 |---|---|---|---|
 | Zemin | Beyaz | `#FFFFFF` | Ana zemin, bol boş alan |
-| İkincil zemin | Çok açık gri | `#F4F5F7` | Fayda şeridi ve kart içleri |
-| Vurgu (ana) | Kırmızı | `#E00000` | "3", "ilk iş ortağı", ince çizgiler, üst katman, ikon vurguları |
-| Vurgu (koyu) | Koyu kırmızı | `#A30000` | Üst katmanın gölge yüzü, "YENİ" etiketi zemini |
-| Ana metin | Antrasit | `#151515` | Başlık siyah kısmı, uzmanlık adları |
-| Koyu yüzey | Koyu gri | `#2B2D31` | Alt katman, logo şeridi |
-| Orta yüzey | Gri | `#4A4D55` | Orta katman |
-| Gövde metni | Orta gri | `#5C5F66` | Açıklama satırları |
-| Çizgi / ayırıcı | Açık gri | `#D9DBDF` | Kart kenarları, şerit ayırıcıları |
+| İkincil zemin | Çok açık gri | `#F2F2F2` | Fayda şeridi, kart içleri |
+| Ana vurgu | Red Hat kırmızısı | `#EE0000` | "3", "ilk iş ortağı", ince çizgiler, üst katman, ikon detayları |
+| Koyu vurgu | Koyu kırmızı | `#A60000` | Üst katmanın yan yüzü, "YENİ" etiketinin zemini |
+| Ana metin | Neredeyse siyah | `#151515` | Başlığın siyah kısmı, uzmanlık adları |
+| Koyu yüzey | Antrasit | `#292929` | Alt katman |
+| Orta yüzey | Gri | `#4D4D4D` | Orta katman |
+| Gövde metni | Orta gri | `#6A6E73` | Açıklama satırları |
+| Çizgi ve ayırıcı | Açık gri | `#D2D2D2` | Kart kenarları, şerit ayırıcıları |
 
-- _Varsayım:_ Kırmızı tonu referanstaki kırmızıya yakın seçildi. Red Hat'in resmi marka kırmızısıyla birebir aynı olmak zorunda değil; Red Hat'in kimliği yalnızca müşterinin vereceği resmi logo ve rozet dosyalarıyla temsil edilir. Sekom'un kurumsal renk kodu kurallarda tanımlı değil; varsa müşteriden alınmalı ve antrasit/koyu gri yerine kullanılabilir.
-- Oran: yaklaşık %70 beyaz/açık gri, %20 antrasit/gri, %10 kırmızı. Kırmızı yalnızca vurguda; büyük kırmızı alan sadece üst katman ve "3".
-- Fun Fact serisinin uzay mavisi, turuncu (#E86030, #F86808) ve turkuazı bu işte kullanılmaz.
+- Ana vurgu #EE0000 ortak paylaşım kuralından geliyor. Diğer tonlar bu kırmızıyla uyumlu nötr ve koyu kırmızılardır. _Varsayım:_ #A60000 ve gri tonlar Red Hat'in yaygın kullandığı nötr ve koyu kırmızı tonlara yakın seçildi. Müşterinin bir renk listesi varsa ona göre güncellenir.
+- Oran: yaklaşık %70 beyaz ve açık gri, %20 antrasit ve gri, %10 kırmızı. Büyük kırmızı alan yalnızca üst katmanda ve "3" rakamında kullanılır.
+- Fun Fact serisinin uzay mavisi, turuncusu (#E86030, #F86808) ve turkuazı bu işte kullanılmaz. Koyu referanstaki koyu zemin ve neon parlamalar da açık zemine taşınmaz.
 
-### Tipografi (yalnızca Poppins, Sekom kuralı)
+### Tipografi (yalnızca Poppins)
 
 | Öğe | Ağırlık | 1080 px genişlikte yaklaşık punto |
 |---|---|---|
-| "3" rakamı | Poppins ExtraBold (800) | 220–260 px |
-| Ana başlık | Poppins Bold (700) | 58–66 px, 2–3 satır, sola hizalı |
+| "3" rakamı | Poppins ExtraBold (800) | 220–250 px |
+| Ana başlık | Poppins Bold (700) | 56–64 px, 2–3 satır, sola hizalı |
+| Alt başlık | Poppins Regular (400) | 28–30 px |
 | Uzmanlık adları (kart başlıkları) | Poppins SemiBold (600) | 30–34 px |
-| Katman etiketleri (ALTYAPI / OTOMASYON / UYGULAMA) | Poppins SemiBold, büyük harf, harf aralığı +8% | 18–20 px, kırmızı |
-| Gövde ve madde metinleri | Poppins Regular (400) | 24–26 px, satır aralığı 1,35 |
-| "YENİ" etiketi | Poppins Bold, büyük harf | 16–18 px, beyaz, koyu kırmızı hap içinde |
+| Katman etiketleri (ALTYAPI / OTOMASYON / UYGULAMA) | Poppins SemiBold, büyük harf, harf aralığı +8% | 18–20 px, #EE0000 |
+| Gövde ve madde metni | Poppins Regular (400) | 24–26 px, satır aralığı 1,35 |
+| "YENİ" etiketi | Poppins Bold, büyük harf | 16–18 px, beyaz, #A60000 zeminli hap şeklinde kutu |
 
-### Logo kullanımı
+Uzmanlık adları **tipografiyle** yazılır. Rozet ya da rozet yer tutucusu kullanılmaz (müşteri rozet dosyası vermedi).
 
-- **Red Hat:** Logo, rozet ya da şapka sembolü **çizilmez, taklit edilmez.** Görselde iki yer tutucu bırakılır:
-  1. Sağ üst: Red Hat logosu yer tutucusu (yaklaşık 220 × 70 px alan).
-  2. Kartlarda ya da başlık altında: üç uzmanlık rozeti yer tutucusu (her biri yaklaşık 120 × 120 px), müşteri resmi rozet dosyalarını verirse yerleştirilir. Rozet gelmezse bu alanlar kaldırılır, kartlardaki ikonlar yeterli olur.
-  - Yer tutucu taslakta açık gri kesik çizgili kutu ve "Red Hat resmi logo dosyası" yazısıyla gösterilir, teslim dosyasında kalmaz.
-  - "Red Hat", "OpenShift", "Ansible" adları Poppins ile düz metin olarak yazılabilir.
-- **Sekom:** Elimizdeki dosya (`musteriler/sekom/varliklar/sekom-logo-beyaz.png`) **beyaz**; beyaz zeminde görünmez. İki çözüm:
-  1. **Önerilen:** Görselin en altına tam genişlikte koyu bir şerit (`#151515` ya da `#2B2D31`, yaklaşık 110–130 px yükseklik) konur, beyaz Sekom logosu bu şeridin içinde, ortada ya da solda durur. Bu şerit aynı zamanda kompozisyonu kapatan bir zemin görevi görür.
-  2. Müşteriden **koyu (renkli/siyah) Sekom logosu** istenir ve doğrudan beyaz zeminde kullanılır.
-  - Beyaz logoyu filtreyle koyulaştırmak ya da yeniden çizmek yapılmaz; müşterinin orijinal dosyası kullanılır.
-  - Fun Fact serisindeki logo konum/ölçü standardı bu işe bağlayıcı değil, ama logonun net görünür olması ve büyük öğelerle sıkışmaması ilkesi (Sekom geri bildirimi) geçerlidir.
+### Logo kullanımı (Sekom × Red Hat sabit kuralı, açık zemin)
+
+Logolar her Red Hat işinde aynı yerde ve aynı boyutta durur. Değiştirilmez.
+
+| Logo | Dosya | Konum (1080 × 1350) | Boyut |
+|---|---|---|---|
+| Sekom (sol alt) | **Mavi orijinal logo. Dosya henüz gelmedi; yer tutucu bırakılacak.** | x 76–432, y 1185–1248 | yaklaşık 356 × 63 px |
+| Red Hat (sağ alt) | `musteriler/sekom/varliklar/redhat-logo-standard.svg` (standart, siyah yazılı) | x 699–1010, y 1176–1249 | yaklaşık 311 × 73 px |
+
+- İki logo aynı yatay hizada durur. Yan boşluklar yaklaşık 70–76 px, alt boşluk yaklaşık 100 px.
+- **Sekom yer tutucusu:** Taslakta x 76–432, y 1185–1248 alanında açık gri kesik çizgili bir kutu ve içinde "Sekom mavi logo" yazısı olur. Teslimden önce müşterinin dosyasıyla değiştirilir. Beyaz logo (`sekom-logo-beyaz.png`) bu açık zemin işinde **kullanılmaz**. Logo yeniden çizilmez ya da filtreyle renklendirilmez.
+- **Red Hat logosu** yalnızca bu resmi SVG ile kullanılır. Çizilmez, değiştirilmez, yeniden renklendirilmez. Görselin başka bir yerinde (sağ üst dahil) tekrar edilmez.
+- Koyu alt şerit **yok**. Logolar doğrudan beyaz zeminde durur.
+- **y 1150'den aşağısı yalnızca logolara ayrılmıştır.** Bu bölgeye metin, kart, ikon, çizgi ya da gölge girmez. Görsel öğeler ile logolar arasında rahat boşluk kalır (Sekom geri bildirimi).
 
 ### Görsel referans tarifi
 
-- Beyaz, ferah bir teknik infografik. Sol üstte büyük kırmızı "3" ve yanında/altında iki-üç satırlık kalın başlık. Ortada hafif izometrik, üç ince levhadan oluşan bir yığın: alt levha antrasit üstünde küçük sunucu ve konteyner kutuları, orta levha gri üstünde iki iç içe dişli, üst levha kırmızı üstünde üç küçük uygulama penceresi. Levhaların sağında, kırmızı ince kenarlı (2 px), köşeleri 16 px yuvarlatılmış beyaz kartlar. Levhaların solunda alttan üste çıkan ince kırmızı çizgi, üç noktada küçük halkalarla duruyor.
-- Altta açık gri fayda şeridi: üç ikonlu madde yan yana, aralarında ince dikey ayırıcılar.
-- En altta koyu şerit ve beyaz Sekom logosu.
-- İkon stili: tek kalınlıkta (yaklaşık 3 px) çizgi ya da düz dolgulu flat ikonlar, antrasit gövde + kırmızı tek detay. Gölge yok ya da çok hafif (opaklık %8, 0/8/24 px).
-- Kullanılmayacaklar: referanstaki karakter/insan illüstrasyonu, bilgisayar başında kişi, terminal ekranı, kırmızı şapka sembolü, referanstaki rozet biçimi. Stok fotoğraf yok.
+- Beyaz, ferah bir teknik infografik. Sol üstte dev kırmızı "3" ve yanında 2–3 satırlık kalın başlık. Ortada hafif izometrik bir yığın: üç ince levha. Alt levha antrasit, üstünde küçük sunucu ve konteyner kutuları. Orta levha gri, üstünde iki iç içe dişli. Üst levha #EE0000, üstünde üç küçük uygulama penceresi.
+- Levhaların sağında beyaz kartlar: 2 px kırmızı kenar, 16 px yuvarlatılmış köşe. Levhaların solunda alttan yukarı çıkan ince kırmızı çizgi, üç noktada küçük halkalarla durur. Çizginin yanında koyu referanstaki gibi küçük, büyük harfli adım etiketleri: ALTYAPI, OTOMASYON, UYGULAMA.
+- Yığının altında açık gri fayda şeridi: yan yana üç ikonlu madde, aralarında ince dikey ayırıcılar.
+- En altta beyaz zemin üzerinde iki logo: solda Sekom, sağda Red Hat.
+- İkon stili: tek kalınlıkta (yaklaşık 3 px) çizgi ya da düz dolgulu flat ikonlar; antrasit gövde ve tek bir kırmızı detay. Gölge ya hiç yok ya da çok hafif (opaklık %8, 0/8/24 px).
+- Kullanılmayacaklar: müşteri örneğindeki karakter ve insan illüstrasyonu, bilgisayar başındaki kişi, terminal ekranı, kırmızı şapka sembolü, rozet biçimleri, koyu referanstaki koyu zemin ve neon. Stok fotoğraf yok.
 
-### Düzen önerisi · 1080 × 1350 (4:5, varsayılan)
+### Yerleşim · 1080 × 1350 (4:5, tek format)
 
-Kenar boşluğu: 72 px her yandan.
+Yan kenar boşluğu 76 px; logolarla aynı hizada.
 
 | Bölge | y aralığı (yaklaşık) | İçerik |
 |---|---|---|
-| Üst bant | 72–150 | Solda küçük üst etiket "RED HAT UZMANLIKLARI" (kırmızı, 18 px), sağda Red Hat logo yer tutucusu |
-| Başlık bloğu | 170–470 | Solda "3" (kırmızı, dev). Sağında başlık: "alanda Red Hat uzmanlığına sahip **ilk iş ortağı**" |
-| Alt başlık | 480–540 | "Altyapıdan uygulamaya tek yolculuk, tek uzman ekip." (Regular, gri) |
-| Katman yığını + kartlar | 570–1010 | Solda yığın (yaklaşık 380 px genişlik), sağda üç kart (yaklaşık 520 × 125 px her biri). Üstten alta: Application Platform (YENİ) · Mission Critical Automation · Container Platform. |
-| Fayda şeridi | 1040–1190 | Açık gri zemin, üç ikonlu madde yan yana |
-| Logo şeridi | 1220–1350 | Koyu şerit, beyaz Sekom logosu (yaklaşık 300 px genişlik), ortada |
+| Üst etiket | 90–120 | Solda küçük etiket "RED HAT UZMANLIKLARI" (#EE0000, 18 px, büyük harf). Sağ üst boş kalır. |
+| Başlık bloğu | 140–420 | Solda "3" (kırmızı, dev). Sağında başlık: "alanda Red Hat uzmanlığına sahip **ilk iş ortağı**" |
+| Alt başlık | 430–490 | "Altyapıdan uygulamaya tek yolculuk, tek uzman ekip." (Regular, gri) |
+| Katman yığını ve kartlar | 530–900 | Solda yığın (yaklaşık 360 px genişlik), sağda üç kart (her biri yaklaşık 540 × 110 px, aralarında 20 px). Üstten alta: Application Platform (YENİ) · Mission Critical Automation · Container Platform |
+| Fayda şeridi | 940–1080 | #F2F2F2 zemin, köşeleri 16 px yuvarlatılmış. Yan yana üç ikonlu madde. |
+| Güvenlik boşluğu | 1080–1150 | Boş |
+| **Logo bölgesi** | **1150–1350** | **Yalnızca logolar.** Sekom x 76–432, y 1185–1248. Red Hat x 699–1010, y 1176–1249. |
 
-Not: Katmanlar yukarıdan aşağı okununca sıra "Uygulama → Otomasyon → Altyapı" olur. Bu, yığın mantığı için doğru (altyapı en altta). Okuma yönünü desteklemek için yan çizgide küçük bir yukarı ok ve alt uçta "Altyapı", üst uçta "Uygulama" etiketi kullanılır.
-
-### Alternatif · 1200 × 627 (yatay, LinkedIn link/paylaşım oranı)
-
-- Sol yarı (yaklaşık 560 px): üst etiket, "3" + başlık, alt başlık; en altta beyaz logo için koyu küçük blok ya da koyu logo.
-- Sağ yarı: yığın ve kartlar yan yana sığmaz; yığın küçülür (yaklaşık 220 px), kartlar tek satırlık hale gelir (yalnızca uzmanlık adı + 4–5 kelime).
-- **Üç madde ve fayda şeridi çıkarılır** ya da alt kenarda tek satır, ikonlu mini şeride indirgenir. Yatayda metin yükü 4:5'in yaklaşık yarısı olmalı.
-- Sekom logosu: sağ altta ya da sol altta, koyu bir köşe bloğu (yaklaşık 260 × 80 px) içinde.
-- Bu formatta Yön B'nin yatay hattı da iyi çalışır; yatay format seçilirse grafik tasarımcı A'nın yığınını yatay bir "katman hattına" çevirebilir.
+Not: Katmanlar yukarıdan aşağı okununca sıra "Uygulama → Otomasyon → Altyapı" olur. Yığın mantığına göre bu doğrudur, çünkü altyapı en altta durur. Okuma yönünü desteklemek için yan çizgide küçük bir yukarı ok kullanılır; alt uçta "Altyapı", üst uçta "Uygulama" etiketi bulunur.
 
 ---
 
 ## 7. Görseldeki metin blokları (kısaltılmış öneri)
 
-> Son cümle ("Emeği geçen ekibimize ve Red Hat'e teşekkürler!") **görselde yer almaz.** Yalnızca paylaşım metninde kalır.
-> Metinlerin son hali `metin-yazari` tarafından verilecek; aşağıdakiler stratejik çerçeve ve uzunluk sınırıdır.
+> Son cümle ("Emeği geçen ekibimize ve Red Hat'e teşekkürler!") **görselde yer almaz**, yalnızca paylaşım metninde kalır.
+> Metinlerin son hali `metin-yazari` tarafından verilecek. Aşağıdakiler stratejik çerçeve ve uzunluk sınırıdır.
 
 **Üst etiket:** RED HAT UZMANLIKLARI
 
@@ -186,24 +184,24 @@ _(Alternatif: "Üç alanda Red Hat uzmanlığına sahip ilk iş ortağıyız")_
 
 **Alt başlık:** Altyapıdan uygulamaya tek yolculuk, tek uzman ekip.
 
-**Katman kartları** (_Varsayım:_ uzmanlık–katman eşleştirmesi müşteri metnindeki "altyapı → otomasyon → uygulama" sırasından çıkarıldı; teknik doğruluğu müşteriyle teyit edilmeli):
+**Katman kartları** (_Varsayım:_ Uzmanlıkları katmanlarla müşteri metnindeki "altyapı → otomasyon → uygulama" sırasına göre eşleştirdim. Teknik doğruluk müşteriyle teyit edilmeli.)
 
-| Katman etiketi | Uzmanlık | Kart satırı (en fazla ~7 kelime) |
+| Katman etiketi | Uzmanlık (tipografiyle) | Kart satırı (en fazla ~7 kelime) |
 |---|---|---|
 | UYGULAMA | Application Platform · **YENİ** | Eski uygulamalar konteyner ve mikroservise |
 | OTOMASYON | Mission Critical Automation | Ansible ile uçtan uca otomasyon |
 | ALTYAPI | Container Platform | OpenShift ile hızlı ve güvenli teslimat |
 
-**Fayda şeridi** (yalnızca kartlarda madde metinleri kullanılmazsa; ikisi aynı anda kullanılırsa tekrar olur):
-Seçenek 1 · kartlar yukarıdaki gibi doluysa şerit farklı bir şey söylemeli: **Tek muhatap · Uçtan uca sorumluluk · Resmi Red Hat uzmanlığı** (_Varsayım:_ bu üç ifade müşteri metninin "tek bir uzman ekiple eşlik" cümlesinden türetildi, müşteri onayı gerekir).
-Seçenek 2 · kartlarda yalnızca uzmanlık adları kalır, üç madde şeride iner:
-- Eski uygulamaları konteyner ve mikroservise taşıyoruz
-- OpenShift ile daha hızlı, güvenli teslimat
-- Ansible ile uçtan uca otomasyon
+**Fayda şeridi:**
+- **Seçenek 1 (önerilen):** Kartlar yukarıdaki gibi doluysa şerit farklı bir şey söylemeli: **Tek muhatap · Uçtan uca sorumluluk · Resmi Red Hat uzmanlığı**. _Varsayım:_ Bu ifadeleri müşteri metnindeki "tek bir uzman ekiple eşlik" cümlesinden türettim; müşteri onayı gerekir.
+- **Seçenek 2:** Kartlarda yalnızca uzmanlık adları kalır, üç madde şeride iner:
+  - Eski uygulamaları konteyner ve mikroservise taşıyoruz
+  - OpenShift ile daha hızlı, güvenli teslimat
+  - Ansible ile uçtan uca otomasyon
 
-Önerim **Seçenek 1** (kart başına bir satır, şeritte farklı fayda), çünkü metin tekrarını önler ve infografik yoğunluğunu referans düzeyinde tutar.
+Seçenek 1'i öneriyorum: metin tekrarını önlüyor ve infografik yoğunluğunu referans düzeyinde tutuyor.
 
-**Toplam metin yükü sınırı (4:5):** Başlık ve alt başlık dahil en fazla ~55 kelime.
+**Toplam metin yükü sınırı:** Başlık ve alt başlık dahil en fazla ~55 kelime.
 
 ---
 
@@ -211,19 +209,18 @@ Seçenek 2 · kartlarda yalnızca uzmanlık adları kalır, üç madde şeride i
 
 | Kanal | Format | Ölçü | Süre | Not |
 |---|---|---|---|---|
-| LinkedIn feed (ana kanal, _Varsayım:_ brief'te kanal açık soru) | Statik görsel, PNG | 1080 × 1350 (4:5) | Statik | Kenarlardan 72 px güvenli alan. Mobilde başlık 1 saniyede okunmalı. |
-| LinkedIn yatay (alternatif) | Statik görsel, PNG | 1200 × 627 | Statik | Sadeleştirilmiş içerik (yukarıdaki yatay notlar). |
-| Instagram feed (opsiyonel) | Statik görsel, PNG | 1080 × 1350 (4:5) | Statik | Aynı görsel kullanılabilir; profil ızgarasında orta 1080 × 1080 alan kırpılır, başlık ve "3" bu alanda kalmalı. |
+| LinkedIn feed (_Varsayım:_ brief'te kanal açık soru) | Statik görsel, PNG | 1080 × 1350 (4:5) | Statik | Yan boşluk 76 px. y 1150'den aşağısı logo bölgesi. Mobilde başlık 1 saniyede okunmalı. |
+| Instagram feed (opsiyonel) | Statik görsel, PNG | 1080 × 1350 (4:5) | Statik | Aynı görsel kullanılır. Profil ızgarasında ortadaki 1080 × 1080 alan kırpılır; "3" ve başlık bu alanda kalmalı. |
 
-- Dışa aktarım: PNG, sRGB. Çok ince (1 px) çizgiler LinkedIn sıkıştırmasında kaybolabilir; çizgiler en az 2 px.
-- Animasyonlu ya da carousel versiyon brief'te açık soru; bu strateji statik iş içindir. Carousel istenirse doğal bölünme: (1) başlık, (2) üç katman, (3) üç madde, (4) logo kapanışı.
+- **Tek format 1080 × 1350.** Yatay versiyon yapılmayacak.
+- Dışa aktarım PNG ve sRGB. Çizgiler en az 2 px olmalı; 1 px çizgiler LinkedIn sıkıştırmasında kaybolur.
+- Bu strateji statik iş içindir. Animasyonlu ya da carousel versiyon istenirse ayrıca planlanır.
 
 ---
 
 ## Ajans Başkanı'na açık noktalar
 
-1. **Red Hat resmi dosyaları:** Logo ve üç uzmanlık rozeti müşteriden gelmeli. Gelmezse yer tutucular kaldırılır, Red Hat adı yalnızca metin olarak geçer.
-2. **Sekom koyu logo:** Var mı? Yoksa alt koyu şerit çözümü uygulanır.
-3. **"İlk iş ortağı" iddiasının kapsamı:** Türkiye'de mi, bölgede mi, dünyada mı? Brief'te belirtilmemiş; görselde müşterinin cümlesi olduğu gibi kullanıldı. Kapsam eklenecekse metin yazarına iletilmeli.
-4. **Uzmanlık–katman eşleştirmesi** ve fayda şeridi ifadeleri müşteri tarafından teyit edilmeli.
-5. **Sekom kurumsal renk kodu** varsa antrasit tonlarının yerine geçebilir.
+1. **Sekom mavi orijinal logo dosyası** müşteriden gelmeli. Gelene kadar taslakta yer tutucu kalır; teslim dosyasında yer tutucu olmamalı.
+2. **"İlk iş ortağı" iddiasının kapsamı** (Türkiye mi, bölge mi, dünya mı?) brief'te belirtilmemiş. Görselde müşterinin cümlesi olduğu gibi kullanıldı.
+3. **Uzmanlık–katman eşleştirmesi** ve fayda şeridindeki ifadeler müşteriyle teyit edilmeli.
+4. **Kurallar dosyasında küçük bir tutarsızlık var.** "Künye" bölümünde logo olarak yalnızca beyaz Sekom logosu geçiyor. Yeni bölüm ise açık zeminde mavi logoyu şart koşuyor. Bu işte yeni kural (mavi logo) esas alındı. Künye bölümünün güncellenmesi önerilir.
