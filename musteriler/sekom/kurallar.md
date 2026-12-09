@@ -55,6 +55,7 @@ _(Kaynak: kullanıcı, 2026-12-09. Referans: `referanslar/redhat-openshift-virtu
 - **Koyu zeminli çalışmalarda** Sekom beyaz logosu ile Red Hat reverse (beyaz yazılı) logosu kullanılır: `varliklar/sekom-logo-beyaz.png`, `varliklar/redhat-logo-reverse.svg`.
 - **Açık zeminli çalışmalarda** Sekom mavi orijinal logosu ile Red Hat standart (siyah yazılı) logosu kullanılır: `varliklar/sekom-logo-mavi.svg`, `varliklar/redhat-logo-standard.svg`.
 - Red Hat logosu çizilmez, değiştirilmez; yalnızca bu resmi dosyalar kullanılır.
+- İllüstrasyonlarda kırmızı şapka takan (fötr) figür kullanılabilir. Şapka figürün kıyafeti olarak durur; Red Hat logosundaki şapka çizimi ayrı bir ikon olarak kopyalanmaz. _(Kullanıcı, 2026-12-09)_
 
 **Koyu stil referansındaki gözlemler:**
 - Format 1080 × 1350 (4:5).
