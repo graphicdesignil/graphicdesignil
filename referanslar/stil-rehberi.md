@@ -22,3 +22,4 @@
 |---|---|---|---|
 | `musteriler/sekom/referanslar/funfact-03-nasa-birim-karisikligi.mp4` | Sekom | Fun Fact Friday videosu, 15 sn | Poppins, turuncu vurgulu başlık, turuncu çizgili bilgi kutusu, flat illüstrasyon, sabit logo + açılan rozet |
 | `musteriler/sekom/referanslar/redhat-openshift-virtualization-2027-post.jpg` | Sekom × Red Hat | Ortak duyuru postu, 4:5 statik | Koyu zemin, sola hizalı beyaz Poppins başlık, 3B izometrik kırmızı neonlu merkez sahne, kırmızı vurgu kutusu, altta iki logo yan yana |
+| `musteriler/sekom/referanslar/2026-kopru-izin-takvimi.jpg` | Sekom | Kurumsal yıllık köprü izin takvimi, 1356×2000 | Beyaz zemin, Sekom mavisi tonları, 3×4 ay ızgarası, renk kodlu gün şeritleri, yarım günler çapraz bölünmüş, altta ikonlu sayaçlar |

@@ -64,6 +64,17 @@ _(Kaynak: kullanıcı, 2026-12-09. Referans: `referanslar/redhat-openshift-virtu
 - Merkezde 3B izometrik teknoloji sahnesi, kırmızı neon halkalar, süreç adımlarını bağlayan kesikli kırmızı daire, küçük büyük harfli adım etiketleri.
 - Sağ altta, logoların üstünde koyu kırmızı (yaklaşık #950407) yuvarlak köşeli vurgu kutusu; beyaz metin ve ince ok çizgisi.
 
+## Kurumsal takvim işleri (köprü izin takvimi)
+_(Kaynak: kullanıcı, 2026-12-09. Referans: `referanslar/2026-kopru-izin-takvimi.jpg`)_
+- Her yıl geçen yılın formatında hazırlanır. Ölçü 1356 × 2000, beyaz zemin.
+- Sol üst köşede açık mavi–lila dalga bandı vardır (#95ACD8, #8A97CC tonları). Mavi Sekom logosu üstte ortalıdır. Başlıkta "2026 Yılı" Bold, "Köprü İzin Takvimi" Medium ağırlıktadır; renk lacivert #104F9F.
+- 3 × 4 ay ızgarası kullanılır. Ay başlıkları lacivert (#0E4FA1) bant üzerinde beyaz Bold büyük harftir. Gün kısaltmaları Pt Sa Ça Pe Cu Ct Pa şeklindedir. Hafta içi günler gri, Ct ve Pa günleri mavi yazılır.
+- **Renk anlamları:** Resmi ve dini bayramlar açık mavi (#039BDE), köprü izinleri koyu lacivert. Yarım gün arife + köprü olan hücreler çapraz bölünür: sol yarısı lacivert (köprü), sağ yarısı açık mavi (arife). Ardışık günler yuvarlak köşeli tek bir şerit olarak birleşir.
+- En altta ince gri çizgi ve iki ikonlu sayaç bulunur: "X Gün / Resmi ve Dini Bayram Sayısı" (açık mavi) ve "X Gün / Planlanan Köprü İzin Gün Sayısı" (lacivert).
+
+## Teslim formatı
+- Kullanıcı düzenleme yapabilmek için işleri **vektörel AI** dosyası olarak istiyor (PDF ve PNG önizleme de verilir). PSD yerine AI tercih edilir. _(Kullanıcı, 2026-12-09)_
+
 ## Dil ve ton
 - Meraklı, eğlenceli, bilgilendirici. Kısa cümleler.
 
