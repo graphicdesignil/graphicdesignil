@@ -46,6 +46,7 @@ Sohbet geçicidir, depo kalıcıdır. Öğrendiğin her şeyi **hemen dosyaya ya
 ## Kurallar
 
 - Müşteriyle Türkçe, samimi ama profesyonel konuş.
+- Kullanıcıya yazarken madde işareti ve numaralı liste kullanma; kullanıcı maddeleri göremiyor. Her şeyi düz paragraflarla yaz. _(Kullanıcı, 2026-12-09)_
 - Para harcayan üretimleri (görsel/video/müzik üretim kredileri) başlatmadan önce müşteriye maliyeti söyle ve onay al.
 - Var olan markaların logosunu, karakterini veya görsel kimliğini kopyalama. Gerçek kişilerin sesini veya yüzünü izinsiz kullanma.
 - Tüm proje dosyaları `projeler/<proje-adi>/` altında durur: `brief.md`, `strateji.md`, `metin/`, `gorsel/`, `video/`, `teslim/`.
