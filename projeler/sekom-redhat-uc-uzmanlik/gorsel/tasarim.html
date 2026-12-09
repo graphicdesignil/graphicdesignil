@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Sekom × Red Hat · Üç uzmanlık · v1</title>
+<title>Sekom × Red Hat · Üç uzmanlık · v2</title>
 <!-- Yalnızca Poppins (yerel, SIL OFL). Türkçe karakterler latin-ext dosyalarında. -->
 <link rel="stylesheet" href="../../../araclar/fonts/poppins.css">
 <style>
@@ -16,32 +16,35 @@
   .abs{position:absolute}
 
   /* ---------- Başlık bloğu ---------- */
-  .vurgu-cizgi{left:76px;top:78px;width:72px;height:6px;background:var(--kirmizi);border-radius:3px}
-  h1{left:76px;top:98px;width:928px;font-weight:700;font-size:64px;line-height:1.1;letter-spacing:-0.01em}
+  .vurgu-cizgi{left:76px;top:72px;width:72px;height:6px;background:var(--kirmizi);border-radius:3px}
+  h1{left:76px;top:92px;width:928px;font-weight:700;font-size:64px;line-height:1.1;letter-spacing:-0.01em}
   h1 em{font-style:normal;color:var(--kirmizi)}
-  .alt-baslik{left:76px;top:328px;width:860px;font-weight:400;font-size:26px;line-height:1.42;color:var(--govde)}
+  .alt-baslik{left:76px;top:322px;width:928px;font-weight:400;font-size:24px;line-height:1.42;color:var(--govde)}
+  .eklendi{left:76px;top:406px;width:928px;font-weight:400;font-size:21px;line-height:1.4;color:#6A6E73}
   .alt-baslik b{font-weight:600;color:var(--metin)}
 
   /* ---------- İllüstrasyon katmanı ---------- */
   #sahne{left:0;top:0;width:1080px;height:1150px}
 
   /* ---------- Uzmanlık kartları ---------- */
-  .kart{left:470px;width:534px;height:112px;background:#fff;border:2px solid var(--cizgi);border-radius:16px;
-        padding:21px 26px 0 28px}
+  .kart{left:470px;width:534px;height:104px;background:#fff;border:2px solid var(--cizgi);border-radius:16px;
+        padding:18px 26px 0 28px}
+  .kart .ikon{position:absolute;right:26px;top:28px;width:44px;height:44px}
   .kart.yeni{border-color:var(--kirmizi)}
   .kart .etiket{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;line-height:20px;
         letter-spacing:0.14em;color:var(--kirmizi)}
-  .kart .ad{margin-top:7px;font-weight:600;font-size:30px;line-height:38px;white-space:nowrap;color:var(--metin)}
-  .hap{margin-left:auto;background:var(--koyu-kirmizi);color:#fff;font-weight:700;font-size:15px;letter-spacing:0.1em;
+  .kart .ad{margin-top:6px;font-weight:600;font-size:28px;line-height:36px;white-space:nowrap;color:var(--metin)}
+  .hap{margin-left:0;background:var(--koyu-kirmizi);color:#fff;font-weight:700;font-size:15px;letter-spacing:0.1em;
        line-height:15px;padding:6px 12px 5px 13px;border-radius:999px}
 
   /* ---------- Üç madde ---------- */
-  .serit{left:76px;top:884px;width:928px;height:220px;background:var(--acik);border-radius:16px;
-         display:flex;padding:26px 0 0}
-  .madde{flex:1;padding:0 28px;position:relative}
-  .madde + .madde::before{content:"";position:absolute;left:0;top:2px;width:2px;height:166px;background:var(--cizgi)}
-  .madde svg{display:block;width:48px;height:48px}
-  .madde p{margin-top:12px;font-size:20px;line-height:1.4;font-weight:400;color:var(--metin)}
+  /* Alt kenar 1112'de sabit (≤ 1114) */
+  .serit{left:76px;bottom:238px;width:928px;background:var(--acik);border-radius:16px;
+         display:flex;padding:24px 0 24px}
+  .madde{flex:1;padding:0 24px;position:relative}
+  .madde + .madde::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cizgi)}
+  .madde svg{display:block;width:44px;height:44px}
+  .madde p{margin-top:12px;font-size:22px;line-height:1.4;font-weight:400;color:var(--metin)}
   .madde p b{font-weight:600}
 
   /* ---------- Logolar (sabit, ölçülü; dosyalar değiştirilmeden) ---------- */
@@ -56,7 +59,8 @@
 
 <div class="abs vurgu-cizgi"></div>
 <h1 class="abs">Üç alanda Red Hat<br>uzmanlığına sahip<br><em>ilk iş ortağıyız!</em></h1>
-<p class="abs alt-baslik">Altyapıdan otomasyona, oradan da uygulama katmanına kadar tüm yolculukta <b>tek bir uzman ekip</b>.</p>
+<p class="abs alt-baslik">Müşterilerimize altyapıdan otomasyona, oradan da uygulama katmanına kadar tüm yolculukta <b>tek bir uzman ekiple</b> eşlik edebiliyoruz.</p>
+<p class="abs eklendi">Container Platform ve Mission Critical Automation uzmanlıklarımıza artık Application Platform da eklendi.</p>
 
 <!-- İzometrik katman illüstrasyonu: aşağıdaki betik çizer (flat vektör, yalnızca geometrik şekiller) -->
 <svg id="sahne" class="abs" viewBox="0 0 1080 1150" xmlns="http://www.w3.org/2000/svg">
@@ -68,17 +72,20 @@
 </svg>
 
 <!-- Uzmanlık kartları (adlar tipografiyle; rozet/ürün logosu yok) -->
-<div class="abs kart yeni" style="top:450px">
+<div class="abs kart yeni" style="top:510px">
   <div class="etiket">UYGULAMA <span class="hap">YENİ</span></div>
   <div class="ad">Application Platform</div>
+  <svg class="ikon" viewBox="0 0 44 44" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="38" height="32" rx="4"/><path d="M3 15h38"/><path d="M9 10.5h.5M14 10.5h.5" stroke="#EE0000"/><rect x="10" y="22" width="10" height="9" rx="1.5" stroke="#EE0000"/><path d="M26 23h9M26 30h6"/></svg>
 </div>
-<div class="abs kart" style="top:596px">
+<div class="abs kart" style="top:628px">
   <div class="etiket">OTOMASYON</div>
   <div class="ad">Mission Critical Automation</div>
+  <svg class="ikon" id="ikon-kart-disli" viewBox="0 0 44 44" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></svg>
 </div>
-<div class="abs kart" style="top:742px">
+<div class="abs kart" style="top:746px">
   <div class="etiket">ALTYAPI</div>
   <div class="ad">Container Platform</div>
+  <svg class="ikon" viewBox="0 0 44 44" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4l17 8v20l-17 8-17-8V12z"/><path d="M5 12l17 8 17-8M22 20v20"/><path d="M28.5 25v8M33.5 22.5v8" stroke="#EE0000"/></svg>
 </div>
 
 <!-- Üç madde (müşteri metninden) -->
@@ -108,7 +115,7 @@
       <path d="M8 18A20 20 0 0 1 40 10" stroke="#EE0000"/><path d="M41 3l-1 7.5-7.5-1" stroke="#EE0000"/>
       <path d="M44 34A20 20 0 0 1 12 42" stroke="#EE0000"/><path d="M11 49l1-7.5 7.5 1" stroke="#EE0000"/>
     </svg>
-    <p><b>Ansible</b> ile operasyonu uçtan uca otomatikleştiriyoruz</p>
+    <p><b>Ansible</b> ile<br>operasyonu<br>uçtan uca<br>otomatikleştiriyoruz</p>
   </div>
 </div>
 
@@ -155,12 +162,12 @@
     return a;
   }
 
-  const CX=270, C1=506, C2=652, C3=798;   // üst, orta, alt levha merkezleri (kart merkezleriyle aynı)
+  const CX=270, C1=562, C2=680, C3=798;   // üst, orta, alt levha merkezleri (kart merkezleriyle aynı)
   const R='#EE0000', KR='#A60000', OR='#C40000';
 
   // ---------- Sol çizgi: altyapıdan uygulamaya yükselen yol ----------
-  line([86,C3],[86,436],R,3);
-  el('polyline',{points:'77,447 86,434 95,447',fill:'none',stroke:R,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'});
+  line([86,C3],[86,494],R,3);
+  el('polyline',{points:'77,505 86,492 95,505',fill:'none',stroke:R,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'});
 
   // ======================= ALT · ALTYAPI =======================
   levha(CX,C3,['#3A3A3A','#1F1F1F','#2A2A2A']);
@@ -168,7 +175,7 @@
     const P=iso(CX,C3);
     // Sunucu rafları (sol köşe)
     const raf=(u,v)=>{
-      const f=kutu(P,u,v,34,30,74,0,['#E9E9E9','#C9C9C9','#B0B0B0']);
+      const f=kutu(P,u,v,34,30,66,0,['#E9E9E9','#C9C9C9','#B0B0B0']);
       for(let i=0;i<5;i++){
         const t=0.14+i*0.17;
         line(f.sol(0.12,t),f.sol(0.72,t),'#6A6A6A',2.2);
@@ -218,7 +225,7 @@
   {
     const P=iso(CX,C1);
     // Kod / terminal ekranı (ayakta duran ince panel)
-    const f=kutu(P,-70,-8,92,8,66,0,['#3A3A3A','#151515','#2A2A2A']);
+    const f=kutu(P,-70,-8,92,8,56,0,['#3A3A3A','#151515','#2A2A2A']);
     const kod=[[0.08,0.45,'#FFFFFF'],[0.14,0.62,'#FF6B6B'],[0.14,0.5,'#BDBDBD'],[0.08,0.36,'#FFFFFF'],[0.14,0.7,'#BDBDBD']];
     kod.forEach((k,i)=>{const t=0.82-i*0.15; line(f.sol(k[0],t),f.sol(k[0]+k[1]*0.8,t),k[2],2.6);});
     // terminal başlığındaki üç nokta
@@ -236,10 +243,10 @@
 
   // ---------- Bulut (uygulama katmanının üstünde) ----------
   {
-    const g=el('g',{transform:'translate(398,466) scale(0.9)'});
+    const g=el('g',{transform:'translate(392,'+(C1-46)+') scale(0.8)'});
     el('path',{d:'M-34 14h70a16 16 0 0 0 0-32a24 24 0 0 0-46-6a18 18 0 0 0-24 38z',fill:'#F2F2F2',stroke:'#151515','stroke-width':3,'stroke-linejoin':'round'},g);
     el('path',{d:'M2 6v-16M-5 -3l7-7 7 7',fill:'none',stroke:R,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},g);
-    line([400,482],[400,492],R,2.5,null,{'stroke-dasharray':'2 6'});
+    line([393,C1-33],[393,C1-20],R,2.5,null,{'stroke-dasharray':'2 6'});
   }
 
   // ---------- Sol çizgi halkaları ve kart bağlantıları ----------
@@ -249,6 +256,60 @@
     line([434,c],[466,c],R,2.5,null,{'stroke-dasharray':'5 6'});
     el('circle',{cx:430,cy:c,r:5,fill:R});
   });
+
+
+  // ---------- Kart ikonu: dişli ----------
+  const ik2=document.getElementById('ikon-kart-disli');
+  el('polygon',{points:pts(disliYol(18,18,10,8,4.5)),fill:'none',stroke:'#151515','stroke-width':3,'stroke-linejoin':'round'},ik2);
+  el('circle',{cx:18,cy:18,r:4,fill:'none',stroke:'#151515','stroke-width':3},ik2);
+  el('polygon',{points:pts(disliYol(34,34,5.5,7,3)),fill:'#EE0000',stroke:'#EE0000','stroke-width':1,'stroke-linejoin':'round'},ik2);
+
+  el('circle',{cx:34,cy:34,r:2.2,fill:'#FFFFFF'},ik2);
+
+  // ---------- Jenerik mühendis figürü (flat; sola, katman yığınına dönük; tablet tutar ve yığını gösterir) ----------
+  // Şapka kıyafetin parçasıdır: kırmızı fötr, koyu kırmızı bant. Ayrı bir şapka ikonu yoktur.
+  {
+    const f=el('g',{id:'figur',transform:'translate(884,72)'});
+    const ten='#D9A07B', tenK='#C08562', ceket='#3A3A3A', ceketK='#292929', pantolon='#4D4D4D', ayakkabi='#151515';
+    // zemin gölgesi
+    el('ellipse',{cx:2,cy:222,rx:56,ry:7,fill:'#000','fill-opacity':0.08},f);
+    // bacaklar ve ayakkabılar
+    el('path',{d:'M-20 146 L-24 214 L-10 214 L-4 152 Z',fill:pantolon},f);
+    el('path',{d:'M2 152 L8 214 L22 214 L20 146 Z',fill:'#5A5A5A'},f);
+    el('path',{d:'M-34 212 h26 a4 4 0 0 1 4 4 v4 h-34 a6 6 0 0 1 4-8z',fill:ayakkabi},f);
+    el('path',{d:'M-2 212 h26 a4 4 0 0 1 4 4 v4 h-34 a6 6 0 0 1 4-8z',fill:ayakkabi},f);
+    // arka kol (tableti tutan)
+    el('path',{d:'M22 78 C34 96 34 112 28 124',fill:'none',stroke:ceketK,'stroke-width':15,'stroke-linecap':'round'},f);
+    // gövde (ceket) ve gömlek
+    el('path',{d:'M-28 74 Q-2 64 26 74 L24 150 Q-2 156 -26 150 Z',fill:ceket},f);
+    el('path',{d:'M-11 70 L3 70 L-4 96 Z',fill:'#FFFFFF'},f);
+    el('path',{d:'M-11 70 L-4 96 L-16 80 Z M3 70 L-4 96 L8 80 Z',fill:ceketK},f);
+    el('rect',{x:-26,y:136,width:50,height:6,fill:ceketK},f);            // kemer hizası
+    // tablet (gövdenin önünde)
+    el('g',{id:'tablet',transform:'rotate(-10 12 118)'},f);
+    const tb=document.getElementById('tablet');
+    el('rect',{x:-8,y:100,width:42,height:30,rx:4,fill:'#151515'},tb);
+    el('rect',{x:-4,y:104,width:34,height:22,rx:2,fill:'#F2F2F2'},tb);
+    el('rect',{x:0,y:115,width:5,height:8,fill:'#EE0000'},tb);
+    el('rect',{x:8,y:111,width:5,height:12,fill:'#4D4D4D'},tb);
+    el('rect',{x:16,y:108,width:5,height:15,fill:'#EE0000'},tb);
+    el('rect',{x:24,y:113,width:4,height:10,fill:'#9A9A9A'},tb);
+    el('circle',{cx:31,cy:124,r:5.5,fill:ten},f);                          // tutan el
+    // ön kol: yığını (sol aşağı) gösterir
+    el('path',{d:'M-22 80 C-36 100 -46 124 -56 146',fill:'none',stroke:ceket,'stroke-width':15,'stroke-linecap':'round'},f);
+    el('path',{d:'M-58 150 L-66 166',fill:'none',stroke:ten,'stroke-width':6,'stroke-linecap':'round'},f);   // işaret parmağı
+    el('circle',{cx:-57,cy:149,r:7,fill:ten},f);
+    // boyun ve baş (sola bakan profil)
+    el('rect',{x:-8,y:56,width:12,height:14,rx:3,fill:tenK},f);
+    el('path',{d:'M-20 40 Q-21 22 -2 20 Q16 21 16 40 Q16 58 -2 62 Q-12 62 -16 54 L-23 48 Q-24 45 -20 43 Z',fill:ten},f);
+    el('path',{d:'M4 26 Q18 26 17 44 Q12 40 9 36 Q6 30 4 26 Z',fill:'#2B2B2B'},f);  // ense saçı
+    el('ellipse',{cx:9,cy:42,rx:3.5,ry:5,fill:tenK},f);                     // kulak
+    el('circle',{cx:-12,cy:37,r:1.8,fill:'#151515'},f);                     // göz
+    // kırmızı fötr şapka (kıyafet parçası, başa oturur)
+    el('path',{d:'M-38 26 Q-4 18 34 24 Q38 28 30 30 Q-4 26 -36 32 Q-44 30 -38 26 Z',fill:'#C40000'},f);   // siperlik
+    el('path',{d:'M-22 25 L-18 6 Q-6 0 -1 5 Q4 0 16 4 L20 24 Q-1 21 -22 25 Z',fill:'#EE0000'},f);         // tepe (ortası çukur)
+    el('path',{d:'M-21.5 21 Q-1 17 19.5 20 L20 24 Q-1 21 -22 25 Z',fill:'#A60000'},f);                    // bant (koyu kırmızı)
+  }
 
   // ---------- Madde ikonu: dişli ----------
   const ik=document.getElementById('ikon-otomasyon');
