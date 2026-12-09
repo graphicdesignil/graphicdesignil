@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sekom · 2027 Yılı Köprü İzin Takvimi</title>
+<!-- Yalnızca Poppins (yerel dosyalar). Sekom kurumsal fontu. -->
+<link rel="stylesheet" href="../../../araclar/fonts/poppins.css">
+<style>
+  @page { size: 1356px 2000px; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; }
+  body { width: 1356px; height: 2000px; overflow: hidden; }
+  svg { display: block; }
+  text { font-family: 'Poppins'; }
+</style>
+</head>
+<body>
+<!--
+  KAYNAK DOSYA · Sekom 2027 Yılı Köprü İzin Takvimi (1356 × 2000 px)
+  Tüm öğeler düz vektör: SVG şekiller + Poppins metin. Filter, blur, gölge ya da raster görüntü yok.
+  Düzen ölçüleri 2026 referansından (musteriler/sekom/referanslar/2026-kopru-izin-takvimi.jpg) alınmıştır.
+
+  DEĞİŞTİRİLEBİLİR VERİLER: aşağıdaki AYAR nesnesi. Sayaç metinleri, yıl ve işaretli günler yalnızca buradan değişir.
+-->
+<svg id="sayfa" xmlns="http://www.w3.org/2000/svg" width="1356" height="2000" viewBox="0 0 1356 2000"></svg>
+
+<script>
+const AYAR = {
+  yil: 2027,
+  // ---- Alt sayaçlar (tek yerden değiştirin) ----
+  sayac: {
+    bayram: '14,5',   // "Resmi ve Dini Bayram Sayısı" (müşteri onayı: 14,5)
+    kopru:  '5'       // "Planlanan Köprü İzin Gün Sayısı"
+  },
+  // ---- İşaretli günler: ay (1-12) -> { gün: tür } ----
+  // B  = resmi/dini bayram (açık mavi)
+  // K  = köprü izni (koyu lacivert)
+  // KB = yarım gün: sol yarı köprü (lacivert), sağ yarı arife (açık mavi)
+  // -B = yarım gün: sol yarı boş, sağ yarı arife (açık mavi)
+  gunler: {
+    1:  { 1: 'B' },
+    3:  { 8: 'KB', 9: 'B', 10: 'B', 11: 'B', 12: 'K' },
+    4:  { 23: 'B' },
+    5:  { 1: 'B', 15: '-B', 16: 'B', 17: 'B', 18: 'B', 19: 'B', 20: 'K', 21: 'K' },
+    7:  { 15: 'B', 16: 'K' },
+    8:  { 30: 'B' },
+    10: { 28: 'KB', 29: 'B' }
+  }
+};
+
+// ---- Renkler (2026 referansından ölçüldü) ----
+const R = {
+  baslik:   '#104F9F',  // başlık
+  bant:     '#0E4FA1',  // ay başlık bandı
+  lacivert: '#0E4FA1',  // köprü izni
+  acik:     '#039BDE',  // resmi ve dini bayram
+  gunAdi:   '#303032',  // Pt Sa Ça ...
+  gri:      '#98999C',  // hafta içi günler
+  mavi:     '#4078AD',  // Ct / Pa günleri
+  cizgi:    '#B4B5B8',  // alt ayırıcı çizgi
+  sayacAcik:'#0F94C6',  // bayram sayacı
+  sayacLac: '#154A8F',  // köprü sayacı
+  dalgaAcik:'#95ACD8',
+  dalgaKoyu:'#8A97CC'
+};
+
+// ---- Izgara ölçüleri ----
+const AYLAR = ['OCAK','ŞUBAT','MART','NİSAN','MAYIS','HAZİRAN','TEMMUZ','AĞUSTOS','EYLÜL','EKİM','KASIM','ARALIK'];
+const GUN_ADLARI = ['Pt','Sa','Ça','Pe','Cu','Ct','Pa'];
+const SUTUN_X = [71, 502, 939];        // ay bandının sol kenarı
+const SATIR_Y = [397, 740, 1084, 1424]; // ay bandının üst kenarı
+const BANT_W = 348, BANT_H = 51;
+const HUCRE_X0 = 11, HUCRE_ARALIK = 54.1;  // gün sütun merkezi = bant sol + 11 + i*54.1
+const GUNADI_TABAN = 80;                   // bant üstünden gün adı taban çizgisi
+const ILK_SATIR_TABAN = 118, SATIR_ARALIK = 38;
+const RAKAM_ORTA = 8.5;                    // taban çizgisinden rakam ortasına
+const SERIT_H = 38, SERIT_YARI_W = 19.5, SERIT_R = 8, CAPRAZ = 8;
+
+const NS = 'http://www.w3.org/2000/svg';
+const sayfa = document.getElementById('sayfa');
+function el(tag, attrs, parent, txt) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (txt !== undefined) e.textContent = txt;
+  (parent || sayfa).appendChild(e);
+  return e;
+}
+const f = n => +n.toFixed(2);
+
+// ---- Şerit parçası: sol ve sağ kenar 'yuvarlak' ya da 'capraz' ----
+function parca(x0, x1, yt, sol, sag) {
+  const yb = yt + SERIT_H, r = SERIT_R;
+  let d = '';
+  if (sol === 'yuvarlak') d += `M${f(x0 + r)},${f(yt)}`;
+  else d += `M${f(x0 + CAPRAZ)},${f(yt)}`;
+  if (sag === 'yuvarlak') {
+    d += ` L${f(x1 - r)},${f(yt)} A${r},${r} 0 0 1 ${f(x1)},${f(yt + r)} L${f(x1)},${f(yb - r)} A${r},${r} 0 0 1 ${f(x1 - r)},${f(yb)}`;
+  } else {
+    d += ` L${f(x1 + CAPRAZ)},${f(yt)} L${f(x1 - CAPRAZ)},${f(yb)}`;
+  }
+  if (sol === 'yuvarlak') {
+    d += ` L${f(x0 + r)},${f(yb)} A${r},${r} 0 0 1 ${f(x0)},${f(yb - r)} L${f(x0)},${f(yt + r)} A${r},${r} 0 0 1 ${f(x0 + r)},${f(yt)} Z`;
+  } else {
+    d += ` L${f(x0 - CAPRAZ)},${f(yb)} Z`;
+  }
+  return d;
+}
+
+function ciz() {
+  // ---- Sol üst dalga bandı ----
+  const dalga = el('g', { id: 'dalga' });
+  el('path', { fill: R.dalgaAcik, d: 'M0,0 H393 V108 L390,108 C229,98.1 156.4,209.1 0,208 Z' }, dalga);
+  el('path', { fill: '#FFFFFF', d: 'M0,31 C52.9,31.3 106.1,39.7 159,59.5 C105.3,85.6 53.6,95.2 0,97 Z' }, dalga);
+  el('path', { fill: R.dalgaKoyu, d: 'M0,30 C47.4,29.7 97.4,20.2 141,1 L143.3,0 H0 Z' }, dalga);
+  el('path', { fill: R.dalgaKoyu, d: 'M159,59.5 C215.8,31.4 266.7,6.8 324,1 L336,0 H393 V108 L390,107 C305.8,109.2 242.5,91.4 159,59.5 Z' }, dalga);
+
+  // ---- Logo (musteriler/sekom/varliklar/sekom-logo-mavi.svg, değiştirilmeden) ----
+  sayfa.appendChild(document.getElementById('logo-kaynak').content.firstElementChild.cloneNode(true));
+
+  // ---- Başlık ----
+  const bas = el('text', { id: 'baslik', x: 678, y: 306, 'text-anchor': 'middle', 'font-size': 71, fill: R.baslik });
+  el('tspan', { 'font-weight': 700 }, bas, AYAR.yil + ' Yılı ');
+  el('tspan', { 'font-weight': 500 }, bas, 'Köprü İzin Takvimi');
+
+  // ---- 12 ay ----
+  for (let ay = 0; ay < 12; ay++) {
+    const L = SUTUN_X[ay % 3], T = SATIR_Y[Math.floor(ay / 3)];
+    const g = el('g', { id: 'ay-' + (ay + 1) });
+    const cx = i => L + HUCRE_X0 + i * HUCRE_ARALIK;
+    el('rect', { x: L, y: T, width: BANT_W, height: BANT_H, fill: R.bant }, g);
+    el('text', { x: f(L + BANT_W / 2), y: T + 38, 'text-anchor': 'middle', 'font-size': 32, 'font-weight': 700, fill: '#FFFFFF' }, g, AYLAR[ay]);
+    GUN_ADLARI.forEach((a, i) => el('text', { x: f(cx(i)), y: T + GUNADI_TABAN, 'text-anchor': 'middle', 'font-size': 21.5, 'font-weight': 600, fill: R.gunAdi }, g, a));
+
+    const isaret = AYAR.gunler[ay + 1] || {};
+    const gunSayisi = new Date(AYAR.yil, ay + 1, 0).getDate();
+    const ilk = (new Date(AYAR.yil, ay, 1).getDay() + 6) % 7; // Pazartesi = 0
+    const konum = d => { const k = ilk + d - 1; return { s: k % 7, r: Math.floor(k / 7) }; };
+    const taban = r => T + ILK_SATIR_TABAN + r * SATIR_ARALIK;
+
+    // Şeritler: aynı hafta satırındaki ardışık işaretli günler
+    const seritG = el('g', { class: 'seritler' }, g);
+    const klipler = [];
+    let d = 1;
+    while (d <= gunSayisi) {
+      if (!isaret[d]) { d++; continue; }
+      const { r } = konum(d);
+      const grup = [];
+      while (d <= gunSayisi && isaret[d] && konum(d).r === r) { grup.push(d); d++; }
+      // Renk parçaları: [renk, solX, sagX]
+      const yarimlar = [];
+      grup.forEach(gn => {
+        const c = cx(konum(gn).s), t = isaret[gn];
+        if (t === 'B') yarimlar.push([R.acik, c - 27.05, c + 27.05]);
+        else if (t === 'K') yarimlar.push([R.lacivert, c - 27.05, c + 27.05]);
+        else if (t === 'KB') { yarimlar.push([R.lacivert, c - 27.05, c]); yarimlar.push([R.acik, c, c + 27.05]); }
+        else if (t === '-B') { yarimlar.push([null, c - 27.05, c]); yarimlar.push([R.acik, c, c + 27.05]); }
+      });
+      const birles = [];
+      yarimlar.forEach(p => {
+        const son = birles[birles.length - 1];
+        if (son && son[0] === p[0]) son[2] = p[2]; else birles.push(p.slice());
+      });
+      const yt = taban(r) - RAKAM_ORTA - SERIT_H / 2;
+      const ilkC = cx(konum(grup[0]).s), sonC = cx(konum(grup[grup.length - 1]).s);
+      birles.forEach((p, i) => {
+        if (p[0] === null) return;
+        const solUc = i === 0, sagUc = i === birles.length - 1;
+        const x0 = solUc ? ilkC - SERIT_YARI_W : p[1];
+        const x1 = sagUc ? sonC + SERIT_YARI_W : p[2];
+        const solTip = solUc ? 'yuvarlak' : 'capraz';
+        const pth = parca(x0, x1, yt, solTip, sagUc ? 'yuvarlak' : 'capraz');
+        el('path', { fill: p[0], d: pth }, seritG);
+        if (birles[0][0] === null) klipler.push({ d: pth });
+      });
+    }
+
+    // Rakamlar
+    const rakamG = el('g', { class: 'rakamlar' }, g);
+    for (let gn = 1; gn <= gunSayisi; gn++) {
+      const { s, r } = konum(gn);
+      const t = isaret[gn];
+      const hs = s >= 5;
+      const att = { x: f(cx(s)), y: taban(r), 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 400 };
+      if (t === '-B') {
+        // Yarım arife (sol yarı boş): rakamın şerit dışındaki kısmı normal renkte, şerit üstündeki kısmı beyaz.
+        const id = `klip-${ay + 1}-${gn}`;
+        const cp = el('clipPath', { id }, rakamG);
+        klipler.forEach(k => el('path', { d: k.d }, cp));
+        el('text', Object.assign({}, att, { fill: hs ? R.mavi : R.gri }), rakamG, String(gn));
+        el('text', Object.assign({}, att, { fill: '#FFFFFF', 'clip-path': `url(#${id})` }), rakamG, String(gn));
+      } else {
+        el('text', Object.assign({}, att, { fill: t ? '#FFFFFF' : (hs ? R.mavi : R.gri) }), rakamG, String(gn));
+      }
+    }
+  }
+
+  // ---- Alt bilgi ----
+  el('line', { x1: 71, y1: 1769.5, x2: 1285, y2: 1769.5, stroke: R.cizgi, 'stroke-width': 1.2 });
+  sayac(71, R.sayacAcik, 'izgara', AYAR.sayac.bayram + ' Gün', ['Resmi ve Dini Bayram', 'Sayısı'], 'sayac-bayram');
+  sayac(809, R.sayacLac, 'kalp', AYAR.sayac.kopru + ' Gün', ['Planlanan Köprü İzin', 'Gün Sayısı'], 'sayac-kopru');
+}
+
+// Jenerik çizgisel takvim ikonu + sayaç metni
+function sayac(ox, renk, ic, sayi, etiket, id) {
+  const oy = 1827, sw = 4.4;
+  const g = el('g', { id });
+  const ik = el('g', { fill: 'none', stroke: renk, 'stroke-width': sw, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', transform: `translate(${ox},${oy})` }, g);
+  el('rect', { x: 2.2, y: 9.2, width: 81.6, height: 78.6, rx: 10 }, ik);
+  el('line', { x1: 2.2, y1: 28.5, x2: 83.8, y2: 28.5 }, ik);
+  [24, 62].forEach(x => el('rect', { x: x - 4.6, y: 2.2, width: 9.2, height: 14, rx: 4.6, fill: '#FFFFFF', 'stroke-width': 4 }, ik));
+  if (ic === 'izgara') {
+    [20, 43, 66].forEach(x => [46, 70].forEach(y => el('rect', { x: x - 5.6, y: y - 5.6, width: 11.2, height: 11.2, rx: 2.6, 'stroke-width': 3.8 }, ik)));
+  } else {
+    el('path', { d: 'M43,74.5 L26.6,58.4 C20.5,52.3 20.8,44.2 26.3,40.6 C31.6,37.1 38.6,38.6 43,44.6 C47.4,38.6 54.4,37.1 59.7,40.6 C65.2,44.2 65.5,52.3 59.4,58.4 Z' }, ik);
+  }
+  const tx = ox === 71 ? 200 : 934;
+  el('text', { x: tx, y: 1851, 'font-size': 32, 'font-weight': 700, fill: renk }, g, sayi);
+  el('text', { x: tx, y: 1887, 'font-size': 26, 'font-weight': 600, fill: renk }, g, etiket[0]);
+  el('text', { x: tx, y: 1919, 'font-size': 26, 'font-weight': 600, fill: renk }, g, etiket[1]);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+ciz();
+// Yazı tipinin gerçekten yüklendiğini işaretle (render betiği bunu bekler)
+document.fonts.ready.then(() => Promise.all([400, 500, 600, 700].map(w => document.fonts.load(`${w} 40px Poppins`, 'ŞĞİÜıöüç0123456789'))))
+  .then(() => { window.__hazir = true; });
+});
+</script>
+<template id="logo-kaynak">
+<svg xmlns="http://www.w3.org/2000/svg" id="logo" x="447.91" y="123" width="460.25" height="82.66" viewBox="0 0 422.936 75.9597">
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0.0820312 19 L 81 19 L 81 57 L 0.0820312 57 Z M 0.0820312 19 "/>
+</clipPath>
+<clipPath id="clip-1">
+<path clip-rule="nonzero" d="M 0.0820312 34 L 81 34 L 81 75.917969 L 0.0820312 75.917969 Z M 0.0820312 34 "/>
+</clipPath>
+<clipPath id="clip-2">
+<path clip-rule="nonzero" d="M 0.0820312 0 L 81 0 L 81 42 L 0.0820312 42 Z M 0.0820312 0 "/>
+</clipPath>
+<clipPath id="clip-3">
+<path clip-rule="nonzero" d="M 0.0820312 19 L 46 19 L 46 42 L 0.0820312 42 Z M 0.0820312 19 "/>
+</clipPath>
+<clipPath id="clip-4">
+<path clip-rule="nonzero" d="M 349 10 L 422.792969 10 L 422.792969 57 L 349 57 Z M 349 10 "/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip-0)">
+<path fill-rule="nonzero" fill="rgb(18.431091%, 40.391541%, 69.020081%)" fill-opacity="1" d="M 0.199219 19.609375 C 40.390625 19.609375 40.390625 34.65625 80.316406 34.65625 L 80.316406 56.285156 C 40.390625 56.285156 40.28125 41.238281 0.078125 41.238281 Z M 0.199219 19.609375 "/>
+</g>
+<g clip-path="url(#clip-1)">
+<path fill-rule="nonzero" fill="rgb(18.431091%, 40.391541%, 69.020081%)" fill-opacity="1" d="M 80.316406 34.625 C 40.121094 34.625 40.023438 54.296875 0.0976562 54.296875 L 0.0820312 75.917969 C 40.007812 75.917969 40.121094 56.25 80.316406 56.25 Z M 80.316406 34.625 "/>
+</g>
+<path fill-rule="nonzero" fill="rgb(12.940979%, 26.66626%, 58.824158%)" fill-opacity="1" d="M 35.117188 46.859375 C 46.878906 51.007812 56.394531 55.988281 78.339844 56.269531 C 78.984375 56.257812 79.648438 56.25 80.316406 56.25 L 80.316406 34.65625 C 79.648438 34.65625 78.984375 34.648438 78.339844 34.640625 C 56.355469 35.007812 46.761719 41.449219 35.117188 46.859375 "/>
+<g clip-path="url(#clip-2)">
+<path fill-rule="nonzero" fill="rgb(18.431091%, 40.391541%, 69.020081%)" fill-opacity="1" d="M 80.316406 0 C 40.121094 0 40.023438 19.667969 0.0976562 19.667969 L 0.0820312 41.296875 C 40.007812 41.296875 40.121094 21.628906 80.316406 21.628906 Z M 80.316406 0 "/>
+</g>
+<g clip-path="url(#clip-3)">
+<path fill-rule="nonzero" fill="rgb(12.940979%, 26.66626%, 58.824158%)" fill-opacity="1" d="M 0.0820312 41.226562 L 0.0820312 41.238281 C 0.980469 41.238281 1.851562 41.246094 2.707031 41.261719 C 24.207031 40.777344 33.660156 34.335938 45.3125 28.960938 C 33.8125 24.859375 24.308594 19.988281 2.757812 19.632812 C 1.917969 19.652344 1.070312 19.664062 0.199219 19.664062 Z M 0.0820312 41.226562 "/>
+</g>
+<path fill-rule="nonzero" fill="rgb(16.862488%, 46.665955%, 73.725891%)" fill-opacity="1" d="M 135.714844 57.734375 C 132.328125 57.734375 128.867188 57.175781 125.328125 56.066406 C 121.792969 54.949219 118.417969 53.191406 115.210938 50.792969 L 121.003906 42.222656 C 123.621094 44.046875 126.222656 45.421875 128.808594 46.332031 C 131.390625 47.246094 133.8125 47.707031 136.070312 47.707031 C 138.035156 47.707031 139.472656 47.394531 140.398438 46.761719 C 141.316406 46.132812 141.773438 45.304688 141.773438 44.273438 L 141.773438 44.105469 C 141.773438 43.417969 141.507812 42.816406 140.976562 42.304688 C 140.4375 41.792969 139.710938 41.347656 138.785156 40.972656 C 137.867188 40.605469 136.8125 40.246094 135.625 39.90625 C 134.4375 39.5625 133.1875 39.191406 131.882812 38.789062 C 130.214844 38.335938 128.535156 37.777344 126.84375 37.117188 C 125.152344 36.460938 123.621094 35.605469 122.25 34.546875 C 120.886719 33.492188 119.773438 32.1875 118.910156 30.644531 C 118.046875 29.101562 117.617188 27.21875 117.617188 24.988281 L 117.617188 24.816406 C 117.617188 22.472656 118.078125 20.402344 118.996094 18.601562 C 119.917969 16.800781 121.167969 15.269531 122.746094 14.015625 C 124.3125 12.757812 126.164062 11.816406 128.273438 11.1875 C 130.378906 10.558594 132.65625 10.242188 135.09375 10.242188 C 138.121094 10.242188 141.195312 10.714844 144.316406 11.660156 C 147.441406 12.601562 150.304688 13.902344 152.921875 15.558594 L 147.753906 24.558594 C 145.375 23.246094 143.058594 22.203125 140.792969 21.425781 C 138.535156 20.660156 136.550781 20.273438 134.824219 20.273438 C 133.15625 20.273438 131.910156 20.570312 131.078125 21.175781 C 130.246094 21.773438 129.832031 22.53125 129.832031 23.445312 L 129.832031 23.617188 C 129.832031 24.246094 130.101562 24.804688 130.636719 25.289062 C 131.171875 25.773438 131.882812 26.230469 132.773438 26.660156 C 133.664062 27.085938 134.691406 27.503906 135.851562 27.902344 C 137.007812 28.304688 138.242188 28.703125 139.546875 29.101562 C 141.210938 29.621094 142.90625 30.230469 144.632812 30.949219 C 146.351562 31.660156 147.898438 32.53125 149.269531 33.5625 C 150.632812 34.589844 151.761719 35.847656 152.65625 37.335938 C 153.546875 38.820312 153.992188 40.621094 153.992188 42.734375 L 153.992188 42.90625 C 153.992188 45.480469 153.53125 47.691406 152.605469 49.546875 C 151.6875 51.40625 150.394531 52.933594 148.734375 54.136719 C 147.070312 55.335938 145.121094 56.234375 142.890625 56.835938 C 140.664062 57.4375 138.269531 57.734375 135.714844 57.734375 "/>
+<path fill-rule="nonzero" fill="rgb(16.862488%, 46.665955%, 73.725891%)" fill-opacity="1" d="M 191.792969 57.90625 C 188.226562 57.90625 184.917969 57.335938 181.851562 56.191406 C 178.789062 55.050781 176.152344 53.417969 173.914062 51.304688 C 171.6875 49.195312 169.949219 46.691406 168.707031 43.808594 C 167.453125 40.921875 166.832031 37.703125 166.832031 34.160156 L 166.832031 33.988281 C 166.832031 30.730469 167.410156 27.644531 168.566406 24.730469 C 169.722656 21.816406 171.34375 19.273438 173.425781 17.097656 C 175.507812 14.929688 177.988281 13.214844 180.875 11.957031 C 183.753906 10.703125 186.949219 10.074219 190.460938 10.074219 C 194.4375 10.074219 197.886719 10.761719 200.796875 12.128906 C 203.710938 13.503906 206.128906 15.34375 208.0625 17.660156 C 209.992188 19.972656 211.417969 22.628906 212.34375 25.628906 C 213.265625 28.632812 213.722656 31.765625 213.722656 35.015625 C 213.722656 35.535156 213.710938 36.074219 213.679688 36.648438 C 213.648438 37.21875 213.605469 37.816406 213.542969 38.449219 L 180.289062 38.449219 C 180.945312 41.417969 182.296875 43.660156 184.347656 45.175781 C 186.398438 46.691406 188.9375 47.449219 191.972656 47.449219 C 194.226562 47.449219 196.25 47.074219 198.03125 46.332031 C 199.816406 45.589844 201.660156 44.390625 203.5625 42.734375 L 211.316406 49.332031 C 209.054688 52.023438 206.324219 54.121094 203.117188 55.636719 C 199.902344 57.148438 196.128906 57.90625 191.792969 57.90625 M 200.53125 30.304688 C 200.113281 27.390625 199.039062 25.035156 197.324219 23.230469 C 195.597656 21.429688 193.308594 20.53125 190.460938 20.53125 C 187.605469 20.53125 185.300781 21.417969 183.542969 23.1875 C 181.792969 24.957031 180.648438 27.332031 180.113281 30.304688 Z M 200.53125 30.304688 "/>
+<path fill-rule="nonzero" fill="rgb(16.862488%, 46.665955%, 73.725891%)" fill-opacity="1" d="M 229.234375 10.929688 L 242.785156 10.929688 L 242.785156 27.644531 L 258.65625 10.929688 L 274.886719 10.929688 L 256.695312 29.015625 L 275.507812 56.878906 L 259.996094 56.878906 L 247.511719 38.101562 L 242.785156 42.90625 L 242.785156 56.878906 L 229.234375 56.878906 Z M 229.234375 10.929688 "/>
+<path fill-rule="nonzero" fill="rgb(16.862488%, 46.665955%, 73.725891%)" fill-opacity="1" d="M 308.675781 57.90625 C 304.984375 57.90625 301.566406 57.292969 298.421875 56.066406 C 295.273438 54.835938 292.550781 53.148438 290.261719 51.007812 C 287.972656 48.867188 286.175781 46.347656 284.871094 43.460938 C 283.558594 40.578125 282.90625 37.476562 282.90625 34.160156 L 282.90625 33.988281 C 282.90625 30.675781 283.558594 27.574219 284.871094 24.6875 C 286.175781 21.800781 287.988281 19.273438 290.308594 17.101562 C 292.628906 14.929688 295.359375 13.214844 298.511719 11.957031 C 301.660156 10.699219 305.105469 10.074219 308.851562 10.074219 C 312.539062 10.074219 315.953125 10.6875 319.101562 11.914062 C 322.253906 13.144531 324.972656 14.828125 327.261719 16.972656 C 329.550781 19.113281 331.347656 21.632812 332.65625 24.519531 C 333.964844 27.402344 334.617188 30.503906 334.617188 33.816406 L 334.617188 33.988281 C 334.617188 37.304688 333.964844 40.40625 332.65625 43.289062 C 331.347656 46.175781 329.535156 48.707031 327.214844 50.875 C 324.902344 53.050781 322.164062 54.765625 319.019531 56.023438 C 315.863281 57.28125 312.417969 57.90625 308.675781 57.90625 M 308.851562 46.675781 C 310.8125 46.675781 312.550781 46.347656 314.070312 45.691406 C 315.582031 45.035156 316.875 44.132812 317.949219 42.992188 C 319.019531 41.847656 319.832031 40.523438 320.394531 39.007812 C 320.960938 37.488281 321.242188 35.875 321.242188 34.160156 L 321.242188 33.988281 C 321.242188 32.273438 320.945312 30.660156 320.355469 29.144531 C 319.761719 27.632812 318.894531 26.289062 317.765625 25.117188 C 316.636719 23.945312 315.304688 23.015625 313.753906 22.328125 C 312.207031 21.644531 310.515625 21.304688 308.675781 21.304688 C 306.710938 21.304688 304.972656 21.632812 303.460938 22.285156 C 301.941406 22.945312 300.648438 23.84375 299.578125 24.984375 C 298.511719 26.132812 297.695312 27.460938 297.128906 28.972656 C 296.5625 30.492188 296.28125 32.101562 296.28125 33.816406 L 296.28125 33.988281 C 296.28125 35.703125 296.582031 37.320312 297.175781 38.832031 C 297.765625 40.347656 298.628906 41.695312 299.757812 42.863281 C 300.890625 44.03125 302.207031 44.964844 303.726562 45.648438 C 305.242188 46.332031 306.949219 46.675781 308.851562 46.675781 "/>
+<g clip-path="url(#clip-4)">
+<path fill-rule="nonzero" fill="rgb(16.862488%, 46.665955%, 73.725891%)" fill-opacity="1" d="M 349.863281 10.929688 L 363.414062 10.929688 L 363.414062 17.441406 C 364.183594 16.472656 365.035156 15.546875 365.949219 14.65625 C 366.871094 13.773438 367.898438 12.984375 369.027344 12.300781 C 370.15625 11.617188 371.421875 11.070312 372.820312 10.671875 C 374.214844 10.273438 375.777344 10.070312 377.5 10.070312 C 380.648438 10.070312 383.367188 10.699219 385.65625 11.957031 C 387.945312 13.214844 389.714844 15.015625 390.964844 17.355469 C 393.042969 14.960938 395.363281 13.144531 397.914062 11.914062 C 400.472656 10.6875 403.382812 10.070312 406.65625 10.070312 C 411.703125 10.070312 415.65625 11.5 418.511719 14.359375 C 421.367188 17.214844 422.792969 21.417969 422.792969 26.960938 L 422.792969 56.878906 L 409.238281 56.878906 L 409.238281 31.246094 C 409.238281 28.160156 408.554688 25.832031 407.191406 24.257812 C 405.816406 22.6875 403.855469 21.902344 401.304688 21.902344 C 398.746094 21.902344 396.738281 22.6875 395.289062 24.257812 C 393.828125 25.832031 393.101562 28.160156 393.101562 31.246094 L 393.101562 56.878906 L 379.550781 56.878906 L 379.550781 31.246094 C 379.550781 28.160156 378.867188 25.832031 377.5 24.257812 C 376.128906 22.6875 374.171875 21.902344 371.613281 21.902344 C 369.058594 21.902344 367.054688 22.6875 365.597656 24.257812 C 364.140625 25.832031 363.414062 28.160156 363.414062 31.246094 L 363.414062 56.878906 L 349.863281 56.878906 Z M 349.863281 10.929688 "/>
+</g>
+</svg>
+</template>
+</body>
+</html>
