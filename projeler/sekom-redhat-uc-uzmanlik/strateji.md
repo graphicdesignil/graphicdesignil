@@ -151,7 +151,7 @@ Logolar her Red Hat işinde aynı yerde ve aynı boyutta durur. Değiştirilmez.
 - Yığının altında açık gri fayda şeridi: yan yana üç ikonlu madde, aralarında ince dikey ayırıcılar.
 - En altta beyaz zemin üzerinde iki logo: solda Sekom, sağda Red Hat.
 - İkon stili: tek kalınlıkta (yaklaşık 3 px) çizgi ya da düz dolgulu flat ikonlar; antrasit gövde ve tek bir kırmızı detay. Gölge ya hiç yok ya da çok hafif (opaklık %8, 0/8/24 px).
-- Kullanılmayacaklar: müşteri örneğindeki karakter ve insan illüstrasyonu, bilgisayar başındaki kişi, terminal ekranı, kırmızı şapka sembolü, rozet biçimleri, koyu referanstaki koyu zemin ve neon. Stok fotoğraf yok.
+- Kullanılmayacaklar: müşteri örneğindeki çizimlerin birebir kopyası (ör. laptop başında arkadan görünen adam pozu), Red Hat logosundaki şapkanın ayrı ikon olarak çizilmesi, rozet biçimleri, koyu referanstaki koyu zemin ve neon. Stok fotoğraf yok. **Güncelleme (müşteri, 2026-12-09):** Örneğe benzer illüstrasyonlar istenir; kırmızı fötr şapkalı jenerik bir figür kullanılabilir.
 
 ### Yerleşim · 1080 × 1350 (4:5, tek format)
 
