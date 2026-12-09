@@ -25,6 +25,17 @@
 3. Ne demek: altyapı → otomasyon → uygulama katmanı, tek uzman ekip
 4. Üç madde: konteyner/mikroservis, OpenShift, Ansible
 
+## Referans
+`referans/ornek-redhat-rhcsa-infografik.png` (müşterinin gösterdiği örnek, 2026-12-09). "Buna benzer bir çalışma" istendi.
+Örnekten alınacak stil:
+- Beyaz/açık zemin, kırmızı + siyah/antrasit palet, bol beyaz alan
+- Sol üstte büyük rozet ve başlık bloğu; başlıkta anahtar kelimeler kırmızı
+- Ortada merkez öğe (hub) ve çevresinde ikonlu bilgi kartları
+- Altta ikonlu fayda şeridi; sağ altta vurgu kutusu
+- Flat ikonlar, ince kırmızı çizgiler ve kart kenarları; infografik yoğunluğu
+Alınmayacak: örnekteki illüstrasyon, karakter ve düzen birebir kopyalanmaz. Red Hat logosu/rozeti çizilmez; yalnızca müşterinin vereceği resmi dosyalar kullanılır.
+Sekom kuralları geçerli: yalnızca Poppins.
+
 ## Açık sorular
 - Format: statik / carousel / animasyonlu? Ölçü?
 - Kanal: LinkedIn / Instagram?
