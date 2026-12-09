@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sekom × Red Hat · Üç uzmanlık · v1</title>
+<!-- Yalnızca Poppins (yerel, SIL OFL). Türkçe karakterler latin-ext dosyalarında. -->
+<link rel="stylesheet" href="../../../araclar/fonts/poppins.css">
+<style>
+  :root{
+    --kirmizi:#EE0000; --koyu-kirmizi:#A60000; --metin:#151515;
+    --antrasit:#292929; --gri:#4D4D4D; --govde:#4D4D4D;
+    --cizgi:#D9D9D9; --acik:#F2F2F2; --zemin:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1350px;overflow:hidden;background:var(--zemin)}
+  body{position:relative;font-family:'Poppins',sans-serif;color:var(--metin);
+       -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+  .abs{position:absolute}
+
+  /* ---------- Başlık bloğu ---------- */
+  .vurgu-cizgi{left:76px;top:84px;width:72px;height:6px;background:var(--kirmizi);border-radius:3px}
+  h1{left:76px;top:108px;width:928px;font-weight:700;font-size:68px;line-height:1.1;letter-spacing:-0.01em}
+  h1 em{font-style:normal;color:var(--kirmizi)}
+  .alt-baslik{left:76px;top:351px;width:860px;font-weight:400;font-size:26px;line-height:1.42;color:var(--govde)}
+  .alt-baslik b{font-weight:600;color:var(--metin)}
+
+  /* ---------- Katman yığını ---------- */
+  #yigin{left:0;top:0;width:1080px;height:1150px;pointer-events:none}
+
+  /* ---------- Uzmanlık kartları ---------- */
+  .kart{left:470px;width:534px;height:100px;background:#fff;border:2px solid var(--cizgi);border-radius:16px;
+        padding:17px 26px 0 28px}
+  .kart.yeni{border-color:var(--kirmizi)}
+  .kart .etiket{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;line-height:20px;
+        letter-spacing:0.14em;color:var(--kirmizi)}
+  .kart .ad{margin-top:6px;font-weight:600;font-size:28px;line-height:36px;white-space:nowrap;color:var(--metin)}
+  .hap{margin-left:auto;background:var(--koyu-kirmizi);color:#fff;font-weight:700;font-size:15px;letter-spacing:0.1em;
+       line-height:15px;padding:6px 12px 5px 13px;border-radius:999px}
+
+  /* ---------- Üç madde ---------- */
+  .serit{left:76px;top:842px;width:928px;height:250px;background:var(--acik);border-radius:16px;
+         display:flex;padding:30px 0 0}
+  .madde{flex:1;padding:0 30px;position:relative}
+  .madde + .madde::before{content:"";position:absolute;left:0;top:4px;width:2px;height:186px;background:var(--cizgi)}
+  .madde svg{display:block;width:52px;height:52px}
+  .madde p{margin-top:16px;font-size:21px;line-height:1.4;font-weight:400;color:var(--metin)}
+  .madde p b{font-weight:600}
+
+  /* ---------- Logolar (sabit, ölçülü; dosyalar değiştirilmeden) ---------- */
+  .logo{position:absolute;display:block}
+  /* Sekom: 422.936×75.9597 oranı. Genişlik 356 → yükseklik 63.94; y 1185–1248 kutusuna dikey ortalı */
+  #logo-sekom{left:76px;top:1184.53px;width:356px;height:63.94px}
+  /* Red Hat: 613×145 oranı. Genişlik 311 → yükseklik 73.57; y 1176–1249 kutusuna dikey ortalı */
+  #logo-redhat{left:699px;top:1175.72px;width:311px;height:73.57px}
+</style>
+</head>
+<body>
+
+<div class="abs vurgu-cizgi"></div>
+<h1 class="abs">Üç alanda Red Hat<br>uzmanlığına sahip<br><em>ilk iş ortağıyız!</em></h1>
+<p class="abs alt-baslik">Altyapıdan otomasyona, oradan da uygulama katmanına kadar tüm yolculukta <b>tek bir uzman ekip</b>.</p>
+
+<!-- Katman yığını: üç levha (alt antrasit, orta gri, üst kırmızı), sol yükselen çizgi, kartlara bağlantılar -->
+<svg id="yigin" class="abs" viewBox="0 0 1080 1150" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Levha üst yüzeyi: merkez (0,0), yarı genişlik 150, yarı yükseklik 40, kalınlık 18 -->
+    <symbol id="levha-geo" overflow="visible">
+      <polygon class="sol" points="-150,0 0,40 0,58 -150,18"/>
+      <polygon class="sag" points="0,40 150,0 150,18 0,58"/>
+      <polygon class="ust" points="0,-40 150,0 0,40 -150,0"/>
+    </symbol>
+    <filter id="golge" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Sol çizgi: altyapıdan uygulamaya yükselen yol -->
+  <line x1="92" y1="738" x2="92" y2="452" stroke="#EE0000" stroke-width="3" stroke-linecap="round"/>
+  <polyline points="83,463 92,450 101,463" fill="none" stroke="#EE0000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ALT · Altyapı · Container Platform (merkez y 738) -->
+  <g transform="translate(266,738)" filter="url(#golge)">
+    <g style="--u:#3A3A3A">
+      <polygon points="-150,0 0,40 0,58 -150,18" fill="#1F1F1F"/>
+      <polygon points="0,40 150,0 150,18 0,58" fill="#292929"/>
+      <polygon points="0,-40 150,0 0,40 -150,0" fill="#3A3A3A"/>
+    </g>
+  </g>
+  <!-- Altyapı motifi: yüzeye oturan küçük konteyner kutuları -->
+  <g id="kutular"></g>
+
+  <!-- ORTA · Otomasyon · Mission Critical Automation (merkez y 622) -->
+  <g transform="translate(266,622)" filter="url(#golge)">
+    <polygon points="-150,0 0,40 0,58 -150,18" fill="#3F3F3F"/>
+    <polygon points="0,40 150,0 150,18 0,58" fill="#4D4D4D"/>
+    <polygon points="0,-40 150,0 0,40 -150,0" fill="#6B6B6B"/>
+  </g>
+  <!-- Otomasyon motifi: yüzeye yatırılmış iki dişli -->
+  <g transform="translate(266,622) scale(1,0.2667) rotate(45)">
+    <g id="disli-1" transform="translate(-30,-26)"></g>
+    <g id="disli-2" transform="translate(46,40)"></g>
+  </g>
+
+  <!-- ÜST · Uygulama · Application Platform (merkez y 506) -->
+  <g transform="translate(266,506)" filter="url(#golge)">
+    <polygon points="-150,0 0,40 0,58 -150,18" fill="#A60000"/>
+    <polygon points="0,40 150,0 150,18 0,58" fill="#C40000"/>
+    <polygon points="0,-40 150,0 0,40 -150,0" fill="#EE0000"/>
+  </g>
+  <!-- Uygulama motifi: yüzeye yatırılmış üç uygulama penceresi -->
+  <g transform="translate(266,506) scale(1,0.2667) rotate(45)" fill="#FFFFFF">
+    <g transform="translate(-78,-78)"><rect width="66" height="66" rx="6"/><rect x="0" y="0" width="66" height="14" rx="6" fill="#FFD6D6"/></g>
+    <g transform="translate(-24,-24)"><rect width="66" height="66" rx="6"/><rect x="0" y="0" width="66" height="14" rx="6" fill="#FFD6D6"/></g>
+    <g transform="translate(30,30)"><rect width="66" height="66" rx="6"/><rect x="0" y="0" width="66" height="14" rx="6" fill="#FFD6D6"/></g>
+  </g>
+
+  <!-- Sol çizgi halkaları (levhaların sol köşeleri) -->
+  <g stroke="#EE0000" stroke-width="3" fill="#fff">
+    <line x1="92" y1="506" x2="116" y2="506"/><line x1="92" y1="622" x2="116" y2="622"/><line x1="92" y1="738" x2="116" y2="738"/>
+    <circle cx="92" cy="506" r="8"/><circle cx="92" cy="622" r="8"/><circle cx="92" cy="738" r="8"/>
+  </g>
+
+  <!-- Kartlara bağlantılar (levhaların sağ köşelerinden) -->
+  <g stroke="#EE0000" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round">
+    <line x1="420" y1="506" x2="466" y2="506"/><line x1="420" y1="622" x2="466" y2="622"/><line x1="420" y1="738" x2="466" y2="738"/>
+  </g>
+  <g fill="#EE0000"><circle cx="416" cy="506" r="5"/><circle cx="416" cy="622" r="5"/><circle cx="416" cy="738" r="5"/></g>
+</svg>
+
+<!-- Uzmanlık kartları (adlar tipografiyle; rozet/ürün logosu yok) -->
+<div class="abs kart yeni" style="top:456px">
+  <div class="etiket">UYGULAMA <span class="hap">YENİ</span></div>
+  <div class="ad">Application Platform</div>
+</div>
+<div class="abs kart" style="top:572px">
+  <div class="etiket">OTOMASYON</div>
+  <div class="ad">Mission Critical Automation</div>
+</div>
+<div class="abs kart" style="top:688px">
+  <div class="etiket">ALTYAPI</div>
+  <div class="ad">Container Platform</div>
+</div>
+
+<!-- Üç madde (müşteri metninden) -->
+<div class="abs serit">
+  <div class="madde">
+    <!-- jenerik ikon: eski kutudan konteyner ızgarasına taşıma -->
+    <svg viewBox="0 0 52 52" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="15" width="16" height="22" rx="2"/>
+      <path d="M7 21h8M7 27h8"/>
+      <path d="M22 26h9" stroke="#EE0000"/><path d="M27 21.5l4.5 4.5-4.5 4.5" stroke="#EE0000"/>
+      <rect x="35" y="11" width="13" height="13" rx="2"/><rect x="35" y="28" width="13" height="13" rx="2"/>
+    </svg>
+    <p>Eski uygulamaları <b>konteyner ve mikroservis</b> mimarisine taşıyoruz</p>
+  </div>
+  <div class="madde">
+    <!-- jenerik ikon: kalkan + onay + hız çizgileri -->
+    <svg viewBox="0 0 52 52" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 5l16 6v12c0 11-7 19-16 23-9-4-16-12-16-23V11z"/>
+      <path d="M23 25l5 5 9-10" stroke="#EE0000"/>
+      <path d="M3 20h6M1 28h8M4 36h8"/>
+    </svg>
+    <p><b>OpenShift</b> üzerinde daha hızlı ve güvenli yazılım teslimatı sağlıyoruz</p>
+  </div>
+  <div class="madde">
+    <!-- jenerik ikon: dişli + döngü oku -->
+    <svg viewBox="0 0 52 52" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 6a20 20 0 0 1 19 14" stroke="#EE0000"/><path d="M46 12l-1 8-8-2" stroke="#EE0000"/>
+      <path d="M26 46A20 20 0 0 1 7 32" stroke="#EE0000"/><path d="M6 40l1-8 8 2" stroke="#EE0000"/>
+      <circle cx="26" cy="26" r="6"/>
+      <path d="M26 14v4M26 34v4M14 26h4M34 26h4M17.5 17.5l2.8 2.8M31.7 31.7l2.8 2.8M17.5 34.5l2.8-2.8M31.7 20.3l2.8-2.8"/>
+    </svg>
+    <p><b>Ansible</b> ile operasyonu uçtan uca otomatikleştiriyoruz</p>
+  </div>
+</div>
+
+<!-- Logolar: yalnızca y ≥ 1150 bölgesinde, resmi dosyalar -->
+<img id="logo-sekom" class="logo" src="../../../musteriler/sekom/varliklar/sekom-logo-mavi.svg" alt="Sekom">
+<img id="logo-redhat" class="logo" src="../../../musteriler/sekom/varliklar/redhat-logo-standard.svg" alt="Red Hat">
+
+<script>
+// Yüzey motiflerini üretir (yalnızca düz geometrik şekiller).
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+
+  // Dişli: yüzeye yatırılmış, beyaz
+  function disli(g,r,dis){
+    const n=8,ic=r,dt=r+dis,pts=[];
+    for(let i=0;i<n*2;i++){
+      const a0=(i/(n*2))*Math.PI*2, a1=((i+1)/(n*2))*Math.PI*2, rr=i%2?ic:dt;
+      pts.push([Math.cos(a0+0.06)*rr,Math.sin(a0+0.06)*rr],[Math.cos(a1-0.06)*rr,Math.sin(a1-0.06)*rr]);
+    }
+    g.appendChild(el('polygon',{points:pts.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' '),fill:'#FFFFFF'}));
+    g.appendChild(el('circle',{cx:0,cy:0,r:(r*0.42).toFixed(1),fill:'#6B6B6B'}));
+  }
+  disli(document.getElementById('disli-1'),30,11);
+  disli(document.getElementById('disli-2'),22,9);
+
+  // Konteyner kutuları: alt levha yüzeyinde duran küçük izometrik kutular
+  const g=document.getElementById('kutular');
+  const cx=266, cy=738, k=1, s=40/150; // kare→eşkenar dörtgen ölçek (döndür 45°, dikeyde sık)
+  const P=(u,v)=>[cx+(u-v)*k*0.7071, cy+(u+v)*s*0.7071];
+  function kutu(u,v,w,d,h,renk){
+    const a=P(u,v),b=P(u+w,v),c=P(u+w,v+d),e=P(u,v+d);
+    const up=p=>[p[0],p[1]-h];
+    const poly=(arr,f)=>g.appendChild(el('polygon',{points:arr.map(p=>p.join(',')).join(' '),fill:f}));
+    poly([e,c,up(c),up(e)],renk[1]);        // sol ön yüz
+    poly([b,c,up(c),up(b)],renk[2]);        // sağ ön yüz
+    poly([up(a),up(b),up(c),up(e)],renk[0]); // üst
+  }
+  const beyaz=['#FFFFFF','#D9D9D9','#BDBDBD'], kirmizi=['#FF4D4D','#C40000','#A60000'];
+  kutu(-70,-70,40,40,22,beyaz);
+  kutu(-20,-70,40,40,22,beyaz);
+  kutu(-70,-20,40,40,22,kirmizi);
+  kutu(-20,-20,40,40,22,beyaz);
+  kutu(30,-20,40,40,22,beyaz);
+  kutu(-20,30,40,40,22,beyaz);
+  kutu(30,30,40,40,22,kirmizi);
+})();
+</script>
+</body>
+</html>
