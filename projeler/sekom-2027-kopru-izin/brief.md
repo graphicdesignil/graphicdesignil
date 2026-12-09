@@ -31,4 +31,4 @@ Toplam: 0,5 + 1 + 2 + 1 + 0,5 = 5
 
 ## Alt bilgi
 - "Planlanan Köprü İzin Gün Sayısı": **5 Gün**
-- "Resmi ve Dini Bayram Sayısı": Excel toplamı 15,5. Ancak 19 Mayıs hem Kurban Bayramı'nın 4. günü hem de 19 Mayıs bayramı olarak iki kez sayılmış. Takvimde ayrı gün sayısı 14,5. **Müşteriye soruldu.**
+- "Resmi ve Dini Bayram Sayısı": Excel toplamı 15,5. Ancak 19 Mayıs hem Kurban Bayramı'nın 4. günü hem de 19 Mayıs bayramı olarak iki kez sayılmış. Takvimde ayrı gün sayısı 14,5. **Müşteri onayladı: 14,5 Gün (2026-12-09).**
