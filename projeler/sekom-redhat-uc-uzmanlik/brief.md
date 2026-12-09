@@ -36,6 +36,9 @@
 Alınmayacak: örnekteki illüstrasyon, karakter ve düzen birebir kopyalanmaz. Red Hat logosu/rozeti çizilmez; yalnızca müşterinin vereceği resmi dosyalar kullanılır.
 Sekom kuralları geçerli: yalnızca Poppins.
 
+## Karar (kullanıcı, 2026-12-09)
+Bu çalışma **açık renkli** yapılacak. Sekom mavi orijinal logosu + Red Hat standart (siyah yazılı) logo. Logo yerleri ve boyutları `musteriler/sekom/kurallar.md` içindeki "Sekom × Red Hat ortak paylaşımları" ölçüleriyle birebir aynı. Palet Red Hat renkleriyle uyumlu. Format 1080 × 1350.
+
 ## Açık sorular
 - Format: statik / carousel / animasyonlu? Ölçü?
 - Kanal: LinkedIn / Instagram?
