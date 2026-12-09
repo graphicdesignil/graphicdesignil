@@ -9,6 +9,7 @@
 
 ## Hazır varlıklar ve şablon
 - `varliklar/sekom-logo-beyaz.png`: Müşterinin orijinal dosyası (845×153). Videoda konumu left 321, top 1208,5; boyutu 438,6 × 79,4.
+- `varliklar/redhat-logo-reverse.svg`: Red Hat resmi logosu, koyu zemin versiyonu (müşteriden, 2026-12-09).
 - `varliklar/funfact-rozet.png`: Müşterinin orijinal dosyası (270×284). Videoda konumu left 820,6, top 57,8; boyutu 193,2 × 203,2; dönüşüm merkezi 96,4 px / 98,2 px.
 - Hazır şablon: `sablon/funfact-sahne.html` (ilk SMS videosunun son hali). Yeni videoya `projeler/<proje>/video/sahne.html` olarak kopyalanır. Logo ve rozet kodu aynen kalır; arka plan, metin ve illüstrasyonlar yeniden yapılır.
 
@@ -42,6 +43,16 @@ _(Kaynak: kullanıcı, 2026-12-07. Referans: `referanslar/funfact-03-nasa-birim-
 - **Metin animasyonu:** Satır satır, bulanıktan nete gelerek (blur-in ve fade) görünür. Çıkış da bulanıklaşarak olur.
 - **İllüstrasyon:** Düz (flat) vektör stil, turuncu–mavi palet. Nesneler hafif hareket eder (yüzme, dönme, uçuş).
 - **Geçişler:** Yumuşak. Elemanlar bulanıklaşıp kaybolur, yenileri büyüyerek ya da kayarak gelir.
+
+## Sekom × Red Hat ortak paylaşımları
+_(Kaynak: kullanıcı, 2026-12-09. Referans: `referanslar/redhat-openshift-virtualization-2027-post.jpg`)_
+- **Format:** 1080 × 1350 (4:5).
+- **Zemin:** Koyu, neredeyse siyah lacivert (yaklaşık #060A15 üstte, #1C1D22 altta). Zeminde hafif perspektif ızgara ve kırmızı ışık parlaması var.
+- **Başlık:** Poppins Bold, beyaz, sola hizalı, sol boşluk yaklaşık 75 px, üstten yaklaşık 130 px. Alt başlık Poppins Regular, beyaz, 2 satır.
+- **Merkez görsel:** 3B izometrik teknoloji sahnesi (sunucular, VM küpleri, konteynerler, platform). Kırmızı neon halkalar, akış çizgileri ve süreç adımlarını bağlayan kesikli kırmızı daire var. Adım etiketleri küçük, büyük harfli ve beyaz.
+- **Vurgu kutusu:** Kırmızı (#950407 civarı, koyu kırmızı), köşeleri yuvarlatılmış. İçinde beyaz metin ve ince ok çizgisi var. Sağ altta, logoların üstünde durur.
+- **Logolar:** Alt kenarda, aynı görsel yükseklikte. Sekom beyaz logosu sol altta, Red Hat logosu (reverse, beyaz yazılı) sağ altta. Yan ve alt boşluklar yaklaşık 75 px.
+- **Red Hat logosu:** Yalnızca `varliklar/redhat-logo-reverse.svg` kullanılır (müşterinin verdiği resmi dosya, koyu zemin içindir). Logo çizilmez ve değiştirilmez.
 
 ## Dil ve ton
 - Meraklı, eğlenceli, bilgilendirici. Kısa cümleler.
