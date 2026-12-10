@@ -69,3 +69,9 @@ Kararlar:
 - Laboratuvar oturumları (Lab 1–4) vurgulanacak, molalar sönük görünecek.
 - Dokümanın altındaki "Agenda subject to minor adjustments" notu görselde küçük puntoyla yer alacak.
 - Kayıt linki dokümanda da hâlâ "to be added", bu yüzden QR eklenmeyecek.
+
+### Revizyon 2 güncellemesi (2026-12-10)
+Kullanıcı: "Ajandayı ikinci sayfa olarak tasarlayabiliriz."
+Yukarıdaki "tek kareye sığdır" kararı iptal edildi.
+- Sayfa 1: Davetiye, revizyon 1'deki onaylı haliyle kalır. Tek ekleme, ikinci sayfaya yönlendiren küçük bir "Agenda →" işareti.
+- Sayfa 2: Aynı tasarım ailesinde bir ajanda karesi. 9 slotun tamamı TIME · SESSION · WHAT YOU WILL DO düzeninde, metinler dokümandaki gibi birebir.
