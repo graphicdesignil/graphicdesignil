@@ -20,11 +20,11 @@ Kurumların bilgi güvenliğini ve operasyonel sürekliliğini korumak adına a�
 
 🛡️ PAKA Teknoloji olarak, kurumların siber güvenlik risklerini etkin bir şekilde yönetmeleri, güvenlik açıklarına karşı gerekli önlemleri almaları ve BT altyapılarının güvenliğini güçlendirmeleri için uzmanlığımızla destek sağlıyoruz.
 
-Güvenlik açığına ilişkin teknik değerlendirme ve güncelleme süreçleri hakkında detaylı bilgi almak için bize ulaşabilirsiniz; info@paka.com.tr
+Güvenlik açığına ilişkin teknik değerlendirme ve güncelleme süreçleri hakkında detaylı bilgi almak için bize ulaşabilirsiniz: info@paka.com.tr
 
 #pakateknoloji #sibergüvenlik #microsoft #NemesIIS #güvenlikaçığı
 
 ---
 
 ## Müşteriye sorulabilecek küçük not (değiştirilmedi)
-- Son cümlede "ulaşabilirsiniz; info@paka.com.tr" kısmında noktalı virgül yerine iki nokta daha doğru olur: "ulaşabilirsiniz: info@paka.com.tr". Metin "aynen" istendiği için dokunulmadı; onay verilirse düzeltilebilir.
+- Son cümledeki noktalı virgül, müşteri onayıyla iki noktaya çevrildi (2026-12-10).
