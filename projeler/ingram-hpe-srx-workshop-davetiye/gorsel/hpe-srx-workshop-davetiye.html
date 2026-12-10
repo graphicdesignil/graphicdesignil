@@ -6,20 +6,21 @@
 <!--
   Kaynak dosya. 1080×1080 CSS px; 2160×2160 için deviceScaleFactor 2 ile render edilir.
   Font: yalnızca Inter (araclar/fonts/inter/inter.css). Konsept: "Güvenli Hat".
+  Revizyon 2 (2026-12-10): ajanda eklendi, "Guided by…" paragrafı görselden çıkarıldı (post açıklamasında).
+  Düzen: üstte tam genişlik başlık alanı; altta solda bilgi sütunu, sağda ajanda paneli; en altta siyah CTA bandı.
 -->
 <link rel="stylesheet" href="../../../araclar/fonts/inter/inter.css">
 <style>
   :root{
     --zemin:#0B1622; --ingram:#0078BC; --acik:#4DAEF8; --yesil:#01A982;
-    --beyaz:#FFFFFF; --govde:#C9D6E3; --sol:64px;
+    --beyaz:#FFFFFF; --govde:#C9D6E3; --sonuk:#8396AB; --cizgi:rgba(255,255,255,.10); --sol:64px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:1080px;height:1080px;overflow:hidden;background:var(--zemin)}
-  body{font-family:'Inter',sans-serif;color:var(--beyaz);-webkit-font-smoothing:antialiased;
-       font-feature-settings:"ss01" 0,"cv11" 0}
+  body{font-family:'Inter',sans-serif;color:var(--beyaz);-webkit-font-smoothing:antialiased}
   .kanvas{position:relative;width:1080px;height:1080px;overflow:hidden;
     background:
-      radial-gradient(ellipse 620px 520px at 860px 330px, rgba(0,120,188,.20), rgba(0,120,188,0) 70%),
+      radial-gradient(ellipse 560px 380px at 860px 220px, rgba(0,120,188,.20), rgba(0,120,188,0) 70%),
       linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px) 0 0/40px 40px,
       linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px) 0 0/40px 40px,
       var(--zemin);}
@@ -34,46 +35,56 @@
   .logolar .hpe{height:44px;display:block}
 
   /* Başlık */
-  .baslik{position:absolute;left:var(--sol);top:158px;font-weight:800;font-size:76px;line-height:1.04;letter-spacing:-0.025em}
+  .baslik{position:absolute;left:var(--sol);top:136px;font-weight:800;font-size:68px;line-height:1.04;letter-spacing:-0.025em}
   .baslik .s2{color:var(--yesil);display:block}
 
-  /* Slogan */
-  .slogan{position:absolute;left:var(--sol);top:344px;display:flex;align-items:center;gap:12px}
-  .cip{font-weight:600;font-size:26px;line-height:1;padding:11px 18px 12px;border:2px solid var(--ingram);border-radius:4px;
-       background:rgba(0,120,188,.14);letter-spacing:-0.01em;display:flex;align-items:center;gap:10px}
-  .cip i{width:8px;height:8px;border-radius:50%;background:var(--yesil);display:block}
-  .eylem{position:absolute;left:var(--sol);top:412px;font-weight:600;font-size:26px;color:var(--acik);letter-spacing:-0.01em}
+  /* Slogan: çipler ve "Experience SRX in Action!" aynı satırda */
+  .slogan{position:absolute;left:var(--sol);top:300px;display:flex;align-items:center;gap:10px}
+  .cip{font-weight:600;font-size:21px;line-height:1;padding:9px 14px 10px;border:2px solid var(--ingram);border-radius:4px;
+       background:rgba(0,120,188,.14);letter-spacing:-0.01em;display:flex;align-items:center;gap:8px}
+  .cip i{width:7px;height:7px;border-radius:50%;background:var(--yesil);display:block}
+  .eylem{margin-left:12px;font-weight:600;font-size:22px;color:var(--acik);letter-spacing:-0.01em;white-space:nowrap}
 
-  /* Gövde */
-  .govde{position:absolute;left:var(--sol);top:472px;width:800px;font-weight:400;font-size:22px;line-height:1.48;color:var(--govde)}
-  .govde b{font-weight:600;color:var(--beyaz)}
-
-  /* Bilgi satırı */
-  .bilgi{position:absolute;left:var(--sol);top:612px;width:876px;display:flex;align-items:stretch;
-         border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
-  .bilgi .k{display:flex;align-items:center;gap:12px;padding:22px 18px 22px 0}
-  .bilgi .k + .k{padding-left:18px;border-left:1px solid rgba(255,255,255,.14)}
-  .bilgi svg{width:32px;height:32px;flex:none}
-  .bilgi span{font-weight:700;font-size:25px;line-height:1.18;letter-spacing:-0.018em;white-space:nowrap}
-  .bilgi .konum{flex:1;padding-right:0}
+  /* Sol sütun: bilgi */
+  .bilgi{position:absolute;left:var(--sol);top:384px;width:330px;display:flex;flex-direction:column}
+  .bilgi .k{display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-top:1px solid var(--cizgi)}
+  .bilgi .k:last-child{border-bottom:1px solid var(--cizgi)}
+  .bilgi svg{width:30px;height:30px;flex:none}
+  .bilgi span{font-weight:700;font-size:24px;line-height:1.22;letter-spacing:-0.015em;padding-top:1px}
 
   /* Laptop notu */
-  .not{position:absolute;left:var(--sol);top:752px;width:860px;display:flex;align-items:flex-start;gap:16px}
+  .not{position:absolute;left:var(--sol);top:640px;width:330px;display:flex;align-items:flex-start;gap:14px}
   .not svg{width:30px;height:30px;flex:none;margin-top:1px}
   .not p{font-weight:400;font-size:20px;line-height:1.45;color:var(--govde)}
 
-  /* Hayalet "20" */
-  .hayalet{position:absolute;right:112px;top:612px;font-weight:900;font-size:440px;line-height:1;letter-spacing:-0.06em;
-           color:rgba(1,169,130,.08);-webkit-text-stroke:2px rgba(1,169,130,.14);pointer-events:none}
+  /* Hayalet "20": sol altta, sönük */
+  .hayalet{position:absolute;left:36px;top:690px;font-weight:900;font-size:300px;line-height:1;letter-spacing:-0.06em;
+           color:rgba(1,169,130,.05);-webkit-text-stroke:2px rgba(1,169,130,.11);pointer-events:none}
+
+  /* Sağ sütun: ajanda paneli */
+  .ajanda{position:absolute;left:418px;top:384px;width:522px;background:rgba(11,22,34,.82);
+          border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:16px 22px 8px}
+  .ajanda h2{font-weight:700;font-size:19px;letter-spacing:.14em;color:var(--acik);line-height:1;padding:4px 0 14px}
+  .ajanda table{width:100%;border-collapse:collapse}
+  .ajanda td{border-top:1px solid var(--cizgi);height:40px;vertical-align:middle;white-space:nowrap}
+  .ajanda .saat{width:124px;font-size:19px;font-weight:500;color:var(--govde);font-variant-numeric:tabular-nums;letter-spacing:0}
+  .ajanda .oturum{font-size:20px;font-weight:600;color:#E6EDF4;letter-spacing:-0.01em}
+  .ajanda tr.lab .saat{color:var(--beyaz);font-weight:600}
+  .ajanda tr.lab .oturum{font-weight:700;color:var(--beyaz)}
+  .ajanda .lab-cip{display:inline-block;font-weight:700;font-size:19px;line-height:1;color:var(--yesil);
+          border:1.5px solid var(--yesil);background:rgba(1,169,130,.14);border-radius:3px;padding:4px 7px 5px;vertical-align:1px}
+  .ajanda .ayr{color:var(--sonuk);font-weight:400;margin:0 5px 0 4px}
+  .ajanda tr.mola td{color:var(--sonuk);font-weight:400}
+  .dipnot{position:absolute;left:418px;top:852px;width:522px;text-align:right;font-size:19px;font-weight:400;color:var(--sonuk)}
 
   /* CTA bandı */
-  .bant{position:absolute;left:0;right:0;bottom:0;height:196px;background:#000}
+  .bant{position:absolute;left:0;right:0;bottom:0;height:180px;background:#000}
   .bant::before{content:"";position:absolute;left:0;top:0;width:1005px;height:2px;background:var(--yesil)}
   .bant .ic{position:absolute;left:var(--sol);top:0;bottom:0;width:876px;display:flex;align-items:center;justify-content:space-between}
-  .kontenjan .ust{font-weight:500;font-size:24px;color:var(--govde);letter-spacing:-0.005em}
-  .kontenjan .alt{font-weight:800;font-size:54px;line-height:1.05;letter-spacing:-0.03em;margin-top:2px}
+  .kontenjan .ust{font-weight:500;font-size:23px;color:var(--govde);letter-spacing:-0.005em}
+  .kontenjan .alt{font-weight:800;font-size:52px;line-height:1.05;letter-spacing:-0.03em;margin-top:2px}
   .kontenjan .alt em{font-style:normal;color:var(--yesil)}
-  .buton{height:68px;padding:0 24px 0 28px;background:var(--yesil);color:var(--zemin);border-radius:4px;
+  .buton{height:66px;padding:0 24px 0 28px;background:var(--yesil);color:var(--zemin);border-radius:4px;
          display:flex;align-items:center;gap:14px;font-weight:700;font-size:23px;letter-spacing:-0.01em;white-space:nowrap}
   .buton svg{width:26px;height:26px}
 
@@ -91,7 +102,7 @@
         <stop offset="0" stop-color="#0078BC" stop-opacity="0"/>
         <stop offset="1" stop-color="#0078BC" stop-opacity="1"/>
       </linearGradient>
-      <linearGradient id="fw" gradientUnits="userSpaceOnUse" x1="0" y1="96" x2="0" y2="600">
+      <linearGradient id="fw" gradientUnits="userSpaceOnUse" x1="0" y1="86" x2="0" y2="372">
         <stop offset="0" stop-color="#01A982" stop-opacity="0"/>
         <stop offset=".18" stop-color="#01A982" stop-opacity="1"/>
         <stop offset=".82" stop-color="#01A982" stop-opacity="1"/>
@@ -100,46 +111,37 @@
       <filter id="isilti" x="-200%" y="-10%" width="500%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
     </defs>
 
-    <!-- giriş hatları (firewall öncesi, düzensiz). Küçük metnin arkasından geçmez. -->
+    <!-- giriş hatları (firewall öncesi, düzensiz) -->
     <g stroke="url(#giris)" stroke-width="1.5" fill="none" opacity=".5">
-      <polyline points="560,128 690,128 742,180 870,180"/>
-      <polyline points="780,112 830,152 830,262 868,300"/>
-      <polyline points="620,330 704,330 764,390 870,390"/>
-      <polyline points="430,458 640,458 660,450 870,450"/>
+      <polyline points="600,110 700,110 752,170 870,170"/>
+      <polyline points="770,130 820,180 820,280 864,318"/>
     </g>
     <g fill="#4DAEF8" opacity=".6">
-      <circle cx="690" cy="128" r="3"/><circle cx="742" cy="180" r="3"/>
-      <circle cx="830" cy="152" r="3"/><circle cx="830" cy="262" r="3"/>
-      <circle cx="704" cy="330" r="3"/><circle cx="764" cy="390" r="3"/>
-      <circle cx="640" cy="458" r="3"/><circle cx="760" cy="450" r="3"/>
+      <circle cx="700" cy="110" r="3"/><circle cx="752" cy="170" r="3"/>
+      <circle cx="820" cy="180" r="3"/><circle cx="820" cy="280" r="3"/>
     </g>
     <!-- engellenen trafik: firewall'da kesilen kesikli hat -->
     <g stroke="#4DAEF8" stroke-width="1.5" fill="none" opacity=".4" stroke-dasharray="4 6">
-      <polyline points="740,592 820,592 860,560"/>
+      <polyline points="760,232 830,232 862,244"/>
     </g>
 
     <!-- firewall -->
-    <line x1="870" y1="96" x2="870" y2="600" stroke="url(#fw)" stroke-width="10" filter="url(#isilti)" opacity=".55"/>
-    <line x1="870" y1="96" x2="870" y2="600" stroke="url(#fw)" stroke-width="3"/>
+    <line x1="870" y1="86" x2="870" y2="372" stroke="url(#fw)" stroke-width="10" filter="url(#isilti)" opacity=".55"/>
+    <line x1="870" y1="86" x2="870" y2="372" stroke="url(#fw)" stroke-width="3"/>
     <g fill="#0B1622" stroke="#01A982" stroke-width="2">
-      <circle cx="870" cy="180" r="6"/><circle cx="870" cy="300" r="6"/><circle cx="870" cy="390" r="6"/>
-      <circle cx="870" cy="450" r="6"/>
+      <circle cx="870" cy="170" r="6"/><circle cx="870" cy="318" r="6"/>
     </g>
-    <!-- engellenen paket: firewall üzerinde çarpı -->
     <g stroke="#01A982" stroke-width="2" stroke-linecap="round">
-      <line x1="864" y1="548" x2="876" y2="560"/><line x1="876" y1="548" x2="864" y2="560"/>
+      <line x1="864" y1="240" x2="876" y2="252"/><line x1="876" y1="240" x2="864" y2="252"/>
     </g>
 
     <!-- çıkış hatları (firewall sonrası, düzenli, kenar grafiğinin bloklarına bağlanır) -->
     <g stroke="#0078BC" stroke-width="1.5" opacity=".8">
-      <line x1="876" y1="180" x2="1012" y2="180"/>
-      <line x1="876" y1="300" x2="1012" y2="300"/>
-      <line x1="876" y1="390" x2="1012" y2="390"/>
-      <line x1="876" y1="450" x2="1012" y2="450"/>
+      <line x1="876" y1="170" x2="1012" y2="170"/>
+      <line x1="876" y1="318" x2="1012" y2="318"/>
     </g>
     <g fill="#4DAEF8">
-      <circle cx="952" cy="180" r="3"/><circle cx="952" cy="300" r="3"/><circle cx="952" cy="390" r="3"/>
-      <circle cx="952" cy="450" r="3"/>
+      <circle cx="952" cy="170" r="3"/><circle cx="952" cy="318" r="3"/>
     </g>
   </svg>
 
@@ -163,13 +165,10 @@
     <div class="cip"><i></i>Configure.</div>
     <div class="cip"><i></i>Secure.</div>
     <div class="cip"><i></i>Monitor.</div>
+    <div class="eylem">Experience SRX in Action!</div>
   </div>
-  <div class="eylem">Experience SRX in Action!</div>
 
-  <!-- Gövde (müşteri metni, 2. paragraf, birebir) -->
-  <p class="govde">Guided by the Ingram Micro technical team, you will gain firsthand experience with SRX Firewall and Security Director solutions through four virtual lab exercises based on real-world security scenarios.</p>
-
-  <!-- Bilgi satırı -->
+  <!-- Sol sütun: tarih / saat / yer -->
   <div class="bilgi">
     <div class="k">
       <svg viewBox="0 0 24 24" fill="none" stroke="#4DAEF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -183,11 +182,11 @@
       </svg>
       <span>09:00–16:00</span>
     </div>
-    <div class="k konum">
+    <div class="k">
       <svg viewBox="0 0 24 24" fill="none" stroke="#4DAEF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 21.5s-7-6.2-7-11.8A7 7 0 0 1 19 9.7c0 5.6-7 11.8-7 11.8z"/><circle cx="12" cy="9.7" r="2.6"/>
       </svg>
-      <span>Ingram Micro Türkiye Office,<br>Istanbul</span>
+      <span>Ingram Micro Türkiye Office, Istanbul</span>
     </div>
   </div>
 
@@ -198,6 +197,23 @@
     </svg>
     <p>Please bring your own laptop with Google Chrome installed to participate in the hands-on exercises.</p>
   </div>
+
+  <!-- Sağ sütun: ajanda (dokümandan birebir: TIME · SESSION) -->
+  <div class="ajanda">
+    <h2>WORKSHOP AGENDA</h2>
+    <table>
+      <tr><td class="saat">09:15–09:45</td><td class="oturum">Welcome &amp; SRX introduction</td></tr>
+      <tr class="lab"><td class="saat">09:45–10:30</td><td class="oturum"><span class="lab-cip">Lab 1</span><span class="ayr">|</span>Get connected</td></tr>
+      <tr class="mola"><td class="saat">10:30–11:00</td><td class="oturum">Coffee break</td></tr>
+      <tr class="lab"><td class="saat">11:00–12:00</td><td class="oturum"><span class="lab-cip">Lab 2</span><span class="ayr">|</span>Take control of traffic</td></tr>
+      <tr class="mola"><td class="saat">12:00–13:00</td><td class="oturum">Lunch break</td></tr>
+      <tr class="lab"><td class="saat">13:00–14:30</td><td class="oturum"><span class="lab-cip">Lab 3</span><span class="ayr">|</span>See your network</td></tr>
+      <tr class="mola"><td class="saat">14:30–15:00</td><td class="oturum">Coffee break</td></tr>
+      <tr class="lab"><td class="saat">15:00–15:45</td><td class="oturum"><span class="lab-cip">Lab 4</span><span class="ayr">|</span>Block it!</td></tr>
+      <tr><td class="saat">15:45–16:00</td><td class="oturum">Wrap-up &amp; Q&amp;A</td></tr>
+    </table>
+  </div>
+  <div class="dipnot">Agenda subject to minor adjustments</div>
 
   <!-- CTA bandı -->
   <div class="bant">
