@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Paka Teknoloji · NemesIIS kaydırmalı post v2</title>
+<style>
+@font-face{font-family:"Montserrat";src:url("fonts/Montserrat-VariableFont_wght.ttf") format("truetype");font-weight:100 900;}
+:root{
+  --navy:#06122E; --navy2:#0A1A3F; --blue:#0074FD; --royal:#1E6BFF; --neon:#3FA9FF; --ice:#9CCBFF;
+  --orange:#FF8A1F; --red:#FF4436; --white:#FFFFFF; --soft:#D6E3FA;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#111;font-family:"Montserrat",sans-serif;-webkit-font-smoothing:antialiased;}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--navy);margin:0 0 40px 0;color:var(--white);}
+
+/* --- sahne katmanları --- */
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(1.22) contrast(1.06) brightness(.96);}
+.grade{position:absolute;inset:0;background:#0b3fb0;mix-blend-mode:soft-light;opacity:.55;}
+.top{position:absolute;inset:0;background:
+   linear-gradient(180deg, rgba(4,12,34,.82) 0px, rgba(4,12,34,.55) 300px, rgba(4,12,34,0) 560px),
+   linear-gradient(90deg, rgba(4,12,34,.55) 0px, rgba(4,12,34,0) 720px);}
+.bottom{position:absolute;left:0;right:0;bottom:0;height:420px;background:
+   linear-gradient(180deg, rgba(0,92,230,0) 0%, rgba(0,86,222,.55) 30%, rgba(3,98,236,.92) 58%, #0670F6 82%, #0074FD 100%);}
+
+/* --- metin --- */
+.copy{position:absolute;left:78px;top:72px;width:860px;}
+.pill{display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 30px;border:2.5px solid var(--royal);border-radius:40px;
+  color:#2F7BFF;font-weight:800;font-size:24px;letter-spacing:.16em;background:rgba(4,12,34,.45);}
+.pill .dot{width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange);}
+h1{font-weight:700;font-size:56px;line-height:1.16;letter-spacing:-.005em;margin-top:44px;text-shadow:0 2px 18px rgba(0,0,0,.35);}
+h1 .cve{display:block;font-weight:600;font-size:40px;color:var(--ice);margin-top:8px;letter-spacing:.01em;}
+.sub{font-weight:400;font-size:32px;line-height:1.34;margin-top:22px;color:var(--white);text-shadow:0 2px 14px rgba(0,0,0,.4);}
+
+/* --- logo + kaydırma --- */
+.logo{position:absolute;left:78px;top:1185px;width:270px;height:auto;}
+.nav{position:absolute;right:78px;top:1214px;display:flex;align-items:center;gap:18px;font-size:20px;font-weight:600;color:rgba(255,255,255,.9);}
+.nav .no{font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.78);}
+.nav .sep{width:1.5px;height:20px;background:rgba(255,255,255,.45);}
+.nav .go{display:flex;align-items:center;gap:10px;}
+.nav svg{width:26px;height:14px;}
+
+/* --- cam kart --- */
+.glass{position:absolute;border-radius:22px;
+  background:linear-gradient(160deg, rgba(40,90,190,.40), rgba(8,22,60,.62));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 0 22px rgba(30,110,255,.35), inset 0 0 18px rgba(90,160,255,.12);}
+.glass::after{content:"";position:absolute;inset:0;border-radius:22px;padding:1.6px;
+  background:linear-gradient(135deg, rgba(150,200,255,.95), rgba(60,130,255,.45) 45%, rgba(60,130,255,.35) 70%, rgba(255,138,31,.95));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;}
+.glass.blue::after{background:linear-gradient(135deg, rgba(150,200,255,.95), rgba(60,130,255,.5) 50%, rgba(63,169,255,.85));}
+.ico{width:60px;height:60px;flex:none;}
+.ico svg{width:60px;height:60px;}
+.row{display:flex;align-items:center;gap:22px;padding:0 28px;height:100%;}
+.ct{font-size:24px;line-height:1.28;font-weight:500;color:#fff;}
+.ct small{display:block;font-size:19px;font-weight:500;color:var(--ice);letter-spacing:.02em;margin-bottom:4px;}
+.ct b{font-weight:700;}
+
+/* S3 skor kartı */
+.score .val{font-weight:700;font-size:60px;line-height:1;color:var(--red);letter-spacing:-.01em;}
+.score .val span{font-size:34px;font-weight:600;color:#FF8F86;margin-left:2px;}
+.score .lbl{font-size:22px;font-weight:500;color:var(--soft);margin-top:12px;}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.14);margin-top:16px;overflow:hidden;}
+.bar i{display:block;height:100%;width:98%;border-radius:6px;background:linear-gradient(90deg,var(--orange),var(--red));}
+
+/* bağlantı çizgileri */
+.wire{position:absolute;inset:0;pointer-events:none;}
+
+/* S6 e-posta */
+.mail{position:absolute;display:flex;align-items:center;gap:20px;padding:0 34px 0 26px;height:92px;}
+.mail .ad{font-size:36px;font-weight:700;letter-spacing:.005em;}
+</style>
+</head>
+<body>
+
+<!-- ============ ORTAK SVG ============ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 26 14"><path d="M1 7h22M17 1.5 23.5 7 17 12.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= S1 KAPAK ================= -->
+<section class="slide" id="s1">
+  <div class="bg" style="background-image:url(img/s1.png);background-position:62% 50%"></div>
+  <div class="grade"></div><div class="top"></div><div class="bottom"></div>
+  <div class="copy">
+    <div class="pill"><span class="dot"></span>KRİTİK GÜVENLİK DUYURUSU</div>
+    <h1>NemesIIS<span class="cve">(CVE-2026-142748)</span></h1>
+    <p class="sub">IIS üzerinde çalışan klasik ASP.NET<br>uygulamalarını etkileyen kritik<br>güvenlik açığı</p>
+  </div>
+  <img class="logo" src="assets/paka-logo-beyaz.png" alt="PAKA Teknoloji">
+  <div class="nav"><span class="no">01 / 06</span><span class="sep"></span><span class="go">Kaydırın<svg><use href="#arrow"/></svg></span></div>
+</section>
+
+<!-- ================= S2 NE OLDU ================= -->
+<section class="slide" id="s2">
+  <div class="bg" style="background-image:url(img/s2.png);background-position:70% 50%"></div>
+  <div class="grade"></div><div class="top"></div><div class="bottom"></div>
+  <div class="copy">
+    <div class="pill">NE OLDU?</div>
+    <h1 style="max-width:760px">Microsoft güvenlik güncellemelerini yayımladı</h1>
+  </div>
+  <div class="glass" style="left:78px;top:812px;width:350px;height:118px">
+    <div class="row">
+      <div class="ico"><svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="13" width="42" height="38" rx="6" stroke="#5AB0FF" stroke-width="2.6"/>
+        <path d="M9 24h42" stroke="#5AB0FF" stroke-width="2.6"/><path d="M20 8v10M40 8v10" stroke="#5AB0FF" stroke-width="2.6"/>
+        <rect x="31" y="33" width="10" height="9" rx="2" fill="#FF8A1F"/></svg></div>
+      <div class="ct"><small>Yayın tarihi</small><b>8 Aralık 2026</b></div>
+    </div>
+  </div>
+  <div class="glass" style="left:78px;top:950px;width:560px;height:118px">
+    <div class="row">
+      <div class="ico"><svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="10" y="9" width="40" height="12" rx="3" stroke="#5AB0FF" stroke-width="2.6"/>
+        <rect x="10" y="24" width="40" height="12" rx="3" stroke="#5AB0FF" stroke-width="2.6"/>
+        <rect x="10" y="39" width="40" height="12" rx="3" stroke="#5AB0FF" stroke-width="2.6"/>
+        <circle cx="17" cy="15" r="1.8" fill="#5AB0FF"/><circle cx="17" cy="30" r="1.8" fill="#5AB0FF"/><circle cx="17" cy="45" r="1.8" fill="#FF8A1F"/>
+        <path d="M30 15h13M30 30h13M30 45h13" stroke="#5AB0FF" stroke-width="2.6"/></svg></div>
+      <div class="ct"><small>Etkilenen altyapı</small>IIS üzerinde çalışan klasik <b>ASP.NET</b> uygulamaları</div>
+    </div>
+  </div>
+  <img class="logo" src="assets/paka-logo-beyaz.png" alt="PAKA Teknoloji">
+  <div class="nav"><span class="no">02 / 06</span><span class="sep"></span><span class="go">Kaydırın<svg><use href="#arrow"/></svg></span></div>
+</section>
+
+<!-- ================= S3 RİSK ================= -->
+<section class="slide" id="s3">
+  <div class="bg" style="background-image:url(img/s3.png);background-position:60% 50%"></div>
+  <div class="grade"></div><div class="top"></div><div class="bottom"></div>
+  <div class="copy">
+    <div class="pill">RİSK DÜZEYİ</div>
+    <h1 style="max-width:800px">Kimlik doğrulaması gerekmeden uzaktan kod çalıştırma</h1>
+  </div>
+  <div class="glass score" style="left:78px;top:842px;width:300px;height:190px">
+    <div style="padding:30px 32px">
+      <div class="val">9,8<span>/10</span></div>
+      <div class="lbl">CVSS risk puanı</div>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+  <img class="logo" src="assets/paka-logo-beyaz.png" alt="PAKA Teknoloji">
+  <div class="nav"><span class="no">03 / 06</span><span class="sep"></span><span class="go">Kaydırın<svg><use href="#arrow"/></svg></span></div>
+</section>
+
+<!-- ================= S4 NE YAPMALI ================= -->
+<section class="slide" id="s4">
+  <div class="bg" style="background-image:url(img/s4.png);background-position:50% 50%"></div>
+  <div class="grade"></div><div class="top"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg, rgba(4,12,34,.72) 0px, rgba(4,12,34,.45) 560px, rgba(4,12,34,0) 760px)"></div>
+  <div class="bottom"></div>
+  <div class="copy">
+    <div class="pill">NE YAPMALI?</div>
+    <h1 style="max-width:700px">Önceliklendirmeniz gereken 5 adım</h1>
+  </div>
+  <div id="steps"></div>
+  <img class="logo" src="assets/paka-logo-beyaz.png" alt="PAKA Teknoloji">
+  <div class="nav"><span class="no">04 / 06</span><span class="sep"></span><span class="go">Kaydırın<svg><use href="#arrow"/></svg></span></div>
+</section>
+
+<!-- ================= S5 PAKA DESTEĞİ ================= -->
+<section class="slide" id="s5">
+  <div class="bg" style="background-image:url(img/s5.png);background-position:50% 50%"></div>
+  <div class="grade"></div><div class="top"></div><div class="bottom"></div>
+  <div class="copy">
+    <div class="pill">PAKA DESTEĞİ</div>
+    <h1>Uzmanlığımızla yanınızdayız</h1>
+    <p class="sub" style="max-width:720px">PAKA Teknoloji olarak kurumlara uzmanlığımızla destek sağlıyoruz.</p>
+  </div>
+  <svg class="wire" viewBox="0 0 1080 1350" fill="none">
+    <path d="M478 612 C 520 612, 530 640, 560 660" stroke="#5AB0FF" stroke-width="2" opacity=".75"/>
+    <path d="M478 732 C 520 732, 530 740, 560 745" stroke="#5AB0FF" stroke-width="2" opacity=".75"/>
+    <path d="M478 852 C 520 852, 530 840, 560 828" stroke="#5AB0FF" stroke-width="2" opacity=".75"/>
+    <circle cx="478" cy="612" r="6" fill="#9CCBFF"/><circle cx="478" cy="732" r="6" fill="#9CCBFF"/><circle cx="478" cy="852" r="6" fill="#9CCBFF"/>
+  </svg>
+  <div id="support"></div>
+  <img class="logo" src="assets/paka-logo-beyaz.png" alt="PAKA Teknoloji">
+  <div class="nav"><span class="no">05 / 06</span><span class="sep"></span><span class="go">Kaydırın<svg><use href="#arrow"/></svg></span></div>
+</section>
+
+<!-- ================= S6 İLETİŞİM ================= -->
+<section class="slide" id="s6">
+  <div class="bg" style="background-image:url(img/s6.png);background-position:50% 50%"></div>
+  <div class="grade"></div><div class="top"></div><div class="bottom"></div>
+  <div class="copy">
+    <div class="pill">İLETİŞİM</div>
+    <h1>Detaylı bilgi için<br>bize ulaşın</h1>
+    <p class="sub">Güvenlik açığına ilişkin teknik değerlendirme<br>ve güncelleme süreçleri hakkında</p>
+  </div>
+  <div class="glass mail" style="left:78px;top:500px">
+    <div class="ico"><svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="14" width="46" height="32" rx="5" stroke="#5AB0FF" stroke-width="2.8"/>
+      <path d="M8 16l22 17 22-17" stroke="#5AB0FF" stroke-width="2.8"/>
+      <circle cx="49" cy="44" r="7" fill="#FF8A1F"/><path d="M46 44l2 2 4-4" stroke="#0A1A3F" stroke-width="2.2"/></svg></div>
+    <div class="ad">info@paka.com.tr</div>
+  </div>
+  <img class="logo" src="assets/paka-logo-beyaz.png" alt="PAKA Teknoloji">
+  <div class="nav"><span class="no">06 / 06</span></div>
+</section>
+
+<script>
+/* ---- S4 adımları (metin/slaytlar.md · Seçenek A ★) ---- */
+const B='#5AB0FF', O='#FF8A1F';
+const icons={
+ server:`<svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="9" width="40" height="12" rx="3" stroke="${B}" stroke-width="2.6"/><rect x="10" y="24" width="40" height="12" rx="3" stroke="${B}" stroke-width="2.6"/><rect x="10" y="39" width="40" height="12" rx="3" stroke="${B}" stroke-width="2.6"/><circle cx="17" cy="15" r="1.8" fill="${B}"/><circle cx="17" cy="30" r="1.8" fill="${B}"/><circle cx="17" cy="45" r="1.8" fill="${O}"/><path d="M30 15h13M30 30h13M30 45h13" stroke="${B}" stroke-width="2.6"/></svg>`,
+ gear:`<svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="27" r="14" stroke="${B}" stroke-width="2.6"/><circle cx="26" cy="27" r="18" stroke="${B}" stroke-width="6" stroke-dasharray="5.3 6" stroke-linecap="butt"/><circle cx="26" cy="27" r="5.5" stroke="${B}" stroke-width="2.6"/><circle cx="45" cy="45" r="10" fill="${O}"/><path d="M40.5 45l3.2 3.2 6-6.2" stroke="#0A1A3F" stroke-width="2.8"/></svg>`,
+ globe:`<svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="26" r="18" stroke="${B}" stroke-width="2.6"/><path d="M8 26h36M26 8c-6 5-8 11-8 18s2 13 8 18M26 8c6 5 8 11 8 18s-2 13-8 18" stroke="${B}" stroke-width="2.6"/><circle cx="43" cy="43" r="8" stroke="${O}" stroke-width="3" fill="#0A1A3F"/><path d="M49 49l6 6" stroke="${O}" stroke-width="3.2"/></svg>`,
+ shield:`<svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 6l19 7v14c0 13-8 22-19 27C19 49 11 40 11 27V13z" stroke="${B}" stroke-width="2.6"/><path d="M30 18v20M22 31l8 8 8-8" stroke="${O}" stroke-width="3"/></svg>`,
+ pulse:`<svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="48" height="32" rx="5" stroke="${B}" stroke-width="2.6"/><path d="M22 50h16M30 42v8" stroke="${B}" stroke-width="2.6"/><path d="M11 27h9l4-9 6 16 5-11 3 4h11" stroke="${O}" stroke-width="2.8"/></svg>`,
+ risk:`<svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8l24 42H6z" stroke="${B}" stroke-width="2.6"/><path d="M30 24v12" stroke="${O}" stroke-width="3.2"/><circle cx="30" cy="43" r="2.2" fill="${O}"/></svg>`,
+ lock:`<svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 6l19 7v14c0 13-8 22-19 27C19 49 11 40 11 27V13z" stroke="${B}" stroke-width="2.6"/><rect x="22" y="27" width="16" height="13" rx="3" stroke="${O}" stroke-width="2.8"/><path d="M25 27v-4a5 5 0 0110 0v4" stroke="${O}" stroke-width="2.8"/></svg>`,
+ up:`<svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="30" width="10" height="20" rx="2" stroke="${B}" stroke-width="2.6"/><rect x="25" y="22" width="10" height="28" rx="2" stroke="${B}" stroke-width="2.6"/><rect x="42" y="12" width="10" height="38" rx="2" fill="${O}" fill-opacity=".9" stroke="${O}" stroke-width="2.6"/></svg>`
+};
+const steps=[
+ ['server','Microsoft IIS ve ASP.NET altyapılarının değerlendirilmesi'],
+ ['gear','Windows Server ve .NET Framework sürümlerinin kontrolü'],
+ ['globe','İnternete açık sunucuların öncelikli incelenmesi'],
+ ['shield','Güvenlik güncellemelerinin gecikmeden uygulanması'],
+ ['pulse','Sistem kayıtlarının ve şüpheli aktivitelerin izlenmesi']];
+const top0=420, h=104, gap=16, w=590;
+document.getElementById('steps').innerHTML=steps.map((s,i)=>
+ `<div class="glass step" style="left:78px;top:${top0+i*(h+gap)}px;width:${w}px;height:${h}px"><div class="row"><div class="ico">${icons[s[0]]}</div><div class="ct">${s[1]}</div></div></div>`).join('');
+
+/* ---- S5 destek kartları (müşteri metnindeki üç başlık) ---- */
+const sup=[
+ ['risk','Siber güvenlik risklerinin yönetimi'],
+ ['lock','Güvenlik açıklarına karşı önlemler'],
+ ['up','BT altyapısının güçlendirilmesi']];
+document.getElementById('support').innerHTML=sup.map((s,i)=>
+ `<div class="glass blue" style="left:78px;top:${560+i*120}px;width:400px;height:104px"><div class="row" style="gap:18px;padding:0 24px"><div class="ico">${icons[s[0]]}</div><div class="ct">${s[1]}</div></div></div>`).join('');
+</script>
+</body>
+</html>

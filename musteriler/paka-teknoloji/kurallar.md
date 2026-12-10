@@ -12,7 +12,7 @@
 
 ## Hazır şablonlar
 - `sablon/mailing/mailing.html`: Hizmet tanıtım mailing şablonu (1200×2400 @2x; fontlar ve logo içinde). İlk kullanım 2026-12-08.
-- `sablon/carousel/slaytlar.html`: 6 slaytlık kaydırmalı post şablonu (1080×1350; sayfa no, "Kaydırın" ipucu, slaytlar arası kesintisiz ışık çizgisi; `render.js` ile PNG). İlk kullanım: NemesIIS duyurusu, 2026-12-10.
+- `sablon/carousel/slaytlar.html`: 6 slaytlık kaydırmalı post şablonu, müşterinin post tasarım sistemine göre (1080×1350; AI sahne görseli + sol üst başlık + cam kartlar + sol alt sabit logo; `render.js` ile PNG). Görseller her işte yeniden üretilip `img/` klasörüne konur. İlk kullanım: NemesIIS duyurusu v2, 2026-12-10.
 
 ## Post tasarım sistemi (müşterinin kendi işlerinden, 2026-12-10)
 _Kaynak: `referanslar/` altındaki 6 post. Yeni postlar bu sisteme göre yapılır._

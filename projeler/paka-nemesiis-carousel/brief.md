@@ -38,3 +38,6 @@ Kurumların bilgi güvenliğini ve operasyonel sürekliliğini korumak adına a�
 Güvenlik açığına ilişkin teknik değerlendirme ve güncelleme süreçleri hakkında detaylı bilgi almak için bize ulaşabilirsiniz; info@paka.com.tr
 
 #pakateknoloji #sibergüvenlik #microsoft #NemesIIS #güvenlikaçığı
+
+## Revizyon (2026-12-10)
+Müşteri "daha profesyonel olsun, rakamlar çok büyük" dedi ve kendi 5 örnek işini gönderdi. v2: müşterinin post tasarım sistemine göre, Creative Claw (Nano Banana) ile üretilmiş AI görseller (onaylı, 72 kredi harcandı). Teslim: `teslim/v2/`.
