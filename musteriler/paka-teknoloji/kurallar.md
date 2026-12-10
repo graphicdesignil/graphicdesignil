@@ -34,6 +34,7 @@
 - İstenmeyen ek format üretme: "post" denirse yalnızca post hazırlanır; mailing vb. ancak açıkça istenirse yapılır. _(Kaynak: kullanıcı, 2026-12-10)_
 
 ## ✅ Mutlaka yapılacaklar
+- Rakamsal öğeler (puan, istatistik) dev boyutta kullanılmaz; başlıkla dengeli, ölçülü boyutta olur. _(Kaynak: kullanıcı, 2026-12-10, NemesIIS postundaki 9,8)_
 - Montserrat kullan.
 - **Mailing görseli ölçüsü: 1200 × 2400 px** (600 × 1200 @2x). Aşağı çok uzayan mailing istenmiyor. _(Kaynak: kullanıcı, 2026-12-08)_
 
@@ -44,3 +45,4 @@
 |---|---|---|---|
 | 2026-12-08 | Hizmet tanıtım mailing'i | "Çalışma boyutunu daha kısa yapabilir miyiz, çok aşağı doğru iniyor. 1200×2400 px daha uygun olabilir." | Mailing görselleri 1200 × 2400 px |
 | 2026-12-10 | NemesIIS kaydırmalı post | "Post olarak belirttiklerimi sadece post olarak hazırla, mailing dersem yaparsın." | Yalnızca istenen format üretilir |
+| 2026-12-10 | NemesIIS kaydırmalı post | "Bazı rakamsal öğeleri çok büyük kullanmışsın, onları düzeltirsin." "Daha profesyonel hazırla." | Rakamlar ölçülü boyutta; AI görsellerle daha profesyonel görünüm |
