@@ -14,3 +14,18 @@ Guided by the Ingram Micro technical team, you will gain firsthand experience wi
 Places are limited to 20 participants!
 
 Go beyond theory, experience real-world security scenarios, and strengthen your technical expertise. Reserve your spot today!
+
+WORKSHOP AGENDA
+TIME · SESSION · WHAT YOU WILL DO
+
+09:15–09:45 · Welcome & SRX introduction · HPE Security Portfolio overview, why HPE, our Positioning and unique selling points
+09:45–10:30 · Lab 1  |  Get connected · Explore SRX, Security Director Cloud, check licensing and verify vSRX synchronization.
+10:30–11:00 · Coffee break · Refreshments and networking.
+11:00–12:00 · Lab 2  |  Take control of traffic · Configure zone-based and global firewall policies; test traffic flows and rule behavior.
+12:00–13:00 · Lunch break · Lunch and networking.
+13:00–14:30 · Lab 3  |  See your network · Enable session logging, create a custom service and monitor traffic in Security Director Cloud.
+14:30–15:00 · Coffee break · Refreshments and networking.
+15:00–15:45 · Lab 4  |  Block it! · Build an application-aware Layer 7 policy, block a selected application and validate enforcement.
+15:45–16:00 · Wrap-up & Q&A · Review the labs, discuss customer scenarios and next steps.
+
+Agenda subject to minor adjustments
