@@ -45,3 +45,27 @@ Go beyond theory, experience real-world security scenarios, and strengthen your 
 ## Bilinmeyenler (varsayım)
 - Kayıt linki ya da QR verilmedi. Görselde "Reserve your spot today!" CTA'sı olacak, link ya da QR olmayacak. Link gelirse eklenir.
 - Uzun paragraflar kare görselde kısaltılmadan sığmayabilir. Tam metin mail ya da post açıklamasında kullanılır. Görselde hiyerarşi kurulur, kelimeler değiştirilmez.
+
+## Revizyon 2 (2026-12-10): Ajanda eklenecek
+Kullanıcı: "Ajandayı görebilmeleri adına slotları koyabilir miyiz? Akış gönderdiğim dökümandaymış."
+Kaynak: `kaynak/invite-draft-srx-workshop-turkey.docx`
+
+Ajanda (dokümandan birebir; TIME · SESSION):
+| Saat | Oturum |
+|---|---|
+| 09:15–09:45 | Welcome & SRX introduction |
+| 09:45–10:30 | Lab 1 \| Get connected |
+| 10:30–11:00 | Coffee break |
+| 11:00–12:00 | Lab 2 \| Take control of traffic |
+| 12:00–13:00 | Lunch break |
+| 13:00–14:30 | Lab 3 \| See your network |
+| 14:30–15:00 | Coffee break |
+| 15:00–15:45 | Lab 4 \| Block it! |
+| 15:45–16:00 | Wrap-up & Q&A |
+
+Kararlar:
+- Davetiye tek kare görsel olarak kalacak. Ajandada yalnızca "saat + oturum adı" olacak. "What you will do" açıklamaları kare görsele sığmaz; bunlar post açıklamasına konacak.
+- Yer açmak için "Guided by…" paragrafı görselden çıkarılacak, post açıklamasında kalacak.
+- Laboratuvar oturumları (Lab 1–4) vurgulanacak, molalar sönük görünecek.
+- Dokümanın altındaki "Agenda subject to minor adjustments" notu görselde küçük puntoyla yer alacak.
+- Kayıt linki dokümanda da hâlâ "to be added", bu yüzden QR eklenmeyecek.
