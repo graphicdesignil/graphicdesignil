@@ -10,6 +10,10 @@
 ## Hazır varlıklar
 - `varliklar/paka-logo-beyaz.png`: Müşterinin orijinal dosyası (350×121, şeffaf, beyaz). Altıgen "P" sembolü + "PAKA" + altında "TEKNOLOJİ". Yalnızca koyu/mavi zeminde kullanılır.
 
+## Hazır şablonlar
+- `sablon/mailing/mailing.html`: Hizmet tanıtım mailing şablonu (1200×2400 @2x; fontlar ve logo içinde). İlk kullanım 2026-12-08.
+- `sablon/carousel/slaytlar.html`: 6 slaytlık kaydırmalı post şablonu (1080×1350; sayfa no, "Kaydırın" ipucu, slaytlar arası kesintisiz ışık çizgisi; `render.js` ile PNG). İlk kullanım: NemesIIS duyurusu, 2026-12-10.
+
 ## Marka kimliği
 - **Font:** **Montserrat.** _(Kaynak: kullanıcı, 2026-12-08, mailing işi)_
 - **Logo:** Beyaz logo, sol altta, zeminin en açık (elektrik mavisi) bölümünde. _(Referans posttan gözlem)_
