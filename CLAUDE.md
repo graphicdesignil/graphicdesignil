@@ -45,6 +45,13 @@ Sohbet geçicidir, depo kalıcıdır. Öğrendiğin her şeyi **hemen dosyaya ya
 
 ## Kurallar
 
+- **Teslim standardı (kullanıcı, 2026-12-10):** Görseller asla yalnızca 1080 px gibi düşük çözünürlükte teslim edilmez. Her statik iş şu üç dosyayla teslim edilir:
+  1. Yüksek çözünürlüklü JPEG: 4x render (1080'lik bir tasarım 4320 px olur), kalite 95.
+  2. Vektörel PDF: metinler ve fontlar gömülü, çok sayfalı işlerde tek PDF.
+  3. Çalışma dosyası: HTML, fontlar ve varlıklar tek bir zip içinde.
+  Araç: `araclar/teslim-export.js`. Sosyal medya için 1080 sürüm istenirse ek olarak verilir.
+- Kullanıcıya yazarken madde işareti ve liste kullanma, düz paragraflarla yaz. Kullanıcı listeleri göremediğini söyledi. *(2026-12-10)*
+
 - Müşteriyle Türkçe, samimi ama profesyonel konuş.
 - Para harcayan üretimleri (görsel/video/müzik üretim kredileri) başlatmadan önce müşteriye maliyeti söyle ve onay al.
 - Var olan markaların logosunu, karakterini veya görsel kimliğini kopyalama. Gerçek kişilerin sesini veya yüzünü izinsiz kullanma.
