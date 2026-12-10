@@ -14,6 +14,16 @@
 - `sablon/mailing/mailing.html`: Hizmet tanıtım mailing şablonu (1200×2400 @2x; fontlar ve logo içinde). İlk kullanım 2026-12-08.
 - `sablon/carousel/slaytlar.html`: 6 slaytlık kaydırmalı post şablonu (1080×1350; sayfa no, "Kaydırın" ipucu, slaytlar arası kesintisiz ışık çizgisi; `render.js` ile PNG). İlk kullanım: NemesIIS duyurusu, 2026-12-10.
 
+## Post tasarım sistemi (müşterinin kendi işlerinden, 2026-12-10)
+_Kaynak: `referanslar/` altındaki 6 post. Yeni postlar bu sisteme göre yapılır._
+- **Görsel:** Kadrajı tamamen dolduran, sinematik, fotogerçekçi AI sahnesi (kale, sunucu odası, ofis, 3B cam kalkan). Vektör/flat illüstrasyon değil. Gece lacivert atmosfer + mavi neon ışık; **turuncu (#FF8A1F civarı) ikincil vurgu** (ikon detayı, kalkan kenarı, saat halkası). Bir örnekte gündüz/açık gökyüzü versiyonu var (koyu lacivert başlıkla).
+- **Alt bant:** Görsel, altta ~y 1050'den itibaren elektrik mavisine (#0074FD civarı) erir. Logo her zaman sol altta, sabit: x≈78, y≈1185, genişlik ≈270 px (1080 genişlikte).
+- **Metin:** Sol üstte, sol kenar ≈78 px. Başlık Montserrat Bold, beyaz (veya kraliyet mavisi #1E6BFF), ~56–60 px, 2–3 satır. Alt başlık Montserrat Regular/Medium beyaz ~32–36 px.
+- **Etiket:** Mavi çerçeveli hap, mavi metin ("BLOG" geniş harf aralıklı; seri adı ise normal aralık, ör. "Dijital Dünyanın Mitleri #01").
+- **Bilgi kartları:** Cam (glassmorphism) yuvarlatılmış kartlar, ince mavi parlak kenar, solda çizgisel ikon (mavi + turuncu detay), beyaz 2 satır metin ~24 px. Dikey liste (sağda bağlantı çizgili) ya da 4'lü yatay sıra. Bazen etiketler sahnenin içine yerleşik.
+- **Rakamlar:** Sahnenin içinde bir obje olarak (ör. 7/24 saat kadranı), dev tipografi olarak değil.
+- **Sayfada metin az:** başlık + kısa alt başlık + en fazla 4–6 kısa kart.
+
 ## Marka kimliği
 - **Font:** **Montserrat.** _(Kaynak: kullanıcı, 2026-12-08, mailing işi)_
 - **Logo:** Beyaz logo, sol altta, zeminin en açık (elektrik mavisi) bölümünde. _(Referans posttan gözlem)_
