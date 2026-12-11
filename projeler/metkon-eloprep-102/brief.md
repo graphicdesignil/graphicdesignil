@@ -15,3 +15,7 @@
 4. FLEXIBLE · **Two units, one controller.** · Run two polishing & etching units from the same control unit, each with its own electrolyte · Place the polishing unit under fume extraction, away from the controller · Exchangeable electrolyte cartridge · Optional external etching unit
 5. KEY SPECS · **Built for control and safety.** · Polishing voltage 0–120 V · Etching voltage 0–25 V · Electrolyte container 1000 ml · Temperature limiter 30–50 °C · Polishing: Normal & low temperature · Cooling water switches on automatically at the set temperature.
 6. ELOPREP 102 · **Faster, cleaner preparation for sensitive alloys.** · Talk to an application specialist · QR → https://www.metkon.com/products/grinding-polishing/grinding-polishing-equipment/electrolytic-polishing/eloprep-102/
+
+## Güncelleme (kullanıcı, 2026-12-11)
+- "Son yolladığım beyaz zeminli standart şablonda olacak" → Velox.ai örneği (kurallar.md "⭐ STANDART ŞABLON"). Grain Size düzeni değil; üstte kırmızı sekme yok.
+- "Sayfa sayısı düşebilir" → 6 kare yerine 3 kare. K1: ürün + neden elektrolitik. K2: akıllı + esnek. K3: teknik özellikler + kapanış + QR.
