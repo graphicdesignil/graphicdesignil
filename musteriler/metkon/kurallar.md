@@ -123,6 +123,13 @@ Açık gri düz zemin ve hafif küre deseni. Sol üstte kırmızı blok ile soru
 ### Özel gün kareleri
 Metalografik bir görüntü özel güne uyarlanır (ör. dendrit yapısından yılbaşı ağacı). Sol üstte büyük kırmızı kutu içinde beyaz Stencil mesaj yer alır. Kırmızı çerçeve ve renkli logo standart kalır.
 
+### Application Note (uygulama notu) postları
+_(Kaynak: kullanıcı, 2026-12-11. Referans: `referanslar/metkon-app-note-fren-diski-kolaj.jpg`)_
+- İndirme çağrısı için QR yerine **indirme ikonu + "Application Note"** yazısı kullanılır. İkon sağ altta, çerçeve köşesinin hemen dışında durur. Kırmızı çerçevenin sağ dikey çizgisi ikonun içine iner, ikon çizginin devamı gibi okunur.
+- İkon: `varliklar/application-note-indir-ikonu.png`. Kırmızı tepsi, aşağı ok ve üstte yuvarlak köşeli kısa bir çubuk. PNG dosyasındaki yazı Myriad fontunda. Tasarımda ikon vektör olarak yeniden çizilir, "Application Note" yazısı **Mic 32 New Rounded Bold** ile yazılır (referans postta da böyle).
+- Tek kare app note düzeni: açık zemin, kırmızı Stencil başlık, siyah açıklama, altında fotoğraf kolajı (makine, kesim, numuneler, mikroyapı). Fotoğraflar arasında ince beyaz boşluk var.
+- Fotoğraflar müşterinin PDF'inden ya da metkon.com'dan alınır.
+
 ### Carousel (kaydırmalı) seriler
 Örnekler 2–3 karelik kampanyalar hâlinde:
 - **Kapak karesi:** Büyük stencil başlık + kısa alt metin + güçlü fotoğraf.
@@ -157,4 +164,5 @@ Metalografik bir görüntü özel güne uyarlanır (ör. dendrit yapısından y�
 | `referanslar/metkon-urun-servocut-602-ax-r-acik-gri.jpg` | Ürün | tek | Açık gri zemin, dekupe ürün, siyah Stencil ürün adı |
 | `referanslar/metkon-ozel-gun-yilbasi-dendrit-agac.jpg` | Özel gün | tek | Dendrit ağaç fotoğrafı, kırmızı kutuda mesaj |
 | `referanslar/metkon-yeni-yil-2027-carousel-serit.png` | Ajans işi: Yeni yıl 2027 | 4 kare | Kapakta numune kalıbı yılbaşı süsü olarak kullanıldı, kurdele panoramik çizgiye dönüşüyor. Zemin sırası koyu, açık, lacivert, kırmızı. Şablon: `sablon/panoramik-carousel/` |
+| `referanslar/metkon-app-note-fren-diski-kolaj.jpg` | Application note | tek | Açık zemin, fotoğraf kolajı, sağ altta indirme ikonu |
 | `referanslar/metkon-duyuru-sertlik-tablosu-koyu-turkuaz.jpg` | Duyuru | tek | Koyu turkuaz duotone zemin, ürün + ekran, maddeli liste |
