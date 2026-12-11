@@ -37,6 +37,12 @@ H = LINE_W / 2
 MU = "µ"         # mikro isareti: Mic 32'de Yunanca mu (U+03BC) yok, ayni gorunumlu U+00B5 var
 
 # --- Font olcumu -------------------------------------------------------------
+def text_w_pre(s, size, fname="Mic_32_New_Rounded_W00_Bold.ttf"):
+    t_ = TTFont(FONTS / fname)
+    cm, hm = t_.getBestCmap(), t_["hmtx"]
+    return sum(hm[cm[ord(c)]][0] for c in s) * size / t_["head"].unitsPerEm
+
+
 _fonts = {}
 F_STENCIL = "Mic32NewStencil-Bold-TT.ttf"
 F_BOLD = "Mic_32_New_Rounded_W00_Bold.ttf"
@@ -130,41 +136,31 @@ def sphere_dots(cx, cy, R, fill, opacity, step=13, rmax=0.075, tilt=-18):
 
 
 # --- Panoramik cizgi ------------------------------------------------------------
-# Rota: K1 alt -> K2 alt + sag kose yukari -> K3 ust, adim sutununda asagi (01-03 cizgiye
-# dizilir) -> K4 alt -> K5 alt + sag kose yukari -> K6 ust, sag kenardan asagi inip indirme
-# ikonunun tepsisine donusur ve tepsinin sol duvarinda yuvarlak uc ile biter.
+# Rota: K1 alt kenarda OES emisyon spektrumu, sonra duzlesir -> K2 alt + sag kose yukari ->
+# K3 ust, adim sutununda asagi (01-03 cizgiye dizilir) -> K4 alt -> K5 alt + sag kose yukari ->
+# K6 ust, sag kenardan asagi inip indirme ikonunun ust cubugunun tepesinde biter.
 CX3 = M + 48          # K3 adim sutunu (dikey cizgi + daire merkezleri)
-# Indirme ikonu (K6). Tepsinin sag duvari = panoramik cizginin devami (x = FRAME_R).
-TRAY_R = 16           # tepsi kose yaricapi (cizgi ekseni)
-TRAY_B = 948          # tepsi tabani (cizgi ekseni)
-TRAY_L = FRAME_R - 112
-TRAY_T = 904          # tepsinin sol duvarinin ust ucu
-ICON_CX = (TRAY_L + FRAME_R) / 2
+# Indirme ikonu (K6): sag dikey cizgi ikonun ust cubugunun tepesinde biter; cubuk, ok ve
+# simetrik tepsi bu x eksenine ortalidir. "Application Note" tepsinin altinda, ikona ortali.
+APP_SIZE = 26
+ICON_X = round(1080 - M - text_w_pre("Application Note", APP_SIZE) / 2)  # yazi sag kenar boslugunu asmaz
+ICON_TOP = 842        # ust cubugun tepesi = cizginin bitisi
 
 PANO = [
-    (1, [(0, FRAME_B), (1080, FRAME_B)]),
+    (1, None),        # K1: emisyon spektrumu, spektrum_noktalari() ile doldurulur
     (2, [(0, FRAME_B), (FRAME_R, FRAME_B), (FRAME_R, FRAME_T), (1080, FRAME_T)]),
     (3, [(0, FRAME_T), (CX3, FRAME_T), (CX3, FRAME_B), (1080, FRAME_B)]),
     (4, [(0, FRAME_B), (1080, FRAME_B)]),
     (5, [(0, FRAME_B), (FRAME_R, FRAME_B), (FRAME_R, FRAME_T), (1080, FRAME_T)]),
-    (6, [(0, FRAME_T), (FRAME_R, FRAME_T), (FRAME_R, TRAY_B - TRAY_R)]),
+    (6, [(0, FRAME_T), (ICON_X, FRAME_T), (ICON_X, ICON_TOP)]),
 ]
-
-
-def tray_tail(ox=0):
-    """K6: cizginin ikon tepsisine donusen son kismi (yay komutlari)."""
-    r = TRAY_R
-    return (f" A{r} {r} 0 0 1 {ox + FRAME_R - r:g} {TRAY_B:g}"
-            f" L{ox + TRAY_L + r:g} {TRAY_B:g}"
-            f" A{r} {r} 0 0 1 {ox + TRAY_L:g} {TRAY_B - r:g}"
-            f" L{ox + TRAY_L:g} {TRAY_T:g}")
 
 
 def pano_global():
     pts = []
     for k, p in PANO:
         for x, y in p:
-            g = (x + 1080 * (k - 1), y)
+            g = (round(x + 1080 * (k - 1), 2), y)
             if not pts or pts[-1] != g:
                 pts.append(g)
     # kare sinirlarindaki ara noktalar (duz devam eden) atilir
@@ -187,21 +183,21 @@ def check_pano():
 
 
 def _d(pts):
-    return "M" + " L".join(f"{x:g} {y:g}" for x, y in pts)
+    return "M" + " L".join(f"{x:.2f}".rstrip("0").rstrip(".") + f" {y:.2f}".rstrip("0").rstrip(".")
+                           for x, y in pts)
 
 
 def line_path(d, pid="", cap="round"):
     idattr = f' id="{pid}"' if pid else ""
     return (f'<path class="panorama-cizgi"{idattr} d="{d}" fill="none" stroke="{RED}" '
-            f'stroke-width="{LINE_W}" stroke-linejoin="miter" stroke-linecap="{cap}"/>')
+            f'stroke-width="{LINE_W}" stroke-linejoin="miter" stroke-miterlimit="4" stroke-linecap="{cap}"/>')
 
 
 def pano_line(k):
     """Tek sayfalik dosyada karenin cizgi parcasi. Kenardaki uclar viewBox disina tasar
     (yuvarlak uc yalnizca K6'daki bitiste gorunur)."""
     p = [p for kk, p in PANO if kk == k][0]
-    d = _d(p) + (tray_tail() if k == N else "")
-    return line_path(d, cap="round" if k == N else "butt")
+    return line_path(_d(p), cap="butt")
 
 
 def label(text, size=40):
@@ -235,18 +231,66 @@ def img(href, x, y, w, h, extra=""):
 
 
 # --- Kareler: her biri (govde, on katman) dondurur. On katman cizginin USTUNDE cizilir.
+# OES emisyon spektrumu (illustrasyon): farkli yukseklikte keskin tepeler, taban cizgisi
+# = cerceve alt kenari. x 0 -> 1080 (pt), tepe (x, yukseklik, genislik sigma).
+TEPELER = [
+    (96, 34, 3.2), (138, 72, 3.4), (171, 26, 3.0), (214, 128, 3.6), (246, 48, 3.2), (300, 96, 3.6),
+    (338, 30, 3.0), (392, 178, 3.8), (428, 62, 3.2), (476, 40, 3.0), (522, 140, 3.6), (566, 84, 3.4),
+    (612, 54, 3.2), (660, 196, 3.8), (702, 70, 3.2),
+    # baslik sagindaki baskin cizgi, baslik bloguyla ayni yukseklikte biter
+    (778, None, 4.4), (812, 118, 3.6), (846, 320, 4.2), (884, 60, 3.2), (918, 150, 3.6), (952, 36, 3.0),
+]
+
+
+def spektrum_noktalari(peak_top):
+    """Spektrum polyline'i. Tepeler Gauss; ornekleme tepelerde siklasir. Son 100 pt duz."""
+    def y_at(x):
+        v = 0.0
+        for cx, h, sg in TEPELER:
+            hh = FRAME_B - peak_top if h is None else h
+            v += hh * math.exp(-((x - cx) ** 2) / (2 * sg * sg))
+        return FRAME_B - v
+    xs = set(range(0, 1081, 6))
+    for cx, h, sg in TEPELER:
+        for dx in range(-int(4 * sg), int(4 * sg) + 1):
+            xs.add(cx + dx)
+        for dx in (-0.5, 0.5):
+            xs.add(cx + dx)
+    pts = []
+    for x in sorted(xs):
+        if 0 <= x <= 1080:
+            y = y_at(x)
+            y = FRAME_B if FRAME_B - y < 0.05 else round(y, 2)
+            pts.append((x, y))
+    # duz kisimlardaki fazla noktalar atilir
+    out = [pts[0]]
+    for i in range(1, len(pts) - 1):
+        if out[-1][1] == pts[i][1] == pts[i + 1][1]:
+            continue
+        out.append(pts[i])
+    out.append(pts[-1])
+    assert out[-1] == (1080, FRAME_B) and out[0] == (0, FRAME_B)
+    return out
+
+
 def kare1():
-    """Kapak: operator fotografi, alttan karartma, buyuk Stencil baslik."""
+    """Kapak: panoramik cizgi bir OES emisyon spektrumuna donusur, sonra duzlesip K2'ye gecer.
+    Baslik spektrumun ustunde; baskin tepe basligin sagindan baslik bloguyla ayni hizaya cikar."""
     s = [bg()]
     s.append('<g id="kapak-gorsel">' + img("kapak-operator.jpg", 0, 0, 1080, 1080) + "</g>")
     s.append('<rect id="kapak-karartma" width="1080" height="1080" fill="url(#kapak-gradyan)"/>')
-    s.append(label("APPLICATION NOTE · SPC-028-026"))
+    s.append('<rect id="kapak-karartma-sol" width="1080" height="1080" fill="url(#kapak-gradyan-sol)"/>')
+    s.append('<g id="kapak-nokta-deseni">' + sphere_dots(990, 560, 300, WHITE, 0.10, step=13, rmax=0.07) + "</g>")
+    s.append(label("APPLICATION NOTE \u00b7 SPC-028-026"))
     size, lh = 72, 76
     lines = ["Spectroscopic", "preparation of", "steel specimens"]
-    y0 = 690
+    y0 = 390
     tt, yl = title(lines, y0, size, lh)
     s.append(tt)
-    s.append(t(X, yl + 66, "Surface milling for OES on SPECTRAL MM 102", 29, "light"))
+    s.append(t(X, yl + 62, "Surface milling for OES on SPECTRAL MM 102", 29, "light"))
+    # baskin tepe: basligin ust hizasina (kirmizi blogun tepesi) kadar
+    global PANO
+    PANO[0] = (1, spektrum_noktalari(y0 - CAP * size))
     s.append(logo())
     return s, []
 
@@ -288,10 +332,11 @@ def kare2():
     # 3 geometri: olcekli dis hatlar (3 pt / mm)
     k = 2.6
     yg = ys + 18 + 100           # sekillerin ust hizasi
-    s.append(t(X, yg + 42 * k * 0.5 + 0.5 * CAP * 130 - 6, "3", 130, "stencil"))
-    gx = X + text_w("3", F_STENCIL, 130) + 22
-    s.append(t(gx, yg + 18, "geometries:", 26, "light", MUTED))
-    cx = gx + 170
+    yb3 = yg + 42 * k          # ortak taban cizgisi = sekillerin alt kenari
+    s.append(t(X, yb3, "3", 130, "stencil"))
+    gx = X + text_w("3", F_STENCIL, 130) + 14
+    s.append(t(gx, yb3, "geometries:", 26, "light", MUTED))
+    cx = gx + text_w("geometries:", F_LIGHT, 26) + 40
     shapes = []
     labels = []
     for kind, dims, lab in (("c", 32, "Ø32"), ("c", 42, "Ø42"), ("r", (22, 36), "22×36 mm")):
@@ -311,13 +356,25 @@ def kare2():
     return s, []
 
 
-def pill(x, y_mid, text, size=26, fill="#000000", stroke=None):
-    """Siyah hap etiket: urun model adi, beyaz buyuk harf."""
+def pill(x, y_mid, text, size=26, fill=ANTRASIT):
+    """Urun model adi hapi: koyu zeminde antrasit, beyaz buyuk harf."""
     h = 46
     w = text_w(text, F_BOLD, size) + 2 * 20
-    st = f' stroke="{stroke}" stroke-width="2"' if stroke else ""
-    return (f'<rect x="{x}" y="{y_mid - h / 2:.1f}" width="{w:.1f}" height="{h}" rx="{h / 2}" fill="{fill}"{st}/>'
+    return (f'<rect x="{x}" y="{y_mid - h / 2:.1f}" width="{w:.1f}" height="{h}" rx="{h / 2}" fill="{fill}"/>'
             + t(x + 20, y_mid + CAP * size / 2, text, size, "bold"))
+
+
+def wrap_dengeli(s, fname, size, maxw):
+    """Greedy ile ayni satir sayisini veren en dar genislikte kirar: tek kelimelik yetim satir kalmaz."""
+    n = len(wrap(s, fname, size, maxw))
+    lo, hi = 50, maxw
+    while hi - lo > 1:
+        mid = (lo + hi) / 2
+        if len(wrap(s, fname, size, mid)) <= n:
+            hi = mid
+        else:
+            lo = mid
+    return wrap(s, fname, size, hi)
 
 
 def kare3():
@@ -327,13 +384,14 @@ def kare3():
     s.append(label("THE SETUP"))
     tx = CX3 + 70
     s.append(t(tx, 200, "Clamp. Mill. Done.", 67, "stencil"))
-    # Frezeleme yakin plani: sag kenardan tasar (815 px -> 540 pt = 1000 px, 1.23x)
-    pw = 540
+    # Frezeleme yakin plani: sag kenardan tasar (815 px -> 520 pt = 963 px, 1.18x)
+    pw = 520
     ph = pw * 471 / 815
-    px, py = 1080 - pw, 256
+    px, py = 1080 - pw, 300
     s.append(f'<g id="foto-freze">{img("kurulum-freze.jpg", px, py, pw, ph)}'
              f'<rect x="{px}" y="{py}" width="{pw}" height="{ph:.1f}" fill="url(#freze-sol-gr)"/></g>')
-    # Dekupe makine: kirmizi cizginin onunde durur, cizgiye basar (726 px -> 440 pt = 815 px, 1.12x)
+    # Dekupe makine: kirmizi cizginin onunde, cizgiye basar; fotografa belirgin bindirir
+    # (govdenin sol ust kenari fotografin alt kenarinin ~28 pt = 52 px ustunde).
     mw = 440
     mh = mw * 706 / 726
     mx, my = 1080 - mw - 40, FRAME_B + 34 - mh
@@ -341,15 +399,17 @@ def kare3():
     steps = [
         ("SPECTRAL MM 102", "automatic surface milling"),
         ("GR 1913", "pneumatic clamping device"),
-        ("GR 1835 + TIPO", "63 mm head, tips for medium-hard and hard steels"),
+        ("GR 1835 + TIPO 63", "mm head, tips for medium-hard and hard steels"),
     ]
     r = 40
     cys = [330, 500, 670]
+    colw = px - 24 - tx
     for i, (cy, (code, desc)) in enumerate(zip(cys, steps)):
         front.append(f'<circle cx="{CX3}" cy="{cy}" r="{r}" fill="{WHITE}"/>')
         front.append(t(CX3, cy + CAP * 38 / 2, f"{i + 1:02d}", 38, "stencil", RED, "middle"))
         s.append(pill(tx, cy, code))
-        dl = wrap(desc, F_LIGHT, 29, 330)
+        # adim 03 fotografin altinda kalir: makinenin soluna kadar genisleyebilir
+        dl = wrap_dengeli(desc, F_LIGHT, 29, colw if cy + 70 < py + ph + 20 else mx + 20 - tx)
         s.append(text_block(dl, tx, cy + 70, 29, 38, "light", WHITE))
     s.append(logo())
     return s, front
@@ -359,7 +419,7 @@ def kare4():
     """THE PARAMETERS: Metkon tablo dili, koyu zemine uyarlanmis + ayri ipucu karti."""
     s = [bg()]
     s.append(label("THE PARAMETERS"))
-    tt, yl = title(["Fast and programmable."], 196)
+    tt, yl = title(["Fast and", "programmable."], 196)
     s.append(tt)
     rows = [
         ("Feed rate", f"2000–3000 {MU}m/s"),
@@ -368,8 +428,8 @@ def kare4():
         ("Cycles", "2–3 (6 for P10)"),
         ("Time per sample", "1:05–3:10 min"),
     ]
-    y = 262
-    rh, gap = 74, 8
+    y = yl + 64
+    rh, gap = 72, 8
     c0, c1, c2 = X, X + 310, 960
     for a, b in rows:
         s.append(f'<rect x="{c0}" y="{y}" width="{c1 - c0 - gap}" height="{rh}" fill="{RED}"/>')
@@ -423,59 +483,49 @@ def kare5():
     return s, []
 
 
-def dial(cx, cy, R, a_s, b_s, total=240, n=48):
-    """Sure halkasi: logodaki kure gibi noktalardan; 0-4 min, her nokta 5 sn.
-    1:05 -> 3:10 araligi kirmizi ve buyuk."""
-    out = []
-    for i in range(n):
-        v = total * i / n
-        ang = math.radians(-90 + 360 * i / n)
-        x, y = cx + R * math.cos(ang), cy + R * math.sin(ang)
-        on = a_s <= v <= b_s
-        if on:
-            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7.5" fill="{RED}"/>')
-        else:
-            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{WHITE}" fill-opacity="0.35"/>')
-    def at(v, rr):
-        a = math.radians(-90 + 360 * v / total)
-        return cx + rr * math.cos(a), cy + rr * math.sin(a)
-    x, y = at(a_s, R + 30)
-    out.append(t(x, y + 9, "1:05", 24, "bold", anchor="start"))
-    x, y = at(b_s, R + 30)
-    out.append(t(x, y + 9, "3:10", 24, "bold", anchor="end"))
-    x, y = at(0, R - 30)
-    out.append(t(x, y + 8, "0", 22, "light", MUTED, "middle"))
-    out.append(t(cx, cy + 10, "min", 30, "light", MUTED, "middle"))
-    return "".join(out)
-
-
 def kare6():
-    """KEY OUTCOME: kapanis + indirme ikonu; panoramik cizgi ikonun tepsisinde biter."""
+    """KEY OUTCOME: kapanis + zaman cubugu (K2'deki HB cubuguyla ayni aile) + indirme ikonu.
+    Panoramik cizgi sag kenardan inip ikonun ust cubugunun tepesinde biter."""
     s = [bg()]
     front = []
     s.append(label("KEY OUTCOME"))
     tt, yl = title(["OES-ready steel", "surfaces in", "1:05 to 3:10 min."], 236, 80, 86)
     s.append(tt)
     desc = ("Full method, parameters, roughness table and order codes are in the application note.")
-    dl = wrap(desc, F_LIGHT, 29, 560)
+    dl = wrap(desc, F_LIGHT, 29, 640)
     yd = yl + 84
     s.append(text_block(dl, X, yd, 29, 39, "light", WHITE))
-    # Sure halkasi (0-4 min, 5 sn'lik noktalar)
-    s.append(f'<g id="sure-halkasi">{dial(760, 650, 125, 65, 190)}</g>')
-    # CTA: >>> dogrudan indirme ikonunu gosterir (ayni taban hizasinda, ikonun solunda)
-    yc = 912
-    xe = TRAY_L - H - 26
-    s.append(t(xe, yc, ">>>", 29, "stencil", RED, "end"))
-    s.append(t(xe - text_w(">>>", F_STENCIL, 29) - 14, yc, "Download the app note", 29, "bold", anchor="end"))
-    # Indirme ikonu: cubuk + ok (tepsi = cizginin kendisi)
-    cx = ICON_CX
+    # Zaman cubugu: 0 -> 4 min ekseni (15 sn'de bir cizgi), 1:05 -> 3:10 bandi beyazdan kirmiziya
+    ys = yd + 39 * (len(dl) - 1) + 170
+    x0, x1 = X, ICON_X - 70
+    bar, f = scale_bar(x0, x1, ys, 18, 0, 240, 65, 190, "url(#zaman-gr)", ticks=range(0, 241, 60))
+    s.append('<g id="zaman-cubugu">' + bar)
+    s.append(t(f(65), ys - 26, "1:05", 72, "stencil"))
+    s.append(t(f(190), ys - 26, "3:10", 72, "stencil", RED, "end"))
+    for v, lab in ((0, "0"), (60, "1"), (120, "2"), (180, "3"), (240, "4 min")):
+        s.append(t(f(v), ys + 18 + 48, lab, 22, "light", MUTED, "end" if v == 240 else ("start" if v == 0 else "middle")))
+    s.append("</g>")
+    # Indirme ikonu: ust cubuk, ok, simetrik tepsi; hepsi ICON_X eksenine ortali
+    cx = ICON_X
+    bt = ICON_TOP
+    tray_w, tray_t, tray_b, rr, sw = 120, bt + 64, bt + 112, 18, 11
+    l, r_ = cx - tray_w / 2, cx + tray_w / 2
     front.append(
         f'<g id="indirme-ikonu" fill="{RED}">'
-        f'<rect x="{cx - 14}" y="840" width="28" height="14" rx="5"/>'
-        f'<rect x="{cx - 12}" y="858" width="24" height="30" rx="3"/>'
-        f'<path d="M{cx - 33} 884 L{cx + 33} 884 L{cx} 928 Z" stroke="{RED}" stroke-width="6" '
-        f'stroke-linejoin="round"/></g>')
-    front.append(t(FRAME_R + H, 1004, "Application Note", 26, "bold", anchor="end"))
+        f'<rect x="{cx - 16}" y="{bt}" width="32" height="15" rx="6"/>'
+        f'<rect x="{cx - 13}" y="{bt + 20}" width="26" height="28" rx="3"/>'
+        f'<path d="M{cx - 36} {bt + 45} L{cx + 36} {bt + 45} L{cx} {bt + 93} Z" stroke="{RED}" stroke-width="6" '
+        f'stroke-linejoin="round"/>'
+        f'<path d="M{l} {tray_t} L{l} {tray_b - rr} A{rr} {rr} 0 0 0 {l + rr} {tray_b} L{r_ - rr} {tray_b} '
+        f'A{rr} {rr} 0 0 0 {r_} {tray_b - rr} L{r_} {tray_t}" fill="none" stroke="{RED}" stroke-width="{sw}" '
+        f'stroke-linecap="round" stroke-linejoin="round"/></g>')
+    front.append(t(cx, tray_b + sw / 2 + 40, "Application Note", APP_SIZE, "bold", anchor="middle"))
+    # CTA: ikonun solunda, ikonun dikey ortasinda
+    ymid = (bt + tray_b + sw / 2) / 2
+    yc = ymid + CAP * 29 / 2
+    xe = l - sw / 2 - 26
+    s.append(t(xe, yc, ">>>", 29, "stencil", RED, "end"))
+    s.append(t(xe - text_w(">>>", F_STENCIL, 29) - 14, yc, "Download the app note", 29, "bold", anchor="end"))
     s.append(logo())
     return s, front
 
@@ -491,10 +541,16 @@ def page(k, body, defs=""):
 DEFS = ('<defs>'
         '<linearGradient id="kapak-gradyan" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="{DARK}" stop-opacity="0.15"/>'
-        f'<stop offset="0.35" stop-color="{DARK}" stop-opacity="0"/>'
-        f'<stop offset="0.56" stop-color="{DARK}" stop-opacity="0.82"/>'
-        f'<stop offset="0.75" stop-color="{DARK}" stop-opacity="0.96"/>'
+        f'<stop offset="0.2" stop-color="{DARK}" stop-opacity="0.3"/>'
+        f'<stop offset="0.5" stop-color="{DARK}" stop-opacity="0.8"/>'
+        f'<stop offset="0.8" stop-color="{DARK}" stop-opacity="0.95"/>'
         f'<stop offset="1" stop-color="{DARK}" stop-opacity="1"/></linearGradient>'
+        '<linearGradient id="kapak-gradyan-sol" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="{DARK}" stop-opacity="0.55"/>'
+        f'<stop offset="0.6" stop-color="{DARK}" stop-opacity="0.2"/>'
+        f'<stop offset="1" stop-color="{DARK}" stop-opacity="0"/></linearGradient>'
+        '<linearGradient id="zaman-gr" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="{WHITE}"/><stop offset="1" stop-color="{RED}"/></linearGradient>'
         '<linearGradient id="sertlik-gr" x1="0" y1="0" x2="1" y2="0">'
         f'<stop offset="0" stop-color="{GRAY}"/><stop offset="1" stop-color="{RED}"/></linearGradient>'
         '<linearGradient id="freze-sol-gr" x1="0" y1="0" x2="1" y2="0">'
@@ -504,7 +560,6 @@ DEFS = ('<defs>'
 
 
 def main():
-    check_pano()
     rel = lambda f: Path("../../../musteriler/metkon/varliklar/fonts") / f
     head = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -526,6 +581,7 @@ text {{ font-kerning: normal; }}
 <body>
 """
     built = [fn() for fn in KARELER]
+    check_pano()
     # 1) 6 sayfalik dosya: her kare ayri sayfa, cizgi kare sinirlarinda bolunmus
     pages = []
     for k, (body, front) in enumerate(built, start=1):
@@ -540,7 +596,7 @@ text {{ font-kerning: normal; }}
         groups.append(f'<g id="kare-{k}" {tr}>' + "".join(body) + "</g>")
         if front:
             fronts.append(f'<g id="kare-{k}-on" {tr}>' + "".join(front) + "</g>")
-    d = _d(pano_global()) + tray_tail(1080 * (N - 1))
+    d = _d(pano_global())
     W = 1080 * N
     pano = (head.replace("PAGEW PAGEH", f"{W * 4 // 3}px 1440px")
             + f"<!-- Tek parca {W} x 1080 pt panoramik tuval. Birimler pt. Uretim: uret.sh -->\n"

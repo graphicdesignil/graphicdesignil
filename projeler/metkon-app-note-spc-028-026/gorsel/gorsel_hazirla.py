@@ -18,6 +18,7 @@ SRC = HERE.parent / "kaynak"
 # Kapak kirpimi (kaynak px). Yukseklik tam (2377); x ofseti operatorun yuzu ile
 # makinenin ekrani ayni karede kalacak sekilde secildi.
 KAPAK_X0 = 300
+MANDAL = (28, 72, 128, 205)  # y0, y1, x0, x1 (makine dekupesi)
 
 
 def kapak():
@@ -45,7 +46,19 @@ def makine():
     bg = np.isin(lab, list(border))
     fg = ndi.binary_fill_holes(~bg)
     fg = ndi.binary_opening(fg, iterations=1)
+    # Sol ustteki kucuk mandal parcasi (kaynak x 128-205, y 28-72): dusuk cozunurluklu, tirtikli
+    # kenar. Maske butun goruntude yumusatilip yeniden esiklenir, 1 px icerden kirpilir (koyu sacak)
+    # ve yalnizca bu bolgede, yumusak gecisli bir pencereyle uygulanir (dikis olusmaz).
     alpha = ndi.gaussian_filter(fg.astype(np.float32), 0.8)
+    smooth = ndi.binary_erosion(ndi.gaussian_filter(fg.astype(np.float32), 1.8) > 0.55, iterations=1)
+    smooth = ndi.gaussian_filter(smooth.astype(np.float32), 1.2)
+    y0, y1, x0, x1 = MANDAL
+    win = np.zeros_like(alpha)
+    win[y0:y1, x0:x1] = 1
+    win = ndi.gaussian_filter(win, 4)
+    # pencere yalnizca ust kenar bolgesinde etkili: govdenin ust kenari (y > 62) korunur
+    win[66:] = 0
+    alpha = alpha * (1 - win) + smooth * win
     # kenarda gecis: cok koyu pikseller (golge) yumusakca saydamlasir
     alpha *= np.clip((lum - 4) / 14, 0, 1) * 0.6 + 0.4 * (lum > 4)
     out = np.dstack([a, np.clip(alpha * 255, 0, 255)]).astype(np.uint8)
