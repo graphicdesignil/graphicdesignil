@@ -23,3 +23,7 @@
 ## Açık konular
 - Mic 32 New Stencil Bold, Rounded Regular ve Medium dosyaları eksik.
 - Kapak için stock görsel (Magnific) gerekiyor.
+
+## Karar (2026-12-11)
+- Kapakta **Varyant A (numune süsü)** seçildi. Kullanıcı: "kesinlikle A ile devam et". B seti teslimden çıkarıldı.
+- Numune yüzeyindeki çizikler nedeniyle kullanıcı kapak görselini yeniden üretecek. Yeni görsel gelince yalnızca kapak-gorsel değişecek.
