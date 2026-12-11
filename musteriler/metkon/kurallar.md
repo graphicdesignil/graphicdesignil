@@ -139,6 +139,7 @@ Metalografik bir görüntü özel güne uyarlanır (ör. dendrit yapısından y�
 ## Geçmiş geri bildirimler
 | Tarih | İş | Müşterinin söylediği | Çıkarılan kural |
 |---|---|---|---|
+| 2026-12-11 | Yeni yıl 2027 carousel, revizyon 1 | "Kapak tasarımı için daha yaratıcı bir uygulama yapmalısın." | Kapak ve özel gün karelerinde düz tipografi ve desen yetmez. Metalografiyle konuyu birleştiren yaratıcı bir görsel fikir aranır (ör. yılbaşı postundaki dendrit ağaç). |
 | 2026-12-11 | #metkondictionary "Grain Size" | "Bu şablon standart, genelde bu şekilde kullanıyorum." | #metkondictionary yerleşimi sabit şablondur (yukarıda). |
 
 ## Referans işler
