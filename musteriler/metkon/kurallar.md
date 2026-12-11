@@ -9,34 +9,68 @@
 - **Kanallar:** Sosyal medya feed'i (LinkedIn / Instagram), 1:1 kare.
 - **İletişim kişisi ve onay süreci:** _(henüz bilinmiyor, sorulacak)_
 
-## Marka kimliği
-_(Kaynak: kullanıcının gönderdiği 8 örnek iş, 2026-12-11. Dosyalar: `referanslar/`)_
+## Hazır varlıklar
+- `varliklar/metkon-logo-renkli.svg|.pdf|.png`: Açık zemin için. Çalışma dosyasından vektör olarak çıkarıldı.
+- `varliklar/metkon-logo-beyaz.svg|.pdf|.png`: Koyu ya da fotoğraflı zemin için.
+- `varliklar/fonts/`: Mic 32 New Rounded (Light, Light It, Italic, Bold, Bold It). **Git'e gönderilmez** (ticari lisans, depo açık). Her yeni oturumda kullanıcıdan yeniden istenir.
+  - **Eksik fontlar:** Mic 32 New Rounded **Regular** ve **Medium**, **Mic 32 New Stencil Bold**.
+- Kaynak çalışma dosyası: `metkon ekim.ai` (Illustrator 30.8, 8 artboard, her biri 1080 × 1080 pt). Boyutu büyük olduğu için depoda yok.
 
-- **Logo:** Noktalı küre sembolü + "metkon" yazısı + "Technology behind Specimen" sloganı. **Her zaman sol altta**, sol kenardan yaklaşık %9,5 (≈190 px / 2000), alttan yaklaşık %4 boşlukla. Yaklaşık 650 px genişlik (2000 px tuvalde).
-  - Koyu/fotoğraflı zeminde **beyaz** versiyon.
-  - Beyaz/açık zeminde **renkli** versiyon (kırmızı + koyu gri küre, kırmızı yazı, gri slogan).
-  - Logo dosyaları henüz `varliklar/` altında yok, kullanıcıdan istenecek.
-- **Renkler (görsellerden ölçülen yaklaşık değerler, resmî kodlar teyit edilecek):**
-  - Metkon kırmızısı ≈ `#E30613` / `#EE1C25` (ana vurgu)
-  - Siyah `#000000` ve koyu antrasit ≈ `#3A3D48` (tablo hücreleri)
-  - Beyaz `#FFFFFF`, açık gri ≈ `#D9D9D9` (tablo), çok açık gri ≈ `#ECEDEF` (arka plan küre deseni)
-  - Grafiklerde yardımcı renk: bej ≈ `#DCD3C7`, hardal sarısı ≈ `#E8C36E`
-- **Yazı tipleri:**
-  - Başlık: **stencil (şablon kesikli) geometrik font**, kalın. Başlıklarda ve 01/02/03 numaralarında kullanılıyor.
-  - Gövde, etiketler: yuvarlak hatlı, teknik görünümlü geometrik sans (Saira / Exo ailesine benzer). Ürün adları aynı fontun kalın, BÜYÜK HARF hâli.
-  - _Font adları teyit edilecek. Kullanıcıdan font dosyaları istenecek._
-- **Format:** 2000 × 2000 px (1:1).
+## Marka kimliği
+_(Kaynak: kullanıcının örnek işleri ve `metkon ekim.ai` çalışma dosyası, 2026-12-11. Değerler dosyadan okundu.)_
+
+### Renkler (kesin)
+| Renk | HEX | Kullanım |
+|---|---|---|
+| Tasarım kırmızısı | `#F20000` | Başlıklar, çerçeve çizgileri, kırmızı bloklar, oklar, etiketler |
+| Logo kırmızısı | `#EC1C24` | **Yalnızca logoda.** Grafikteki "final" değeri gibi küçük vurgularda da geçiyor. |
+| Antrasit | `#3A3D49` | Tablo hücreleri, logodaki gri noktalar ve slogan |
+| Siyah | `#000000` / `#1D1D1B` | Açık zeminde metin |
+| Beyaz | `#FFFFFF` | Koyu zeminde metin |
+| Açık gri | `#DADADA` | Tablonun veri sütunu |
+| Bej / hardal | `#DAD4C7` / `#E9C46B` | Yalnızca grafik çubuklarında |
+
+### Yazı tipleri (kesin)
+- **Başlık:** **Mic 32 New Stencil Bold.** Başlıklarda, kapak başlığında, 01/02/03 numaralarında ve "SCAN HERE" yazısında kullanılır.
+- **Gövde:** **Mic 32 New Rounded.** Metinde Medium, alt başlıkta Bold, tablo metninde Light, grafik açıklamalarında Light Italic kullanılır.
+- Hiçbir yerde başka font kullanılmaz. Çalışma dosyasında bir notta Myriad Pro kalmış, bu bir hata. Yerine Mic 32 kullanılır.
+
+### Punto ölçeği
+1080 pt artboard ölçüsüdür. Parantez içi değerler 2000 px teslim boyutunun karşılığıdır (× 1,852).
+| Öğe | Font | Punto |
+|---|---|---|
+| Sözlük terimi (GRAIN SIZE) | Stencil Bold | 110 pt (≈204 px) |
+| Ana başlık | Stencil Bold | 67 pt (≈124 px) |
+| Kapak / fotoğraflı kare başlığı | Stencil Bold | 55 pt (≈102 px) |
+| #metkondictionary etiketi | Rounded Medium, beyaz | 43 pt (≈80 px) |
+| Adım numarası (01–03) | Stencil Bold | 38 pt |
+| Kart / adım alt başlığı | Rounded Bold | 34–35 pt |
+| Gövde metni, ürün hapı | Rounded Medium / Regular | 29 pt (≈54 px) |
+| Tablo metni, grafik açıklaması | Rounded Light / Bold, Light Italic | 26 pt (≈48 px) |
+| Ok altı kısa not | Rounded Medium | 21 pt |
+
+### Izgara ve ölçüler (1080 pt artboard)
+- **Kırmızı çerçeve:** 8 pt kalınlığında `#F20000` çizgi. Standart kutu x 64 → 991, y 107 → 927. Sol kenar boşluğu 64 pt (%5,9).
+- **Kırmızı dikey blok (kapaklarda):** Sol kenara yapışık, yaklaşık 40 × 130 pt, y 94 → 223. Başlıkla aynı hizada durur.
+- **#metkondictionary etiketi:** x 64 → 458, y 0 → 79. Üst kenara yapışıktır.
+- **Logo:** x ≈118 → 456, y ≈963 → 1037 (yaklaşık 340 pt genişlik). Her zaman sol altta.
+- **Format:** 1080 × 1080 pt'de tasarlanıp 2000 × 2000 px'e çıkarılır.
+
+### Logo
+Noktalı küre sembolü + "metkon" + "Technology behind Specimen" sloganı. Koyu zeminde beyaz versiyon, açık zeminde renkli versiyon (kırmızı ve antrasit küre, kırmızı yazı, antrasit slogan) kullanılır.
 
 ## Tasarım sistemi (imza öğeler)
-1. **Kırmızı çerçeve çizgisi:** İnce (≈8 px) kırmızı çizgi, içeriği L veya köşe biçiminde sarar. Bir ucu tuval kenarına kadar uzanır (taşar). En sık kullanılan biçim: sağda dikey çizgi + logonun hemen üstünde yatay çizgi.
-2. **Kırmızı dikey blok:** Başlığın solunda, tuval kenarından başlayan kalın kırmızı dikdörtgen (kapak karelerinde).
-3. **Yarı saydam beyaz nokta deseni:** Logodaki küreden türeyen, sağ tarafta yarım küre/ok biçiminde, büyüklüğü değişen nokta kümesi. Fotoğraflı karelerde kullanılır.
-4. **Açık gri küre deseni:** Beyaz zeminli karelerde sağ üstten taşan, çok açık gri büyük nokta küresi (filigran gibi).
-5. **Numaralı kırmızı daireler (01, 02, 03):** Stencil fontlu. Koyu zeminde beyaz daire + kırmızı rakam, açık zeminde kırmızı daire + beyaz rakam. Adımlar dikey kırmızı çizgiyle birbirine bağlanır.
-6. **Siyah hap (pill) etiket:** Ürün model adları için. Beyaz, büyük harf, kalın yazı.
-7. **Yarı saydam kırmızı yuvarlak köşeli kartlar:** Koyu fotoğraf üzerinde, beyaz metinli.
-8. **"SCAN HERE >>>" QR rozeti:** Kırmızı kutu + beyaz QR, sağ altta. Yalnızca serinin **son karesinde** (CTA).
-9. **Tablo düzeni:** Kırmızı (ürün adı) | antrasit (özellik) | açık gri (süre/veri) üç sütun.
+1. **Kırmızı çerçeve çizgisi:** İçeriği L ya da köşe biçiminde sarar, bir ucu tuval kenarından taşar.
+2. **⚠️ Carousel'ler kesintisiz (panoramik) tasarlanır:** Kırmızı çizgi bir kareden diğerine kesilmeden devam eder. Ör. ince kesit serisinde 1. karedeki yatay çizgi 2. kareye geçer, oradan dikey olarak inip 3. kareye uzanır. Kaydırınca tek parça bir görsel gibi görünür. Artboard'lar yan yana dizilip tek tasarım gibi çalışılır.
+3. **Kırmızı dikey blok:** Kapak karelerinde başlığın solunda durur.
+4. **Yarı saydam beyaz nokta deseni:** Logodaki küreden türer. Fotoğraflı karelerde sağ tarafta yer alır.
+5. **Açık gri küre deseni:** Beyaz zeminli karelerde sağ üstten taşan filigran.
+6. **Numaralı daireler (01–03):** Stencil font. Koyu zeminde beyaz daire ve kırmızı rakam, açık zeminde kırmızı daire ve beyaz rakam. Adımlar dikey kırmızı çizgiyle birbirine bağlanır.
+7. **Siyah hap (pill) etiket:** Ürün model adı için. Beyaz, büyük harf.
+8. **Yarı saydam kırmızı, yuvarlak köşeli kartlar:** Koyu fotoğraf üzerinde.
+9. **"SCAN HERE >>>" QR rozeti:** Sağ altta, yalnızca serinin son karesinde.
+10. **Tablo:** Kırmızı (ürün) | antrasit (özellik) | açık gri (süre/veri), üç sütun.
+11. **Ölçeksiz grafiklerde** "Illustration not to scale" notu küçük puntoyla eklenir.
 
 ## Fotoğraf dili
 - Makro kaya/mineral dokuları, çoğu zaman siyah-beyaza yakın, düşük doygunluk. Metnin okunması için koyu ya da açık gradyan uygulanır.
@@ -62,7 +96,8 @@ Terim sözlüğü serisi. Tek kare, beyaz zemin. Yerleşim her seferinde aynıd�
 - **Çerçeve:** Sağda dikey kırmızı çizgi (sağ üstten), logonun üstünde yatay kırmızı çizgi; sağ alt köşede birleşir.
 - **Arka plan:** Sağdan taşan açık gri küre deseni.
 - **Logo:** Sol alt, renkli versiyon.
-- Referans dosya: `referanslar/metkon-dictionary-grain-size.jpg` _(dosya kullanıcıdan tekrar istenecek)_
+- Referans dosyalar: `referanslar/metkon-dictionary-grain-size-ai.png` (çalışma dosyasından alındı).
+- ❓ Çalışma dosyasında daireler **çokgen tane sınırı çizimi** olarak yapılmış. Kullanıcının gönderdiği son hâlde ise **nokta dokusu** kullanılmış. Hangisinin güncel olduğu kullanıcıya sorulacak.
 
 ### Carousel (kaydırmalı) seriler
 Örnekler 2–3 karelik kampanyalar hâlinde:
@@ -93,4 +128,4 @@ Terim sözlüğü serisi. Tek kare, beyaz zemin. Yerleşim her seferinde aynıd�
 | `referanslar/metkon-otomasyon-2-karsilastirma-tablosu.jpg` | Otomasyon seviyeleri | 2/2 | 3 satırlık ürün / özellik / süre tablosu |
 | `referanslar/metkon-havacilik-1-uygulama-kartlari.jpg` | Havacılık | 1/2 | 3 kırmızı kart (01–03), türbin fotoğrafı |
 | `referanslar/metkon-havacilik-2-destek-qr.jpg` | Havacılık | 2/2 | Laboratuvar ve servis desteği kartları + QR |
-| `referanslar/metkon-dictionary-grain-size.jpg` _(bekleniyor)_ | #metkondictionary | tek | Standart sözlük şablonu |
+| `referanslar/metkon-dictionary-grain-size-ai.png` | #metkondictionary | tek | Standart sözlük şablonu |

@@ -1,1 +1,5 @@
 node_modules/
+
+# Lisanslı ticari fontlar: açık (public) depoya gönderilmez
+musteriler/*/varliklar/fonts/*.ttf
+musteriler/*/varliklar/fonts/*.otf
