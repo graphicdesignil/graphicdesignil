@@ -16,6 +16,14 @@
   - **Eksik fontlar:** Mic 32 New Rounded **Regular** ve **Medium**, **Mic 32 New Stencil Bold**.
 - Kaynak çalışma dosyası: `metkon ekim.ai` (Illustrator 30.8, 8 artboard, her biri 1080 × 1080 pt). Boyutu büyük olduğu için depoda yok.
 
+## Üretim kuralları
+_(Kaynak: kullanıcı, 2026-12-11)_
+- **Kaynak içerik:** Müşteri, işlerin bilgilerini yapay zekâyla hazırladığı PDF'ler olarak gönderir. Bu PDF'ler tasarım değil, yalnızca bilgi kaynağıdır. Bilgiler alınır ve kullanıcının referans işlerindeki tasarım diliyle yeniden tasarlanır.
+- **Format:** Bütün işler **kare** hazırlanır (1080 × 1080 pt artboard, 2000 × 2000 px teslim).
+- **Renk çeşitliliği:** Tasarımlar farklı zemin renkleriyle üretilir: koyu (siyah), açık (beyaz / açık gri), **lacivert**, **koyu turkuaz**, **kırmızı**. Kırmızı çerçeve, Stencil başlık ve logo her renkte sabit kalır.
+- **Teslim dosyası:** Kullanıcının düzenleyebileceği **.ai ve .pdf**. Metinler yazı olarak (outline edilmeden), vektörler vektör olarak kalır. Fontlar gömülür.
+- **Fontlar:** Yalnızca Mic 32 New Stencil ve Mic 32 New Rounded ailesi kullanılır. Başka font kullanılmaz.
+
 ## Marka kimliği
 _(Kaynak: kullanıcının örnek işleri ve `metkon ekim.ai` çalışma dosyası, 2026-12-11. Değerler dosyadan okundu.)_
 
@@ -29,6 +37,9 @@ _(Kaynak: kullanıcının örnek işleri ve `metkon ekim.ai` çalışma dosyası
 | Beyaz | `#FFFFFF` | Koyu zeminde metin |
 | Açık gri | `#DADADA` | Tablonun veri sütunu |
 | Bej / hardal | `#DAD4C7` / `#E9C46B` | Yalnızca grafik çubuklarında |
+| Koyu turkuaz | ≈ `#0E5A5A` – `#1F7A78` | Zemin seçeneği. Fotoğraf turkuaz tonla renklendirilir (duotone). (Sertlik tablosu duyurusu) |
+| Açık gri zemin | ≈ `#B4B4B4` | Ürün karelerinde düz zemin, üzerinde koyu gri küre deseni |
+| Lacivert | _(henüz örnek yok, ilk işte belirlenip buraya yazılacak)_ | Zemin seçeneği |
 
 ### Yazı tipleri (kesin)
 - **Başlık:** **Mic 32 New Stencil Bold.** Başlıklarda, kapak başlığında, 01/02/03 numaralarında ve "SCAN HERE" yazısında kullanılır.
@@ -76,6 +87,7 @@ Noktalı küre sembolü + "metkon" + "Technology behind Specimen" sloganı. Koyu
 - Makro kaya/mineral dokuları, çoğu zaman siyah-beyaza yakın, düşük doygunluk. Metnin okunması için koyu ya da açık gradyan uygulanır.
 - Havacılık işlerinde koyu, sıcak tonlu türbin/motor görselleri.
 - Ürün fotoğrafı (ör. VELOX 102-JR) gri, bulanık laboratuvar zemininde, çerçevenin içine yerleştirilmiş.
+- Dekupe ürün fotoğrafı çoğu zaman kırmızı çerçeveyi kırar, çerçevenin önüne taşar. Bu derinlik hissi veren bir imza öğe.
 
 ## Dil ve ton
 - **Dil:** İngilizce.
@@ -98,6 +110,15 @@ Terim sözlüğü serisi. Tek kare, beyaz zemin. Yerleşim her seferinde aynıd�
 - **Logo:** Sol alt, renkli versiyon.
 - Referans dosyalar: `referanslar/metkon-dictionary-grain-size-ai.png` (çalışma dosyasından alındı).
 - ❓ Çalışma dosyasında daireler **çokgen tane sınırı çizimi** olarak yapılmış. Kullanıcının gönderdiği son hâlde ise **nokta dokusu** kullanılmış. Hangisinin güncel olduğu kullanıcıya sorulacak.
+
+### Tek kare ürün tanıtımı
+Açık gri düz zemin ve hafif küre deseni. Sol üstte kırmızı blok ile soru-cevap başlığı ("Hardened Steel? Challenge Accepted."). Altında ürün adı **siyah, Stencil, büyük**. Arka planı temizlenmiş ürün fotoğrafı sağda durur ve çerçeveden taşar.
+
+### Duyuru karesi
+Ürün renkli zemin fotoğrafı üzerinde dekupe edilmiş hâlde durur ve çerçeveden taşar. Kırmızı Stencil başlık, beyaz alt başlık (Rounded Medium) ve 3 maddelik liste (Rounded Light) kullanılır. Örnek: "New Hardness Conversion Table is Live!" (DUROLINE-M, koyu turkuaz).
+
+### Özel gün kareleri
+Metalografik bir görüntü özel güne uyarlanır (ör. dendrit yapısından yılbaşı ağacı). Sol üstte büyük kırmızı kutu içinde beyaz Stencil mesaj yer alır. Kırmızı çerçeve ve renkli logo standart kalır.
 
 ### Carousel (kaydırmalı) seriler
 Örnekler 2–3 karelik kampanyalar hâlinde:
@@ -129,3 +150,6 @@ Terim sözlüğü serisi. Tek kare, beyaz zemin. Yerleşim her seferinde aynıd�
 | `referanslar/metkon-havacilik-1-uygulama-kartlari.jpg` | Havacılık | 1/2 | 3 kırmızı kart (01–03), türbin fotoğrafı |
 | `referanslar/metkon-havacilik-2-destek-qr.jpg` | Havacılık | 2/2 | Laboratuvar ve servis desteği kartları + QR |
 | `referanslar/metkon-dictionary-grain-size-ai.png` | #metkondictionary | tek | Standart sözlük şablonu |
+| `referanslar/metkon-urun-servocut-602-ax-r-acik-gri.jpg` | Ürün | tek | Açık gri zemin, dekupe ürün, siyah Stencil ürün adı |
+| `referanslar/metkon-ozel-gun-yilbasi-dendrit-agac.jpg` | Özel gün | tek | Dendrit ağaç fotoğrafı, kırmızı kutuda mesaj |
+| `referanslar/metkon-duyuru-sertlik-tablosu-koyu-turkuaz.jpg` | Duyuru | tek | Koyu turkuaz duotone zemin, ürün + ekran, maddeli liste |
