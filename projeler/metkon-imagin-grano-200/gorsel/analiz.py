@@ -139,19 +139,72 @@ def main():
     mk = mk.astype(np.int32)
     elev = cv2.cvtColor(g, cv2.COLOR_GRAY2BGR)
     elev[skb == 1] = 0
-    mk0 = mk.copy()
-    cv2.watershed(elev, mk)
-    # serit/kirintilari (cok kucuk ya da cok ince bolgeler) at: isaretcisini sil, watershed'i yinele
-    lab0 = np.where(mk > 0, mk, 0)
-    ar = np.bincount(lab0.ravel(), minlength=n).astype(float)
-    per = np.bincount(lab0[:, :-1][mk[:, :-1] != mk[:, 1:]].ravel(), minlength=n) + \
-        np.bincount(lab0[:-1, :][mk[:-1, :] != mk[1:, :]].ravel(), minlength=n)
-    comp = 4 * np.pi * ar / np.maximum(per.astype(float), 1) ** 2
-    bad = (ar < 900) | ((ar < 6000) & (comp < 0.22))
-    bad[0] = False
-    print("atilan serit/kirinti:", int(bad[1:].sum()))
-    mk = np.where(bad[mk0], 0, mk0).astype(np.int32)
-    cv2.watershed(elev, mk)
+    mk0 = mk.copy()                          # isaretciler; birlestirme = ayni etikete esleme
+    gi = g.astype(np.int16)
+    # yerel arka plan (31 px medyan) ile 2 px icindeki en koyu deger arasindaki fark = sinirin gercek kontrasti
+    kontrast = cv2.medianBlur(g, 31).astype(np.int16) - cv2.erode(g, np.ones((5, 5), np.uint8)).astype(np.int16)
+
+    def ws(markers):
+        m = markers.copy()
+        cv2.watershed(elev, m)
+        return m
+
+    def serit_filtresi(markers):
+        """Cok kucuk ya da cok ince bolgelerin isaretcisini sil (komsusuna katilir)."""
+        m = ws(markers)
+        lab0 = np.where(m > 0, m, 0)
+        ar = np.bincount(lab0.ravel(), minlength=n).astype(float)
+        per = np.bincount(lab0[:, :-1][m[:, :-1] != m[:, 1:]].ravel(), minlength=n) + \
+            np.bincount(lab0[:-1, :][m[:-1, :] != m[1:, :]].ravel(), minlength=n)
+        comp = 4 * np.pi * ar / np.maximum(per.astype(float), 1) ** 2
+        present = ar > 0
+        bad = present & ((ar < 900) | ((ar < 6000) & (comp < 0.22)))
+        bad[0] = False
+        return np.where(bad[markers], 0, markers).astype(np.int32), int(bad.sum())
+
+    def sahte_sinirlar(markers, esik=12, minlen=25):
+        """Her sinir parcasini (iki tane arasi) dogrula; altinda gercek koyu cizgi yoksa iki taneyi birlestir."""
+        m = ws(markers)
+        H_, W_ = m.shape
+        P = np.pad(m, 1, constant_values=-1)
+        neigh = [P[1 + dy:1 + dy + H_, 1 + dx:1 + dx + W_] for dy, dx in NB8]
+        big = 1 << 30
+        lo = np.min([np.where(q > 0, q, big) for q in neigh], axis=0)
+        hi = np.max([np.where(q > 0, q, -1) for q in neigh], axis=0)
+        sel = (m == -1) & (lo < big) & (hi > 0) & (lo != hi)
+        sel[0, :] = sel[-1, :] = sel[:, 0] = sel[:, -1] = False
+        a_, b_ = lo[sel].astype(np.int64), hi[sel].astype(np.int64)
+        c_ = kontrast[sel]
+        key = a_ * (n + 1) + b_
+        order = np.argsort(key)
+        key, c_ = key[order], c_[order]
+        uk, idx, cnt = np.unique(key, return_index=True, return_counts=True)
+        parent = np.arange(n)
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+        merged = 0
+        for k_, i0, cn in zip(uk, idx, cnt):
+            if cn <= minlen:
+                continue
+            if np.median(c_[i0:i0 + cn]) < esik:
+                ra, rb = find(int(k_ // (n + 1))), find(int(k_ % (n + 1)))
+                if ra != rb:
+                    parent[max(ra, rb)] = min(ra, rb)
+                    merged += 1
+        root = np.array([find(i) for i in range(n)])
+        root[0] = 0
+        return root[markers].astype(np.int32), merged
+
+    mk, nbad = serit_filtresi(mk0)
+    mk, nsahte = sahte_sinirlar(mk)
+    mk, nbad2 = serit_filtresi(mk)
+    mk, nsahte2 = sahte_sinirlar(mk)
+    print(f"atilan serit/kirinti: {nbad}+{nbad2}, kontrastsiz (sahte) sinir birlestirildi: {nsahte}+{nsahte2}")
+    mk = ws(mk)
     lab = np.where(mk > 0, mk, 0).astype(np.int32)
     areas = np.bincount(lab.ravel(), minlength=n)
     from scipy.ndimage import find_objects

@@ -166,6 +166,7 @@ def kare1():
     s.append("".join(tx))
     top, bot = y0 - hs * CAP - 4, y0 + 2 * lh + 4
     s.append(f'<rect class="kirmizi-blok" x="0" y="{top:.2f}" width="40" height="{bot - top:.2f}" fill="{RED}"/>')
+    s.append(t(520, 1010, "Illustrative image.", 19, "light", WHITE, extra=' fill-opacity="0.7"'))
     sub = wrap_dengeli("Automatic grain size measurement", F_BOLD, 36, 300)
     s.append(text_block(sub, TX, bot + 70, 36, 44, "bold", WHITE))
     s.append(logo())
@@ -242,8 +243,52 @@ def kare2():
     return s
 
 
+def split_detect(v, lw):
+    """Gorunumu capraz bol: sol-ust ham fotograf, sag-alt karartilmis + kirmizi sinirlar, arada beyaz cizgi."""
+    x0, y0, x1, y1 = v.dx, v.dy, v.dx + v.dw, v.dy + v.dh
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    ang = math.radians(-50)
+    ux, uy = math.cos(ang), math.sin(ang)
+    big = 3000
+    nx, ny = -uy, ux
+    if nx + ny < 0:
+        nx, ny = -nx, -ny
+    cid = uid("yari")
+    p = [(cx + ux * big, cy + uy * big), (cx - ux * big, cy - uy * big),
+         (cx - ux * big + nx * big, cy - uy * big + ny * big), (cx + ux * big + nx * big, cy + uy * big + ny * big)]
+    return (f'<clipPath id="{cid}"><path d="M' + " L".join(f"{a:.1f} {b:.1f}" for a, b in p) + 'Z"/></clipPath>'
+            f'<g clip-path="url(#{cid})">{dim(v, 0.78)}{v.boundaries(RED, lw)}</g>'
+            f'<path d="M{cx - ux * big:.1f} {cy - uy * big:.1f} L{cx + ux * big:.1f} {cy + uy * big:.1f}" '
+            f'stroke="{WHITE}" stroke-width="2.5"/>')
+
+
+def abrams(v, dimop, dot=6, sw=2.5, margin=30):
+    """Abrams uc daire (cevreler 3:2:1) + OpenCV ile bulunan daire-sinir kesisimleri. Rakam yok."""
+    out = [dim(v, dimop), v.boundaries(WHITE, 1.0, 0.35)]
+    ccx, ccy = v.sx + v.sw / 2, v.sy + v.sh / 2
+    R = v.sh / 2 - margin / v.k
+    hits_all = []
+    X, Y = v.P(ccx, ccy)
+    for f in (1, 2 / 3, 1 / 3):
+        rr = R * f
+        out.append(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="{rr * v.k:.1f}" fill="none" stroke="{WHITE}" '
+                   f'stroke-width="{sw}"/>')
+        hits_all += circle_hits(ccx, ccy, rr)
+    for hx, hy in hits_all:
+        out.append(f'<circle cx="%.1f" cy="%.1f" r="{dot}" fill="{RED}" stroke="{WHITE}" stroke-width="1.4"/>'
+                   % v.P(hx, hy))
+    return "".join(out), len(hits_all)
+
+
 # --- K3 HOW IT WORKS ---------------------------------------------------------------------------
-TONES = [(RED, 0.9), (RED, 0.5), (WHITE, 0.28), (NAVY, 0.0)]   # kucukten buyuge 4 alan sinifi
+def _mix(a, b, t_):
+    ca = [int(a[i:i + 2], 16) for i in (1, 3, 5)]
+    cb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * t_):02X}" for x, y in zip(ca, cb))
+
+
+# tek tonlu sirali rampa, kucukten buyuge: kirmizi -> lacivert (en buyuk taneler koyu ve sakin)
+RAMP = [_mix(RED, NAVY, t_) for t_ in (0.0, 0.38, 0.62, 0.8)]
 
 
 def area_fill(v):
@@ -252,9 +297,7 @@ def area_fill(v):
     out = []
     for g in v.grains(20):
         b = int(np.searchsorted(qs, g["area"]))
-        c, a = TONES[b]
-        if a:
-            out.append(f'<path d="{v.poly_d(g)}" fill="{c}" fill-opacity="{a}"/>')
+        out.append(f'<path d="{v.poly_d(g)}" fill="{RAMP[b]}" fill-opacity="0.92"/>')
     return "".join(out)
 
 
@@ -289,10 +332,12 @@ def kare3():
         v = View(f"k3-panel-{i + 1}", src, (px, ry, pw))
         cid, cdef = v.rect_clip(10)
         s.append(cdef + f'<g clip-path="url(#{cid})">' + v.image())
-        if i == 1:
-            s.append(dim(v, 0.72) + v.boundaries(RED, 2.4))
-        elif i == 2:
-            s.append(dim(v, 0.72) + area_fill(v) + v.boundaries(WHITE, 1.6))
+        if i == 0:      # tespit: capraz bolunmus, sol ust ham / sag alt kirmizi sinirlar (kapaktaki gibi)
+            s.append(split_detect(v, 2.0))
+        elif i == 1:    # olcum: taneler alanina gore rampa ile
+            s.append(dim(v, 0.72) + area_fill(v) + v.boundaries(WHITE, 1.4))
+        else:           # standardin yontemi: kucuk Abrams uc daire + kesisim noktalari
+            s.append(abrams(v, 0.55, dot=4.5, sw=2, margin=14)[0])
         s.append("</g>")
         if i < 2:   # paneller arasi kucuk kirmizi ok (asagi)
             ax, ay = px + pw / 2, ry + rh + gap / 2
@@ -326,11 +371,13 @@ def circle_hits(cx, cy, r):
                 j += 1
             tm = th[(i + j - 1) // 2] if j - i < n else 0
             p = (cx + r * math.cos(tm), cy + r * math.sin(tm))
-            if not hits or math.dist(p, hits[-1]) > 22:       # ayni sinirin cift kesisimi tek sayilir
+            if not hits or math.dist(p, hits[-1]) > 30:       # ayni sinirin cift kesisimi tek sayilir
                 hits.append(p)
             i = j
         else:
             i += 1
+    if len(hits) > 1 and math.dist(hits[0], hits[-1]) <= 30:   # cember basi/sonu ayni nokta
+        hits.pop()
     return hits
 
 
@@ -356,20 +403,9 @@ def kare4():
         cid, cdef = v.rect_clip(12)
         s.append(cdef + f'<g clip-path="url(#{cid})">' + v.image())
         if i == 0:
-            s.append(dim(v, 0.55) + v.boundaries(WHITE, 1.0, 0.35))
-            ccx, ccy = v.sx + v.sw / 2, v.sy + v.sh / 2
-            R = v.sh / 2 - 30
-            hits_all = []
-            for f in (1, 2 / 3, 1 / 3):            # Abrams: cevreler 3 : 2 : 1
-                rr = R * f
-                X, Y = v.P(ccx, ccy)
-                s.append(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="{rr * v.k:.1f}" fill="none" stroke="{WHITE}" '
-                         f'stroke-width="2.5"/>')
-                hits_all += circle_hits(ccx, ccy, rr)
-            for hx, hy in hits_all:
-                X, Y = v.P(hx, hy)
-                s.append(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="6" fill="{RED}" stroke="{WHITE}" stroke-width="1.6"/>')
-            print(f"K4: Abrams 3 daire, kesisim noktasi {len(hits_all)} (OpenCV, gorselde rakam yok)")
+            svg_, nh = abrams(v, 0.55)
+            s.append(svg_)
+            print(f"K4: Abrams 3 daire, kesisim noktasi {nh} (OpenCV, gorselde rakam yok)")
         else:
             s.append(dim(v, 0.72) + area_fill(v) + v.boundaries(WHITE, 1.4))
         s.append("</g>")
