@@ -152,32 +152,61 @@ def grain_paths(x0, y0, x1, y1, seed=2027):
 
 
 # --- Panoramik cizgi ------------------------------------------------------------
-# Global yol (4320 x 1080): K1 -> K2 -> K3 kirmizi, K4'te beyaza doner ve cerceveyi kapatir.
+# Global yol (4320 x 1080): K1 -> K2 -> K3 kirmizi. Renk, K3'un son kosesinde (dikeyden
+# yataya donus, x=991 y=107) beyaza doner: kirmizi dikey kosenin dis kenarinda (y=103) biter,
+# beyaz yatay kosenin dis kenarindan (x=995) baslar. Beyaz cizgi K4'te cerceveyi kapatir.
+H = LINE_W / 2
 PANO = [
     # (kare, renk, yerel noktalar)
     (1, RED, [(M, PANO_Y), (1080, PANO_Y)]),
     (2, RED, [(0, PANO_Y), (FRAME_R, PANO_Y), (FRAME_R, FRAME_B), (1080, FRAME_B)]),
-    (3, RED, [(0, FRAME_B), (FRAME_R, FRAME_B), (FRAME_R, FRAME_T), (1080, FRAME_T)]),
+    (3, RED, [(0, FRAME_B), (FRAME_R, FRAME_B), (FRAME_R, FRAME_T - H)]),
+    (3, WHITE, [(FRAME_R + H, FRAME_T), (1080, FRAME_T)]),
     (4, WHITE, [(0, FRAME_T), (FRAME_R, FRAME_T), (FRAME_R, FRAME_B), (M, FRAME_B)]),
 ]
+# Panoramik (tek sayfa) dosyada ayni cizgi iki butun yol olarak cizilir.
+PANO_GLOBAL = [
+    (RED, [(M, PANO_Y), (1080 + FRAME_R, PANO_Y), (1080 + FRAME_R, FRAME_B),
+           (2160 + FRAME_R, FRAME_B), (2160 + FRAME_R, FRAME_T - H)]),
+    (WHITE, [(2160 + FRAME_R + H, FRAME_T), (3240 + FRAME_R, FRAME_T), (3240 + FRAME_R, FRAME_B),
+             (3240 + M, FRAME_B)]),
+]
+MODE = {"panoramik": False}
+
+
+def _path(col, pts, pid=""):
+    d = "M" + " L".join(f"{x:g} {y:g}" for x, y in pts)
+    idattr = f' id="{pid}"' if pid else ""
+    return (f'<path class="panorama-cizgi"{idattr} d="{d}" fill="none" stroke="{col}" '
+            f'stroke-width="{LINE_W}" stroke-linejoin="miter" stroke-linecap="butt"/>')
 
 
 def pano_line(k):
-    out = []
-    for kk, col, pts in PANO:
-        if kk == k:
-            d = "M" + " L".join(f"{x} {y}" for x, y in pts)
-            out.append(f'<path class="panorama-cizgi" d="{d}" fill="none" stroke="{col}" '
-                       f'stroke-width="{LINE_W}" stroke-linejoin="miter" stroke-linecap="butt"/>')
-    return "".join(out)
+    if MODE["panoramik"]:
+        return ""  # panoramik dosyada cizgi en ustte, butun olarak cizilir
+    return "".join(_path(col, pts) for kk, col, pts in PANO if kk == k)
 
 
 def check_pano():
-    """Kare sinirlarinda cizgi gecislerinin birebir hizali oldugunu dogrula."""
-    for (k1, _, a), (k2, _, b) in zip(PANO, PANO[1:]):
-        ex, ey = a[-1]
-        sx, sy = b[0]
-        assert ex == 1080 and sx == 0 and ey == sy, (k1, k2, a[-1], b[0])
+    """Kare sinirlarinda cizgi gecislerinin birebir hizali oldugunu ve kare parcalarinin
+    global yolla ayni oldugunu dogrula."""
+    for k in (1, 2, 3):
+        a = [(c, p) for kk, c, p in PANO if kk == k and p[-1][0] == 1080]
+        b = [(c, p) for kk, c, p in PANO if kk == k + 1 and p[0][0] == 0]
+        assert len(a) == 1 and len(b) == 1, k
+        assert a[0][0] == b[0][0] and a[0][1][-1][1] == b[0][1][0][1], (k, a, b)
+    # kare parcalari -> global koordinat; sinirdaki ara noktalar atilinca global yolu vermeli
+    for col, gpts in PANO_GLOBAL:
+        pts = []
+        for kk, c, p in PANO:
+            if c != col:
+                continue
+            for x, y in p:
+                g = (x + 1080 * (kk - 1), y)
+                if not pts or pts[-1] != g:
+                    pts.append(g)
+        pts = [q for q in pts if q[0] % 1080 != 0 or q in gpts]
+        assert pts == gpts, (col, pts, gpts)
 
 
 def label(text, size=40):
@@ -213,10 +242,10 @@ def kare1():
 def kare2():
     s = []
     s.append(f'<rect width="1080" height="1080" fill="{LIGHT}"/>')
-    s.append(sphere_dots(1010, 90, 470, GRAY_WM, 1, step=14, rmax=0.085, ellipses=True, tilt=-28))
+    s.append(sphere_dots(1130, 20, 400, GRAY_WM, 1, step=14, rmax=0.085, ellipses=True, tilt=-28))
     s.append(label("LOOKING BACK"))
     x = M + 40
-    maxw = 860
+    maxw = 720  # ~700 pt satir; 720 ile "beyond." tek basina kalmiyor
     y = 200
     s.append(text_block(["Every specimen", "tells a story."], x, y, 67, 72, "stencil", BLACK))
     y += 72 + 78
@@ -237,8 +266,7 @@ def kare2():
     s.append(f'<g id="tane-yapisi" clip-path="url(#tane-kirpma)">'
              f'<rect x="{gx0}" y="{gy0}" width="{gx1 - gx0}" height="{gy1 - gy0}" fill="{WHITE}"/>'
              f'<path d="{grain_paths(gx0, gy0, gx1, gy1)}" fill="none" stroke="{BLACK}" stroke-width="1.6" '
-             f'stroke-linecap="round"/>'
-             f'<line x1="{gx0}" y1="{gy1 - 0.8}" x2="{gx1}" y2="{gy1 - 0.8}" stroke="{BLACK}" stroke-width="1.6"/></g>')
+             f'stroke-linecap="round"/></g>')
     s.append(pano_line(2))
     s.append(logo("renkli"))
     return s
@@ -249,10 +277,10 @@ def kare3():
     s.append(f'<rect width="1080" height="1080" fill="{NAVY}"/>')
     s.append(label("OUR WISHES FOR YOUR LAB IN 2027"))
     wishes = [
-        ("Scratch-free surfaces", "— on the first pass."),
-        ("Sharp edges", "— and perfectly retained coatings."),
-        ("Repeatable results", "— whoever is at the machine."),
-        ("Shorter queues", "— and audits that pass smoothly."),
+        ("Scratch-free surfaces", "on the first pass."),
+        ("Sharp edges", "and perfectly retained coatings."),
+        ("Repeatable results", "whoever is at the machine."),
+        ("Shorter queues", "and audits that pass smoothly."),
     ]
     s.append(sphere_dots(1000, 520, 360, WHITE, 0.07, step=13, rmax=0.08))
     cx, r = M + 40 + 42, 42
@@ -275,7 +303,11 @@ def kare3():
 def kare4():
     s = []
     s.append(f'<rect width="1080" height="1080" fill="{RED}"/>')
-    s.append(sphere_dots(1070, 720, 260, WHITE, 0.2, step=13, rmax=0.08))
+    # nokta deseni beyaz cercevenin ic kenarina kirpilir, cizgiyle cakismaz
+    s.append(f'<clipPath id="k4-cerceve-ici"><rect x="0" y="{FRAME_T + H + 6}" '
+             f'width="{FRAME_R - H - 6}" height="{FRAME_B - FRAME_T - LINE_W - 12}"/></clipPath>')
+    s.append('<g id="k4-nokta-deseni" clip-path="url(#k4-cerceve-ici)">'
+             + sphere_dots(1010, 760, 270, WHITE, 0.2, step=13, rmax=0.08) + '</g>')
     x = M + 40
     s.append(f'<text class="stencil" x="{x}" y="466" font-size="110" fill="{WHITE}">Happy New Year</text>')
     s.append(text_block(["from all of us", "at Metkon"], x, 566, 67, 76, "stencil", WHITE))
@@ -295,40 +327,54 @@ def main():
     check_pano()
     rel = lambda f: Path("../../../musteriler/metkon/varliklar/fonts") / f
     defs1 = ('<defs>'
-             f'<g id="yer-tutucu-nokta-deseni">{sphere_dots(1060, 770, 330, WHITE, 0.5, step=13, rmax=0.08)}</g>'
+             f'<g id="yer-tutucu-nokta-deseni">{sphere_dots(1060, 770, 330, WHITE, 0.4, step=13, rmax=0.08)}</g>'
              '<linearGradient id="kapak-gradyan" x1="0" y1="0" x2="1" y2="0">'
              f'<stop offset="0" stop-color="{DARK}" stop-opacity="0.85"/>'
              f'<stop offset="0.6" stop-color="{DARK}" stop-opacity="0.35"/>'
              f'<stop offset="1" stop-color="{DARK}" stop-opacity="0"/></linearGradient>'
              '</defs>')
-    html = f"""<!DOCTYPE html>
+    head = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Metkon · New Year 2027 carousel</title>
 <style>
 @font-face {{ font-family: "Mic32Stencil"; src: url("{rel("Mic32NewStencil-Bold-TT.ttf")}"); font-weight: 700; }}
 @font-face {{ font-family: "Mic32Rounded"; src: url("{rel(F_BOLD)}"); font-weight: 700; }}
 @font-face {{ font-family: "Mic32Rounded"; src: url("{rel(F_LIGHT)}"); font-weight: 300; }}
-@page {{ size: 1440px 1440px; margin: 0; }}
+@page {{ size: PAGEW PAGEH; margin: 0; }}
 html, body {{ margin: 0; padding: 0; background: #888; }}
 .kare {{ width: 1440px; height: 1440px; overflow: hidden; break-after: page; }}
 .kare:last-child {{ break-after: auto; }}
-.kare svg {{ display: block; }}
-body.serit {{ display: flex; width: 5760px; }}
+svg {{ display: block; }}
 .stencil {{ font-family: "Mic32Stencil"; font-weight: 700; }}
 .bold {{ font-family: "Mic32Rounded"; font-weight: 700; }}
 .light {{ font-family: "Mic32Rounded"; font-weight: 300; }}
 text {{ font-kerning: normal; }}
 </style></head>
 <body>
-<!-- 4320 x 1080 pt panoramik tuval, 4 kareye bolunmus. Birimler pt. Uretim: build.py + render.js -->
-{page(1, kare1(), defs1)}
-{page(2, kare2())}
-{page(3, kare3())}
-{page(4, kare4())}
-</body></html>
 """
+    # 1) 4 sayfalik dosya: her kare ayri sayfa, cizgi kare sinirlarinda bolunmus
+    MODE["panoramik"] = False
+    html = (head.replace("PAGEW PAGEH", "1440px 1440px")
+            + "<!-- 4320 x 1080 pt panoramik tuval, 4 kareye bolunmus. Birimler pt. Uretim: uret.sh -->\n"
+            + page(1, kare1(), defs1) + page(2, kare2()) + page(3, kare3()) + page(4, kare4())
+            + "\n</body></html>\n")
+    # 2) Tek sayfalik panoramik dosya (4320 x 1080 pt): cizgi iki butun yol olarak en ustte
+    MODE["panoramik"] = True
+    groups = []
+    for k, fn in enumerate((kare1, kare2, kare3, kare4), start=1):
+        groups.append(f'<g id="kare-{k}" transform="translate({1080 * (k - 1)} 0)" '
+                      f'clip-path="url(#kare-kirp)">' + "".join(fn()) + "</g>")
+    line = (f'<g id="panoramik-cizgi">{_path(PANO_GLOBAL[0][0], PANO_GLOBAL[0][1], "cizgi-kirmizi")}'
+            f'{_path(PANO_GLOBAL[1][0], PANO_GLOBAL[1][1], "cizgi-beyaz")}</g>')
+    pano = (head.replace("PAGEW PAGEH", "5760px 1440px")
+            + "<!-- Tek parca 4320 x 1080 pt panoramik tuval. Birimler pt. Uretim: uret.sh -->\n"
+            + '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4320 1080" width="5760" height="1440">'
+            + defs1.replace("</defs>", '<clipPath id="kare-kirp"><rect width="1080" height="1080"/></clipPath></defs>')
+            + "".join(groups) + line + "</svg>\n</body></html>\n")
+    MODE["panoramik"] = False
+    (HERE / "carousel-panoramik.html").write_text(pano)
     (HERE / "carousel.html").write_text(html)
-    print("carousel.html yazildi")
+    print("carousel.html + carousel-panoramik.html yazildi")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ana PDF'i karelere boler, .ai kopyasini olusturur, sayfa boyutlarini dogrular."""
+"""Ana PDF'i karelere boler, panoramik PDF'ten .ai kopyasi olusturur, sayfa boyutlarini dogrular."""
 import shutil
 from pathlib import Path
 import pymupdf
@@ -15,5 +15,11 @@ for i, p in enumerate(doc):
     one = pymupdf.open()
     one.insert_pdf(doc, from_page=i, to_page=i)
     one.save(OUT / f"{NAME}-{i + 1}.pdf", garbage=4, deflate=True)
-shutil.copyfile(src, OUT / f"{NAME}.ai")
-print("sayfalar:", doc.page_count, "boyut:", doc[0].rect)
+pano = OUT / f"{NAME}-panoramik.pdf"
+pd = pymupdf.open(pano)
+assert pd.page_count == 1, pd.page_count
+assert abs(pd[0].rect.width - 4320) < 0.5 and abs(pd[0].rect.height - 1080) < 0.5, pd[0].rect
+pd.close()
+# .ai = tek sayfalik panoramik PDF'in kopyasi (Illustrator'da tek parca acilir)
+shutil.copyfile(pano, OUT / f"{NAME}.ai")
+print("sayfalar:", doc.page_count, "boyut:", doc[0].rect, "| panoramik:", pano.name)

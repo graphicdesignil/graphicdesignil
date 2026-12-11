@@ -31,11 +31,18 @@ const url = 'file://' + path.join(HERE, 'carousel.html');
   }
   await page.close();
 
-  // Panoramik serit (kontrol): 4 kare yan yana, 4000 x 1000 px
+  // Tek sayfalik panoramik PDF (4320 x 1080 pt = 5760 x 1440 CSS px) + kontrol seridi
+  const panoUrl = 'file://' + path.join(HERE, 'carousel-panoramik.html');
+  page = await browser.newPage({ viewport: { width: 5760, height: 1440 } });
+  await page.goto(panoUrl);
+  await page.evaluate(() => document.fonts.ready);
+  await page.pdf({ path: path.join(OUT, NAME + '-panoramik.pdf'), width: '5760px', height: '1440px',
+                   printBackground: true, preferCSSPageSize: true });
+  await page.close();
   page = await browser.newPage({ viewport: { width: 5760, height: 1440 }, deviceScaleFactor: 1000 / 1440 });
-  await page.goto(url);
-  await page.evaluate(() => { document.body.classList.add('serit'); return document.fonts.ready; });
-  await page.locator('body').screenshot({ path: path.join(OUT, NAME + '-serit.png') });
+  await page.goto(panoUrl);
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('svg').screenshot({ path: path.join(OUT, NAME + '-serit.png') });
   await browser.close();
   console.log('tamam');
 })();
