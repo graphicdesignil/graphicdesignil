@@ -68,7 +68,7 @@ def igne_on_katman():
     c = src.crop(IGNE_CROP)
     a = np.asarray(c).astype(np.float32)
     mx = a.max(-1)
-    alpha = np.clip((mx - 20) / 28, 0, 1)  # koyu arka plan (<20) saydam, igneler opak
+    alpha = np.clip((mx - 24) / 14, 0, 1)  # koyu arka plan (<24) saydam, igneler opak (sert gecis)
     w = a.shape[1]
     fade = np.clip((w - 1 - np.arange(w)) / 80.0, 0, 1)  # son 80 px solar
     alpha = alpha * fade[None, :]
