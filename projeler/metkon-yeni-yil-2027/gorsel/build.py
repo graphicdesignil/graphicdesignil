@@ -34,6 +34,7 @@ M = 64                # sol kenar boslugu
 FRAME_R = 991         # cerceve sag x
 FRAME_T = 107         # cerceve ust y
 FRAME_B = 927         # cerceve alt y
+PANO_Y = 610          # K1-K2 yatay panoramik cizgi y
 
 # --- Font olcumu (satir kirmak icin) -----------------------------------------
 _fonts = {}
@@ -108,7 +109,7 @@ def sphere_dots(cx, cy, R, fill, opacity, step=13, rmax=0.075, ellipses=False, t
             x, y, z = math.cos(la) * math.sin(lo), math.sin(la), math.cos(la) * math.cos(lo)
             # x ekseni etrafinda hafif egim
             y, z = y * math.cos(t) - z * math.sin(t), y * math.sin(t) + z * math.cos(t)
-            if z <= 0.08:
+            if z <= (0.25 if ellipses else 0.08):
                 continue
             px, py = cx + R * x, cy - R * y
             r = R * rmax * (0.35 + 0.65 * z)
@@ -154,8 +155,8 @@ def grain_paths(x0, y0, x1, y1, seed=2027):
 # Global yol (4320 x 1080): K1 -> K2 -> K3 kirmizi, K4'te beyaza doner ve cerceveyi kapatir.
 PANO = [
     # (kare, renk, yerel noktalar)
-    (1, RED, [(M, 640), (1080, 640)]),
-    (2, RED, [(0, 640), (FRAME_R, 640), (FRAME_R, FRAME_B), (1080, FRAME_B)]),
+    (1, RED, [(M, PANO_Y), (1080, PANO_Y)]),
+    (2, RED, [(0, PANO_Y), (FRAME_R, PANO_Y), (FRAME_R, FRAME_B), (1080, FRAME_B)]),
     (3, RED, [(0, FRAME_B), (FRAME_R, FRAME_B), (FRAME_R, FRAME_T), (1080, FRAME_T)]),
     (4, WHITE, [(0, FRAME_T), (FRAME_R, FRAME_T), (FRAME_R, FRAME_B), (M, FRAME_B)]),
 ]
@@ -216,7 +217,7 @@ def kare2():
     s.append(label("LOOKING BACK"))
     x = M + 40
     maxw = 860
-    y = 185
+    y = 200
     s.append(text_block(["Every specimen", "tells a story."], x, y, 67, 72, "stencil", BLACK))
     y += 72 + 78
     body = ("In 2026, labs around the world trusted us with theirs: from steel and castings "
@@ -231,12 +232,13 @@ def kare2():
     s.append(f'<rect x="{x}" y="{y - 26}" width="6" height="{39 * (len(tl) - 1) + 34}" fill="{RED}"/>')
     s.append(text_block(tl, x + 28, y, 29, 39, "bold", BLACK))
     # Tane yapisi seridi: kirmizi cizginin altinda, sag cerceveye kadar
-    gx0, gy0, gx1, gy1 = 0, 640 + LINE_W / 2, FRAME_R - LINE_W / 2, FRAME_B
+    gx0, gy0, gx1, gy1 = 0, PANO_Y + LINE_W / 2, FRAME_R - LINE_W / 2, FRAME_B
     s.append(f'<clipPath id="tane-kirpma"><rect x="{gx0}" y="{gy0}" width="{gx1 - gx0}" height="{gy1 - gy0}"/></clipPath>')
     s.append(f'<g id="tane-yapisi" clip-path="url(#tane-kirpma)">'
              f'<rect x="{gx0}" y="{gy0}" width="{gx1 - gx0}" height="{gy1 - gy0}" fill="{WHITE}"/>'
              f'<path d="{grain_paths(gx0, gy0, gx1, gy1)}" fill="none" stroke="{BLACK}" stroke-width="1.6" '
-             f'stroke-linecap="round"/></g>')
+             f'stroke-linecap="round"/>'
+             f'<line x1="{gx0}" y1="{gy1 - 0.8}" x2="{gx1}" y2="{gy1 - 0.8}" stroke="{BLACK}" stroke-width="1.6"/></g>')
     s.append(pano_line(2))
     s.append(logo("renkli"))
     return s
@@ -252,7 +254,8 @@ def kare3():
         ("Repeatable results", "— whoever is at the machine."),
         ("Shorter queues", "— and audits that pass smoothly."),
     ]
-    cx, r = M + 44, 42
+    s.append(sphere_dots(1000, 520, 360, WHITE, 0.07, step=13, rmax=0.08))
+    cx, r = M + 40 + 42, 42
     top, pitch = 222, 180
     centers = [top + i * pitch for i in range(4)]
     # dikey baglanti cizgisi: 01'den baslar, panoramik alt cizgiye baglanir
@@ -272,10 +275,10 @@ def kare3():
 def kare4():
     s = []
     s.append(f'<rect width="1080" height="1080" fill="{RED}"/>')
-    s.append(sphere_dots(1030, 700, 330, WHITE, 0.2, step=13, rmax=0.08))
+    s.append(sphere_dots(1070, 720, 260, WHITE, 0.2, step=13, rmax=0.08))
     x = M + 40
-    s.append(f'<text class="stencil" x="{x}" y="330" font-size="110" fill="{WHITE}">Happy New Year</text>')
-    s.append(text_block(["from all of us", "at Metkon"], x, 430, 67, 76, "stencil", WHITE))
+    s.append(f'<text class="stencil" x="{x}" y="466" font-size="110" fill="{WHITE}">Happy New Year</text>')
+    s.append(text_block(["from all of us", "at Metkon"], x, 566, 67, 76, "stencil", WHITE))
     s.append(pano_line(4))
     s.append(logo("beyaz"))
     s.append(f'<text class="bold" x="{FRAME_R}" y="1044" font-size="29" fill="{WHITE}" '
@@ -302,7 +305,7 @@ def main():
 <html lang="en"><head><meta charset="utf-8">
 <title>Metkon · New Year 2027 carousel</title>
 <style>
-@font-face {{ font-family: "Mic32Stencil"; src: url("{rel(F_STENCIL)}"); font-weight: 700; }}
+@font-face {{ font-family: "Mic32Stencil"; src: url("{rel("Mic32NewStencil-Bold-TT.ttf")}"); font-weight: 700; }}
 @font-face {{ font-family: "Mic32Rounded"; src: url("{rel(F_BOLD)}"); font-weight: 700; }}
 @font-face {{ font-family: "Mic32Rounded"; src: url("{rel(F_LIGHT)}"); font-weight: 300; }}
 @page {{ size: 1440px 1440px; margin: 0; }}

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Tam uretim: HTML -> PDF/PNG -> kare PDF'leri + .ai
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 otf2ttf.py
+python3 build.py
+node render.js
+python3 split.py
