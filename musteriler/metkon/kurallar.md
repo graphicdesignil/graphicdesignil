@@ -101,6 +101,18 @@ Noktalı küre sembolü + "metkon" + "Technology behind Specimen" sloganı. Koyu
 
 ## İçerik serileri ve şablonlar
 
+### ⭐ STANDART ŞABLON (beyaz zemin) — Velox.ai örneği
+_(Kaynak: kullanıcı, 2026-12-11: "bu örnek çalışma standart olarak bu şablonu kullanıyoruz." Dosya: Velox.ai, 2 artboard, 1080×1080 pt. Görüntüler: `referanslar/metkon-standart-sablon-eloprep-sozluk-1.png`, `-2.png`.)_
+Kullanıcı "standart şablon" dediğinde bu düzen kullanılır. Grain Size düzeninden farkları: **üstte kırmızı #metkondictionary sekmesi YOK**; yerine sol kenarda kırmızı dikey blok ve iki satırlı kırmızı Stencil başlık var.
+- **Zemin:** Beyaz. Sağdan taşan açık gri küre filigranı (büyük elips noktalar).
+- **Kırmızı dikey blok:** Sol kenara yapışık, x 0 → 39, y 23 → 152 (başlık bloğu yüksekliğinde).
+- **Başlık:** x 62'den başlar. 1. satır (üst/kicker) Stencil Bold 49 pt kırmızı #F20000, y ≈ 33–90 (ör. "Metallography Dictionary – Term of the Day:"). 2. satır Stencil Bold 64,6 pt kırmızı, y ≈ 92–167 (ör. "ELECTROLYTIC POLISHING"). Ya da iki satırın ikisi de 64,6 pt başlık ("Metkon Sample / Preparation Solutions"). Başlık karışık ya da büyük harf olabilir.
+- **Gövde:** Rounded Medium 32 pt siyah, x 62, satır aralığı ≈ 33 pt, y 175'ten başlar. (Medium elimizde yok → Rounded Bold daha hafif görünmesi için gerekirse Light ile denge; kural: gövde Light/Bold, bkz. fontlar.)
+- **Çerçeve:** 8 pt #F20000. Sağ dikey x 991, y 107 → 927; alt yatay y 927, x 64 → 991 (L). Başlık metni çerçevenin üstüne/soluna taşar, çerçeveye bağlı değildir.
+- **Görseller:** Gerçek ürün ve laboratuvar fotoğrafları (metkon.com). Ana ürün dekupe ve büyük, sağ altta, çerçevenin altından/sağından taşar (ör. x 362 → 1070, y 517 → 1000). Solda küçük fotoğraflar dikey sütun (≈266 pt genişlik, aralarında ince beyaz boşluk), ya da üstte 3'lü fotoğraf sırası + altta geniş fotoğraf.
+- **Fayda sütunları:** 3 kısa fayda, ortalı, Rounded Regular 22 pt siyah, aralarında ince dikey gri ayırıcı.
+- **Logo:** Renkli, sol alt. **Son kare:** Application Note indirme ikonu sağ altta (kırmızı), altında "Application Note".
+
 ### #metkondictionary — STANDART ŞABLON
 _(Kaynak: kullanıcı, 2026-12-11: "bu şablon standart, genelde bu şekilde kullanıyorum.")_
 Terim sözlüğü serisi. Tek kare, beyaz zemin. Yerleşim her seferinde aynıdır:
