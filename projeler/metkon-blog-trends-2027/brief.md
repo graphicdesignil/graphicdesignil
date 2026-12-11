@@ -22,4 +22,4 @@
 
 ## Görsel
 - Her trend için marka dilinde çizgisel vektör ikon (kredi yok).
-- Kapak için fotoğraf: kullanıcı üretecek (prompt verildi). Gelene kadar yer tutucu.
+- Fotoğraflar: Kullanıcı "görsel üretebilirsin" dedi. Maliyet (görsel başı 12 kredi, 4 görsel ≈ 48, üst sınır 100) söylendi, kullanıcı "birbiri ile renk geçişleri aynı olan uyumlu görseller üret" diyerek devam etti. Creative Claw (nano-banana-3, 2K) ile 4 görsel üretildi. Sanat yönetmeni K3'teki PCB'nin gerçek bir kesit olmadığını bildirdi; K3 yeniden üretildi. Toplam 60 kredi.
