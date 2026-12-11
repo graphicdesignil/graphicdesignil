@@ -56,7 +56,7 @@ _(Kaynak: kullanıcının örnek işleri ve `metkon ekim.ai` çalışma dosyası
 | Sözlük terimi (GRAIN SIZE) | Stencil Bold | 110 pt (≈204 px) |
 | Ana başlık | Stencil Bold | 67 pt (≈124 px) |
 | Kapak / fotoğraflı kare başlığı | Stencil Bold | 55 pt (≈102 px) |
-| #metkondictionary etiketi | Rounded Medium, beyaz | 43 pt (≈80 px) |
+| #metkondictionary etiketi | Stencil Bold, beyaz (referans görselde Stencil) | 43 pt (≈80 px) |
 | Adım numarası (01–03) | Stencil Bold | 38 pt |
 | Kart / adım alt başlığı | Rounded Bold | 34–35 pt |
 | Gövde metni, ürün hapı | Rounded Medium / Regular | 29 pt (≈54 px) |
@@ -112,6 +112,8 @@ Terim sözlüğü serisi. Tek kare, beyaz zemin. Yerleşim her seferinde aynıd�
 - **Arka plan:** Sağdan taşan açık gri küre deseni.
 - **Logo:** Sol alt, renkli versiyon.
 - Referans dosyalar: `referanslar/metkon-dictionary-grain-size-ai.png` (çalışma dosyasından alındı).
+- **Çok kareli sözlük (carousel):** Kaynak birden çok sayfaysa her sayfa aynı şablonla bir kare olur, çizgi panoramik ve kesintisizdir (ilk örnek: Lack of Fusion, 5 kare). Küre filigranı her karede tek bir büyük küre olarak sağdan taşar; metin ve illüstrasyon alanının arkası temiz kalır.
+- **Fonetik yazım:** Mic 32'de IPA glifleri (ə ˈ ʒ ː) ve → oku yok. Fonetik satırlar çıkarılır, oklar vektör çizilir.
 - ❓ Çalışma dosyasında daireler **çokgen tane sınırı çizimi** olarak yapılmış. Kullanıcının gönderdiği son hâlde ise **nokta dokusu** kullanılmış. Hangisinin güncel olduğu kullanıcıya sorulacak.
 
 ### Tek kare ürün tanıtımı
