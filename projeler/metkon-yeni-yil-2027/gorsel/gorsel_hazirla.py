@@ -11,8 +11,9 @@
    - Tane sinirlari guclu gradyan maskesiyle korunur; plastik gorunmesin diye detayin bir kismi
      (puruzsuz tanede ~%22, dokuluda %55) ve cok ince bir gren geri eklenir.
 2) kapak-numune-susu-v2-duzeltilmis.jpg: rotus + kurdele rengi marka kirmizisina (#F20000) yaklastirilir.
-3) kapak-numune-susu-on-katman.png: kurdele ve dal igneleri (koyu arka plan haric) alfa maskeli;
-   panoramik cizgi bunun ARKASINDAN cikar.
+   Fotograf KAYDIR (18) px saga kaydirilir.
+3) kapak-numune-susu-on-katman.png: YALNIZCA kurdele, temiz kenarli alfa maskesi (morfolojik temizlik,
+   ~1,2 px yumusatma). Cizgi kurdelenin arkasindan cikar, ignelerin onunden kesintisiz devam eder.
 """
 from pathlib import Path
 import numpy as np
@@ -29,7 +30,8 @@ ON_KATMAN = HERE / "kapak-numune-susu-on-katman.png"
 # Olculer (px, 2000 x 2000 kaynakta). build.py ayni degerleri kullanir.
 NUMUNE_BOLGE = (1150, 1050, 1800, 1680)
 KURDELE_BOLGE = (1430, 140, 1615, 960)     # x0, y0, x1, y1
-IGNE_CROP = (1500, 150, 1900, 250)
+KAYDIR = 18                                # fotograf saga kaydirilir (px): "2027"nin "0"i ile en soldaki igne ucu arasina bosluk
+ON_CROP = (1500 + KAYDIR, 150, 1660, 250)  # on katman bolgesi (kaydirilmis gorselde, px)
 
 
 def rotus():
@@ -105,26 +107,35 @@ def kurdele():
     tb = np.clip(b * 0.35, 0, 255)
     k = (m * 0.85)[..., None]
     out = a * (1 - k) + np.stack([tr, tg, tb], -1) * k
-    Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(DUZELTILMIS, quality=95, subsampling=0)
+    out = np.clip(out, 0, 255).astype(np.uint8)
     print("kurdele once (medyan):", np.median(a[m > 0.6], 0).round(), "sonra:", np.median(out[m > 0.6], 0).round())
+    # fotografi KAYDIR px saga kaydir: sol kenar sutunu tekrarlanir (koyu zemin), sagdan kirpilir
+    out = np.concatenate([np.repeat(out[:, :1], KAYDIR, axis=1), out[:, :-KAYDIR]], axis=1)
+    Image.fromarray(out).save(DUZELTILMIS, quality=95, subsampling=0)
 
 
-def igne_on_katman():
-    c = Image.open(DUZELTILMIS).convert("RGB").crop(IGNE_CROP)
+def kurdele_on_katman():
+    """Yalnizca kurdele: temiz kenarli alfa maskesi. Cizgi kurdelenin ARKASINDAN cikar,
+    ignelerin onunden duz ve kesintisiz devam eder."""
+    c = Image.open(DUZELTILMIS).convert("RGB").crop(ON_CROP)
     a = np.asarray(c).astype(np.float32)
-    mx = a.max(-1)
-    alpha = np.clip((mx - 24) / 14, 0, 1)  # koyu arka plan (<24) saydam, igneler/kurdele opak
-    w = a.shape[1]
-    fade = np.clip((w - 1 - np.arange(w)) / 90.0, 0, 1)  # sag kenarda son 90 px solar
-    alpha = alpha * fade[None, :]
-    al = Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7))
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    m = (r - np.maximum(g, b) * 1.6 - 25) / 60 > 0.5
+    m = ndi.binary_opening(m, iterations=1)
+    m = ndi.binary_closing(m, iterations=3)
+    m = ndi.binary_fill_holes(m)
+    lab, n = ndi.label(m)
+    if n:
+        sizes = ndi.sum(m, lab, range(1, n + 1))
+        m = np.isin(lab, [i + 1 for i, sz in enumerate(sizes) if sz >= 300])
+    alpha = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.2)
     rgba = c.copy()
-    rgba.putalpha(al)
+    rgba.putalpha(Image.fromarray((np.clip(alpha, 0, 1) * 255).astype(np.uint8)))
     rgba.save(ON_KATMAN, optimize=True)
-    print("on katman:", rgba.size)
+    print("kurdele on katman:", rgba.size, "bilesen:", n)
 
 
 if __name__ == "__main__":
     rotus()
     kurdele()
-    igne_on_katman()
+    kurdele_on_katman()

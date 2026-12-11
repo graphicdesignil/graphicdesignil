@@ -155,4 +155,5 @@ Metalografik bir görüntü özel güne uyarlanır (ör. dendrit yapısından y�
 | `referanslar/metkon-dictionary-grain-size-ai.png` | #metkondictionary | tek | Standart sözlük şablonu |
 | `referanslar/metkon-urun-servocut-602-ax-r-acik-gri.jpg` | Ürün | tek | Açık gri zemin, dekupe ürün, siyah Stencil ürün adı |
 | `referanslar/metkon-ozel-gun-yilbasi-dendrit-agac.jpg` | Özel gün | tek | Dendrit ağaç fotoğrafı, kırmızı kutuda mesaj |
+| `referanslar/metkon-yeni-yil-2027-carousel-serit.png` | Ajans işi: Yeni yıl 2027 | 4 kare | Kapakta numune kalıbı yılbaşı süsü olarak kullanıldı, kurdele panoramik çizgiye dönüşüyor. Zemin sırası koyu, açık, lacivert, kırmızı. Şablon: `sablon/panoramik-carousel/` |
 | `referanslar/metkon-duyuru-sertlik-tablosu-koyu-turkuaz.jpg` | Duyuru | tek | Koyu turkuaz duotone zemin, ürün + ekran, maddeli liste |
