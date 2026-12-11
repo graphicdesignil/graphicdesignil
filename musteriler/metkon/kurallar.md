@@ -167,5 +167,6 @@ _(Kaynak: kullanıcı, 2026-12-11. Referans: `referanslar/metkon-app-note-fren-d
 | `referanslar/metkon-ozel-gun-yilbasi-dendrit-agac.jpg` | Özel gün | tek | Dendrit ağaç fotoğrafı, kırmızı kutuda mesaj |
 | `referanslar/metkon-yeni-yil-2027-carousel-serit.png` | Ajans işi: Yeni yıl 2027 | 4 kare | Kapakta numune kalıbı yılbaşı süsü olarak kullanıldı, kurdele panoramik çizgiye dönüşüyor. Zemin sırası koyu, açık, lacivert, kırmızı. Şablon: `sablon/panoramik-carousel/` |
 | `referanslar/metkon-app-note-spc-028-026-carousel-serit.png` | Ajans işi: Application Note SPC-028-026 | 6 kare | Bütün kareler koyu. Kapakta çizgi OES spektrumuna dönüşüyor, sonda indirme ikonunda bitiyor. Sertlik ve süre aralıkları yatay ölçek çubuklarıyla anlatıldı. Kaynak: `projeler/` (geçici) |
+| `referanslar/metkon-dictionary-lack-of-fusion-carousel-serit.png` | Ajans işi: #metkondictionary Lack of Fusion | 5 kare | Açık zeminli standart sözlük şablonu carousel olarak uygulandı. Çizgi kareler arasında zikzak yapıyor, son karede adımlara iniyor. Kaynak: `projeler/` (geçici) |
 | `referanslar/metkon-app-note-fren-diski-kolaj.jpg` | Application note | tek | Açık zemin, fotoğraf kolajı, sağ altta indirme ikonu |
 | `referanslar/metkon-duyuru-sertlik-tablosu-koyu-turkuaz.jpg` | Duyuru | tek | Koyu turkuaz duotone zemin, ürün + ekran, maddeli liste |
