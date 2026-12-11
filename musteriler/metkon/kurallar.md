@@ -75,7 +75,7 @@ Noktalı küre sembolü + "metkon" + "Technology behind Specimen" sloganı. Koyu
 
 ## Tasarım sistemi (imza öğeler)
 1. **Kırmızı çerçeve çizgisi:** İçeriği L ya da köşe biçiminde sarar, bir ucu tuval kenarından taşar.
-2. **⚠️ Carousel'ler kesintisiz (panoramik) tasarlanır:** Kırmızı çizgi bir kareden diğerine kesilmeden devam eder. Ör. ince kesit serisinde 1. karedeki yatay çizgi 2. kareye geçer, oradan dikey olarak inip 3. kareye uzanır. Kaydırınca tek parça bir görsel gibi görünür. Artboard'lar yan yana dizilip tek tasarım gibi çalışılır.
+2. **~~Carousel'ler kesintisiz (panoramik) tasarlanır~~ (İPTAL, 2026-12-11).** Kullanıcı: "şu dolaşan çizgiden vazgeç artık hepsinde kullanmayacağız onu". Kırmızı çizgi artık kareden kareye geçmez. Her kare kendi içinde tamamlanır: kırmızı çerçeve çizgisi (8 pt) o karenin içinde başlar ve biter, şablonun kendi köşe/L biçimini kullanır. Carousel'lerde kareler ayrı artboard olarak tasarlanır; panoramik dosya üretilmez. _(Eski kural: ince kesit serisinde çizgi 1. kareden 2. ve 3. kareye kesintisiz uzanıyordu; yeni yıl 2027, app note SPC-028-026 ve Lack of Fusion işleri bu eski kuralla yapıldı.)_
 3. **Kırmızı dikey blok:** Kapak karelerinde başlığın solunda durur.
 4. **Yarı saydam beyaz nokta deseni:** Logodaki küreden türer. Fotoğraflı karelerde sağ tarafta yer alır.
 5. **Açık gri küre deseni:** Beyaz zeminli karelerde sağ üstten taşan filigran.
@@ -112,7 +112,7 @@ Terim sözlüğü serisi. Tek kare, beyaz zemin. Yerleşim her seferinde aynıd�
 - **Arka plan:** Sağdan taşan açık gri küre deseni.
 - **Logo:** Sol alt, renkli versiyon.
 - Referans dosyalar: `referanslar/metkon-dictionary-grain-size-ai.png` (çalışma dosyasından alındı).
-- **Çok kareli sözlük (carousel):** Kaynak birden çok sayfaysa her sayfa aynı şablonla bir kare olur, çizgi panoramik ve kesintisizdir (ilk örnek: Lack of Fusion, 5 kare). Küre filigranı her karede tek bir büyük küre olarak sağdan taşar; metin ve illüstrasyon alanının arkası temiz kalır.
+- **Çok kareli sözlük (carousel):** Kaynak birden çok sayfaysa her sayfa aynı şablonla bir kare olur. Her kare kendi çerçevesiyle tek başına tamamlanır (kareler arası dolaşan çizgi yok, bkz. imza öğe 2). Küre filigranı her karede tek bir büyük küre olarak sağdan taşar; metin ve illüstrasyon alanının arkası temiz kalır.
 - **Fonetik yazım:** Mic 32'de IPA glifleri (ə ˈ ʒ ː) ve → oku yok. Fonetik satırlar çıkarılır, oklar vektör çizilir.
 - ❓ Çalışma dosyasında daireler **çokgen tane sınırı çizimi** olarak yapılmış. Kullanıcının gönderdiği son hâlde ise **nokta dokusu** kullanılmış. Hangisinin güncel olduğu kullanıcıya sorulacak.
 
@@ -151,6 +151,7 @@ _(Kaynak: kullanıcı, 2026-12-11. Referans: `referanslar/metkon-app-note-fren-d
 |---|---|---|---|
 | 2026-12-11 | Yeni yıl 2027 carousel, revizyon 1 | "Kapak tasarımı için daha yaratıcı bir uygulama yapmalısın." | Kapak ve özel gün karelerinde düz tipografi ve desen yetmez. Metalografiyle konuyu birleştiren yaratıcı bir görsel fikir aranır (ör. yılbaşı postundaki dendrit ağaç). |
 | 2026-12-11 | #metkondictionary "Grain Size" | "Bu şablon standart, genelde bu şekilde kullanıyorum." | #metkondictionary yerleşimi sabit şablondur (yukarıda). |
+| 2026-12-11 | Carousel işleri (genel) | "Şu dolaşan çizgiden vazgeç, artık hepsinde kullanmayacağız onu." | Kareler arası kesintisiz (panoramik) kırmızı çizgi kullanılmaz. Her kare kendi çerçevesiyle tamamlanır (imza öğe 2).
 
 ## Referans işler
 | Dosya | Seri | Kare | İçerik |

@@ -10,3 +10,5 @@ Kaynak: Yeni yıl 2027 carousel'i (2026-12-11). Teslim edilip onaylanan son hâl
 - `uret.sh`: Hepsini sırayla çalıştırır.
 
 Yeni projede: Bu klasörü `projeler/<proje>/gorsel/` altına kopyala, metinleri ve kare içeriklerini `build.py` içinde değiştir. Fontlar `musteriler/metkon/varliklar/fonts/` altında olmalı; git'te yoklar, kullanıcıdan istenir.
+
+> ⚠️ 2026-12-11: Kullanıcı kareler arası dolaşan (panoramik) çizgiden vazgeçti. Bu şablon yalnızca üretim altyapısı (HTML → vektör PDF, TT font, bölme) için referanstır; kareler artık ayrı artboard ve kendi çerçeveleriyle tasarlanır.
