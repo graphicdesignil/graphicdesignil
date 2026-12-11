@@ -34,11 +34,11 @@ M = 64                # sol kenar boslugu
 FRAME_R = 991         # cerceve sag x
 FRAME_T = 107         # cerceve ust y
 FRAME_B = 927         # cerceve alt y
-TOP_Y = 112           # K1-K2 yatay panoramik cizgi y: A kapaginda kurdelenin uc kismiyla ayni hizada
-# A varyanti: kurdelenin dalin uzerinden sarkan ucu kaynak gorselde x 1615-1658 px, y ~207 px
-# (2000 px -> 1080 pt: x 872-895 pt, y 112 pt). Cizgi bu uctan baslar; kisa bir gradyan gecisi
-# kurdeleyi cizgiye baglar.
-KURDELE_X0, KURDELE_X1 = 866, 900  # X0: cizgi baslangici (kurdele ucunun altinda)
+TOP_Y = 107           # K1-K2 yatay panoramik cizgi y (= cerceve ust kenari FRAME_T)
+# Kapak (numune susu v2): kurdele dalin uzerinden halka yapar; halkanin tepesi y ~170 px.
+# Cizgi, halkanin sag omzunda (y 198 px -> 107 pt; kurdele burada x 1533-1578 px) kurdelenin
+# ALTINDAN baslar (x 1540 px -> 832 pt), kurdeleden ve dal ignelerinin arkasindan cikar.
+KURDELE_X0, KURDELE_X1 = 832, 866  # X0: cizgi baslangici (kurdelenin altinda)
 IMG_S = 1080 / 2000   # kaynak px -> pt
 
 # --- Font olcumu (satir kirmak icin) -----------------------------------------
@@ -217,7 +217,7 @@ def kurdele_gecis():
              f'stroke-width="{LINE_W}" stroke-linecap="butt"/>'
              f'<path d="M{x0} {TOP_Y - 2.6} L{x0 + 56} {TOP_Y - 2.6}" fill="none" '
              f'stroke="url(#kurdele-parlama-gr)" stroke-width="1.3" stroke-linecap="butt"/>')
-    gx0, gy0, gx1, gy1 = 1560, 160, 1840, 260
+    gx0, gy0, gx1, gy1 = 1500, 150, 1900, 250  # = gorsel_hazirla.IGNE_CROP
     on = (f'<image href="kapak-numune-susu-on-katman.png" x="{gx0 * IMG_S:.2f}" y="{gy0 * IMG_S:.2f}" '
           f'width="{(gx1 - gx0) * IMG_S:.2f}" height="{(gy1 - gy0) * IMG_S:.2f}"/>')
     return f'<g id="kurdele-gecis">{saten}</g><g id="kurdele-on-katman">{on}</g>'
@@ -276,7 +276,7 @@ def kare1_A():
     """Numune susu: kurdele panoramik cizgiye donusur. 2027 iki satir, soldaki siyah boslukta."""
     s = []
     s.append(f'<rect width="1080" height="1080" fill="{DARK}"/>')
-    s.append(kapak_gorsel("kapak-numune-susu-duzeltilmis.jpg"))
+    s.append(kapak_gorsel("kapak-numune-susu-v2-duzeltilmis.jpg"))
     s.append('<rect id="kapak-karartma" width="1080" height="1080" fill="url(#kapak-gradyan)"/>')
     s.append(label("SEASON\u2019S GREETINGS"))
     size, lh = 380, 300
@@ -449,7 +449,7 @@ text {{ font-kerning: normal; }}
 </style></head>
 <body>
 """
-    for varyant, ek in (("A", ""), ("B", "-B")):
+    for varyant, ek in (("A", ""),):  # B seti kaldirildi
         MODE["varyant"] = varyant
         PANO, PANO_GLOBAL = pano_tanim(varyant)
         check_pano()

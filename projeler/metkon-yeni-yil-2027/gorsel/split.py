@@ -7,7 +7,7 @@ import pymupdf
 OUT = Path(__file__).resolve().parent.parent / "teslim"
 import os
 ADLAR = {"A": ("metkon-yeni-yil-2027",), "B": ("metkon-yeni-yil-2027-B",)}.get(
-    os.environ.get("VARYANT", ""), ("metkon-yeni-yil-2027", "metkon-yeni-yil-2027-B"))
+    os.environ.get("VARYANT", ""), ("metkon-yeni-yil-2027",))  # varsayilan: yalnizca A
 for NAME in ADLAR:
     src = OUT / f"{NAME}.pdf"
     doc = pymupdf.open(src)
