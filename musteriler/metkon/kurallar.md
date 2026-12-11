@@ -22,6 +22,7 @@ _(Kaynak: kullanıcı, 2026-12-11)_
 - **Format:** Bütün işler **kare** hazırlanır (1080 × 1080 pt artboard, 2000 × 2000 px teslim).
 - **Renk çeşitliliği:** Tasarımlar farklı zemin renkleriyle üretilir: koyu (siyah), açık (beyaz / açık gri), **lacivert**, **koyu turkuaz**, **kırmızı**. Kırmızı çerçeve, Stencil başlık ve logo her renkte sabit kalır.
 - **Teslim dosyası:** Kullanıcının düzenleyebileceği **.ai ve .pdf**. Metinler yazı olarak (outline edilmeden), vektörler vektör olarak kalır. Fontlar gömülür.
+- **Görsel kaynağı:** Stock görsel gerekirse Magnific'te aranır. Ekip, aranacak görseli anahtar kelime ve tarifle kullanıcıya bildirir, kullanıcı indirip gönderir. Ekip görseli kendisi indirmez. Yapay zekâ ile görsel üretmek gerekirse önce kullanıcıya sorulur. _(Kaynak: kullanıcı, 2026-12-11)_
 - **Fontlar:** Yalnızca Mic 32 New Stencil ve Mic 32 New Rounded ailesi kullanılır. Başka font kullanılmaz.
 
 ## Marka kimliği
