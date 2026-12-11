@@ -12,8 +12,9 @@
 ## Hazır varlıklar
 - `varliklar/metkon-logo-renkli.svg|.pdf|.png`: Açık zemin için. Çalışma dosyasından vektör olarak çıkarıldı.
 - `varliklar/metkon-logo-beyaz.svg|.pdf|.png`: Koyu ya da fotoğraflı zemin için.
-- `varliklar/fonts/`: Mic 32 New Rounded (Light, Light It, Italic, Bold, Bold It). **Git'e gönderilmez** (ticari lisans, depo açık). Her yeni oturumda kullanıcıdan yeniden istenir.
-  - **Eksik fontlar:** Mic 32 New Rounded **Regular** ve **Medium**, **Mic 32 New Stencil Bold**.
+- `varliklar/fonts/`: Mic 32 New Stencil (Bold, Bold Italic, Italic, Light, Light Italic) ve Mic 32 New Rounded (Light, Light It, Italic, Bold, Bold It). **Git'e gönderilmez** (ticari lisans, depo açık). Her yeni oturumda kullanıcıdan yeniden istenir.
+  - **Eksik fontlar:** Mic 32 New Rounded **Regular** ve **Medium**. Bunlar gelene kadar Medium yerine gövdede Light, vurguda Bold kullanılır.
+  - **Teknik not:** Chromium, Stencil OTF'yi PDF'e Type 3 olarak gömüyor ve Illustrator bunu düzenlenebilir font olarak tanımıyor. Bu yüzden üretimde `Mic32NewStencil-Bold-TT.ttf` adlı TrueType kopyası kullanılır. Kopyayı `projeler/metkon-yeni-yil-2027/gorsel/otf2ttf.py` üretir, kopya da git dışındadır.
 - Kaynak çalışma dosyası: `metkon ekim.ai` (Illustrator 30.8, 8 artboard, her biri 1080 × 1080 pt). Boyutu büyük olduğu için depoda yok.
 
 ## Üretim kuralları
@@ -40,7 +41,7 @@ _(Kaynak: kullanıcının örnek işleri ve `metkon ekim.ai` çalışma dosyası
 | Bej / hardal | `#DAD4C7` / `#E9C46B` | Yalnızca grafik çubuklarında |
 | Koyu turkuaz | ≈ `#0E5A5A` – `#1F7A78` | Zemin seçeneği. Fotoğraf turkuaz tonla renklendirilir (duotone). (Sertlik tablosu duyurusu) |
 | Açık gri zemin | ≈ `#B4B4B4` | Ürün karelerinde düz zemin, üzerinde koyu gri küre deseni |
-| Lacivert | _(henüz örnek yok, ilk işte belirlenip buraya yazılacak)_ | Zemin seçeneği |
+| Lacivert | `#0B1A3A` | Zemin seçeneği (ilk kez yeni yıl 2027 carousel'inde kullanıldı) |
 
 ### Yazı tipleri (kesin)
 - **Başlık:** **Mic 32 New Stencil Bold.** Başlıklarda, kapak başlığında, 01/02/03 numaralarında ve "SCAN HERE" yazısında kullanılır.
