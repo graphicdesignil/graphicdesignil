@@ -318,10 +318,16 @@ def diagram(x0, y0):
     g.append(t(sx + 36, by - 2, "+", 26, "bold", RED))
     g.append(t(sx + 36 + text_w("+ ", F_BOLD, 26), by - 2, "Specimen (anode)", 26, "bold", BLACK))
     g.append(t(bx + 44, cy_ - 14, "Cathode –", 26, "bold", BLACK))
+    # guc kaynagi uclari: + (kirmizi kablo cikisi), – (kesikli katot kablosu cikisi)
+    g.append(t(bx + bw + 7, by + 10, "+", 22, "bold", RED))
+    g.append(t(bx + 22, by + bh + 22, "–", 22, "bold", BLACK, "end"))
+    # olceksiz cizim notu: beherin sag alt hizasinda
+    note = "Illustration not to scale"
+    g.append(t(kx1, ky1 + 24, note, 18, "lightit", NOTE, "end"))
     g.append("</g>")
-    add_box(x0, y0, kx1, ky1)
+    add_box(x0, y0, kx1, ky1 + 28)
     add_box(sx + 36, by - 24, sx + 36 + text_w("+ Specimen (anode)", F_BOLD, 26), by)
-    return "".join(g), (x0, y0, kx1, ky1)
+    return "".join(g), (x0, y0, kx1, ky1 + 28)
 
 
 def kare1():
@@ -340,10 +346,12 @@ def kare1():
     for i, (nm, fx, fy) in enumerate((("easy-operation-5.jpg", 0.6, 0.4), ("external-system.jpg", 0.5, 0.3),
                                       ("Fully-Automatic-Operation-Cycle.jpg", 0.4, 0.5))):
         s.append(photo(nm, M, ytop + i * (ph + gap), 267, ph, fx, fy))
-    d, dbox = diagram(372, ytop + 10)
+    d, dbox = diagram(372, ytop - 2)
     s.append(d)
     p, pbox = product(488, 992, 575)
-    assert pbox[1] > dbox[3] + 4, (pbox, dbox)
+    print("K1 sema alt", round(dbox[3]), "urun ust", round(pbox[1]))
+    assert pbox[1] > dbox[3] - 6, (pbox, dbox)   # not, urun kolunun solunda biter (asagida x kontrolu)
+    assert dbox[2] - text_w("Illustration not to scale", F_LIGHT_IT, 18) > pbox[0] + 0.40 * (pbox[2] - pbox[0]) or pbox[1] > dbox[3]
     s.append(logo())
     return s, [p]
 
@@ -455,7 +463,7 @@ def kare3():
     s.append(t(62, yn, "Cooling water switches on automatically at the set temperature.", 28, "light"))
     # kapanis
     cl = wrap_dengeli("Faster, cleaner preparation for sensitive alloys.", F_STENCIL, 52, 640)
-    yc = yn + 124
+    yc = yn + 98
     s.append(text_block(cl, 62, yc, 52, 58, "stencil", RED))
     yp = yc + 58 * (len(cl) - 1) + 52
     cta = "Talk to an application specialist"
