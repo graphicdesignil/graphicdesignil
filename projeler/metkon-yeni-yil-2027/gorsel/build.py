@@ -34,7 +34,12 @@ M = 64                # sol kenar boslugu
 FRAME_R = 991         # cerceve sag x
 FRAME_T = 107         # cerceve ust y
 FRAME_B = 927         # cerceve alt y
-PANO_Y = 610          # K1-K2 yatay panoramik cizgi y
+TOP_Y = 112           # K1-K2 yatay panoramik cizgi y: A kapaginda kurdelenin uc kismiyla ayni hizada
+# A varyanti: kurdelenin dalin uzerinden sarkan ucu kaynak gorselde x 1615-1658 px, y ~207 px
+# (2000 px -> 1080 pt: x 872-895 pt, y 112 pt). Cizgi bu uctan baslar; kisa bir gradyan gecisi
+# kurdeleyi cizgiye baglar.
+KURDELE_X0, KURDELE_X1 = 868, 900
+IMG_S = 1080 / 2000   # kaynak px -> pt
 
 # --- Font olcumu (satir kirmak icin) -----------------------------------------
 _fonts = {}
@@ -156,22 +161,30 @@ def grain_paths(x0, y0, x1, y1, seed=2027):
 # yataya donus, x=991 y=107) beyaza doner: kirmizi dikey kosenin dis kenarinda (y=103) biter,
 # beyaz yatay kosenin dis kenarindan (x=995) baslar. Beyaz cizgi K4'te cerceveyi kapatir.
 H = LINE_W / 2
-PANO = [
-    # (kare, renk, yerel noktalar)
-    (1, RED, [(M, PANO_Y), (1080, PANO_Y)]),
-    (2, RED, [(0, PANO_Y), (FRAME_R, PANO_Y), (FRAME_R, FRAME_B), (1080, FRAME_B)]),
-    (3, RED, [(0, FRAME_B), (FRAME_R, FRAME_B), (FRAME_R, FRAME_T - H)]),
-    (3, WHITE, [(FRAME_R + H, FRAME_T), (1080, FRAME_T)]),
-    (4, WHITE, [(0, FRAME_T), (FRAME_R, FRAME_T), (FRAME_R, FRAME_B), (M, FRAME_B)]),
-]
-# Panoramik (tek sayfa) dosyada ayni cizgi iki butun yol olarak cizilir.
-PANO_GLOBAL = [
-    (RED, [(M, PANO_Y), (1080 + FRAME_R, PANO_Y), (1080 + FRAME_R, FRAME_B),
-           (2160 + FRAME_R, FRAME_B), (2160 + FRAME_R, FRAME_T - H)]),
-    (WHITE, [(2160 + FRAME_R + H, FRAME_T), (3240 + FRAME_R, FRAME_T), (3240 + FRAME_R, FRAME_B),
-             (3240 + M, FRAME_B)]),
-]
-MODE = {"panoramik": False}
+
+
+def pano_tanim(varyant):
+    """(kare parcalari, global yollar). Yalnizca K1'deki baslangic noktasi varyanta gore degisir."""
+    x0 = KURDELE_X1 - 4 if varyant == "A" else M
+    parts = [
+        # (kare, renk, yerel noktalar)
+        (1, RED, [(x0, TOP_Y), (1080, TOP_Y)]),
+        (2, RED, [(0, TOP_Y), (FRAME_R, TOP_Y), (FRAME_R, FRAME_B), (1080, FRAME_B)]),
+        (3, RED, [(0, FRAME_B), (FRAME_R, FRAME_B), (FRAME_R, FRAME_T - H)]),
+        (3, WHITE, [(FRAME_R + H, FRAME_T), (1080, FRAME_T)]),
+        (4, WHITE, [(0, FRAME_T), (FRAME_R, FRAME_T), (FRAME_R, FRAME_B), (M, FRAME_B)]),
+    ]
+    glob = [
+        (RED, [(x0, TOP_Y), (1080 + FRAME_R, TOP_Y), (1080 + FRAME_R, FRAME_B),
+               (2160 + FRAME_R, FRAME_B), (2160 + FRAME_R, FRAME_T - H)]),
+        (WHITE, [(2160 + FRAME_R + H, FRAME_T), (3240 + FRAME_R, FRAME_T), (3240 + FRAME_R, FRAME_B),
+                 (3240 + M, FRAME_B)]),
+    ]
+    return parts, glob
+
+
+PANO, PANO_GLOBAL = pano_tanim("A")
+MODE = {"panoramik": False, "varyant": "A"}
 
 
 def _path(col, pts, pid=""):
@@ -181,10 +194,19 @@ def _path(col, pts, pid=""):
             f'stroke-width="{LINE_W}" stroke-linejoin="miter" stroke-linecap="butt"/>')
 
 
+def kurdele_gecis():
+    """A varyanti: kurdelenin ucundan cizgiye gradyanli kisa gecis (kurdele -> marka kirmizisi)."""
+    if MODE["varyant"] != "A":
+        return ""
+    return (f'<path id="kurdele-gecis" d="M{KURDELE_X0} {TOP_Y} L{KURDELE_X1} {TOP_Y}" fill="none" '
+            f'stroke="url(#kurdele-gradyan)" stroke-width="{LINE_W}" stroke-linecap="butt"/>')
+
+
 def pano_line(k):
     if MODE["panoramik"]:
         return ""  # panoramik dosyada cizgi en ustte, butun olarak cizilir
-    return "".join(_path(col, pts) for kk, col, pts in PANO if kk == k)
+    out = "".join(_path(col, pts) for kk, col, pts in PANO if kk == k)
+    return out + (kurdele_gecis() if k == 1 else "")
 
 
 def check_pano():
@@ -218,22 +240,53 @@ def label(text, size=40):
 
 # --- Kareler ------------------------------------------------------------------
 def kare1():
+    return kare1_A() if MODE["varyant"] == "A" else kare1_B()
+
+
+def kapak_gorsel(href):
+    # Kapak gorseli katmani: gorseli degistirmek icin yalnizca href degisir.
+    return (f'<g id="kapak-gorsel"><image href="{href}" x="0" y="0" width="1080" height="1080" '
+            f'preserveAspectRatio="xMidYMid slice"/></g>')
+
+
+def kare1_A():
+    """Numune susu: kurdele panoramik cizgiye donusur. 2027 iki satir, soldaki siyah boslukta."""
     s = []
     s.append(f'<rect width="1080" height="1080" fill="{DARK}"/>')
-    # Kapak gorseli katmani. Dendrit fotografi gelince asagidaki <use> satirini su satirla degistirin:
-    # <image href="kapak-dendrit.jpg" x="0" y="0" width="1080" height="1080" preserveAspectRatio="xMidYMid slice"/>
-    s.append('<g id="kapak-gorsel"><use href="#yer-tutucu-nokta-deseni"/></g>')
-    # Fotograf geldiginde metin okunurlugu icin karartma (duz zeminde gorunmez)
+    s.append(kapak_gorsel("kapak-numune-susu-duzeltilmis.jpg"))
     s.append('<rect id="kapak-karartma" width="1080" height="1080" fill="url(#kapak-gradyan)"/>')
-    s.append(label("SEASON’S GREETINGS"))
-    # Kirmizi dikey blok: "2027" ile ayni hizada
-    size = 400
-    base = 440
+    s.append(label("SEASON\u2019S GREETINGS"))
+    size, lh = 380, 300
+    cap = 0.676 * size
+    b1 = 180 + cap
+    b2 = b1 + lh
+    s.append(f'<rect class="kirmizi-blok" x="0" y="{b1 - cap:.1f}" width="40" height="{b2 - b1 + cap:.1f}" fill="{RED}"/>')
+    s.append(text_block(["20", "27"], M + 34, b1, size, lh, "stencil", WHITE, 'letter-spacing="-6"'))
+    # 60 pt: susun sol kenarina (~560 pt) carpmadan sigar
+    s.append(f'<text class="light" x="{M + 40}" y="{b2 + 92:.1f}" font-size="60" fill="{WHITE}">Happy New Year</text>')
+    s.append(pano_line(1))
+    s.append(logo("beyaz"))
+    return s
+
+
+def kare1_B():
+    """Dendrit: 2027 sol ustte; kristalin dallari rakamlarin onune gecer (maskeli on katman)."""
+    s = []
+    s.append(f'<rect width="1080" height="1080" fill="{DARK}"/>')
+    s.append(kapak_gorsel("kapak-dendrit.jpg"))
+    s.append('<rect id="kapak-karartma" width="1080" height="1080" fill="url(#kapak-gradyan)"/>')
+    s.append('<rect id="kapak-karartma-alt" x="0" y="820" width="1080" height="260" fill="url(#kapak-gradyan-alt)"/>')
+    s.append(label("SEASON\u2019S GREETINGS"))
+    size, base = 400, 500
     cap = 0.676 * size
     s.append(f'<rect class="kirmizi-blok" x="0" y="{base - cap:.1f}" width="40" height="{cap:.1f}" fill="{RED}"/>')
     s.append(f'<text class="stencil" x="{M + 34}" y="{base}" font-size="{size}" fill="{WHITE}" '
              f'letter-spacing="-6">2027</text>')
-    s.append(f'<text class="light" x="{M + 40}" y="{base + 100}" font-size="67" fill="{WHITE}">Happy New Year</text>')
+    # On katman: kristal dallari (alfa maskeli, ayni gorselden; gorsel_hazirla.py)
+    x0, y0, x1, y1 = 360, 360, 2000, 1500
+    s.append(f'<g id="dendrit-on-katman"><image href="kapak-dendrit-on-katman.png" x="{x0 * IMG_S:.2f}" '
+             f'y="{y0 * IMG_S:.2f}" width="{(x1 - x0) * IMG_S:.2f}" height="{(y1 - y0) * IMG_S:.2f}"/></g>')
+    s.append(f'<text class="light" x="{M + 40}" y="{base + 96}" font-size="67" fill="{WHITE}">Happy New Year</text>')
     s.append(pano_line(1))
     s.append(logo("beyaz"))
     return s
@@ -261,9 +314,14 @@ def kare2():
     s.append(f'<rect x="{x}" y="{y - 26}" width="6" height="{39 * (len(tl) - 1) + 34}" fill="{RED}"/>')
     s.append(text_block(tl, x + 28, y, 29, 39, "bold", BLACK))
     # Tane yapisi seridi: kirmizi cizginin altinda, sag cerceveye kadar
-    gx0, gy0, gx1, gy1 = 0, PANO_Y + LINE_W / 2, FRAME_R - LINE_W / 2, FRAME_B
+    gx0, gy0, gx1, gy1 = 0, 590, FRAME_R - LINE_W / 2, FRAME_B
     s.append(f'<clipPath id="tane-kirpma"><rect x="{gx0}" y="{gy0}" width="{gx1 - gx0}" height="{gy1 - gy0}"/></clipPath>')
-    s.append(f'<g id="tane-yapisi" clip-path="url(#tane-kirpma)">'
+    # ust kenarda yumusak gecis: taneler beyaz zeminden yavasca belirir
+    s.append(f'<linearGradient id="tane-solma" gradientUnits="userSpaceOnUse" x1="0" y1="{gy0}" x2="0" y2="{gy0 + 130}">'
+             '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>'
+             f'<mask id="tane-maske" maskUnits="userSpaceOnUse" x="{gx0}" y="{gy0}" width="{gx1 - gx0}" height="{gy1 - gy0}">'
+             f'<rect x="{gx0}" y="{gy0}" width="{gx1 - gx0}" height="{gy1 - gy0}" fill="url(#tane-solma)"/></mask>')
+    s.append(f'<g id="tane-yapisi" clip-path="url(#tane-kirpma)" mask="url(#tane-maske)">'
              f'<rect x="{gx0}" y="{gy0}" width="{gx1 - gx0}" height="{gy1 - gy0}" fill="{WHITE}"/>'
              f'<path d="{grain_paths(gx0, gy0, gx1, gy1)}" fill="none" stroke="{BLACK}" stroke-width="1.6" '
              f'stroke-linecap="round"/></g>')
@@ -324,14 +382,24 @@ def page(k, body, defs=""):
 
 
 def main():
-    check_pano()
+    global PANO, PANO_GLOBAL
     rel = lambda f: Path("../../../musteriler/metkon/varliklar/fonts") / f
     defs1 = ('<defs>'
-             f'<g id="yer-tutucu-nokta-deseni">{sphere_dots(1060, 770, 330, WHITE, 0.4, step=13, rmax=0.08)}</g>'
+             # metin okunurlugu icin karartma: soldan saga
              '<linearGradient id="kapak-gradyan" x1="0" y1="0" x2="1" y2="0">'
-             f'<stop offset="0" stop-color="{DARK}" stop-opacity="0.85"/>'
-             f'<stop offset="0.6" stop-color="{DARK}" stop-opacity="0.35"/>'
-             f'<stop offset="1" stop-color="{DARK}" stop-opacity="0"/></linearGradient>'
+             f'<stop offset="0" stop-color="{DARK}" stop-opacity="0.75"/>'
+             f'<stop offset="0.45" stop-color="{DARK}" stop-opacity="0.35"/>'
+             f'<stop offset="0.7" stop-color="{DARK}" stop-opacity="0"/></linearGradient>'
+             # B: logonun okunmasi icin alttan karartma
+             '<linearGradient id="kapak-gradyan-alt" x1="0" y1="0" x2="0" y2="1">'
+             f'<stop offset="0" stop-color="{DARK}" stop-opacity="0"/>'
+             f'<stop offset="0.6" stop-color="{DARK}" stop-opacity="0.8"/>'
+             f'<stop offset="1" stop-color="{DARK}" stop-opacity="0.9"/></linearGradient>'
+             # A: kurdele -> cizgi gecisi (kurdelenin duzeltilmis kirmizisindan marka kirmizisina)
+             f'<linearGradient id="kurdele-gradyan" gradientUnits="userSpaceOnUse" x1="{KURDELE_X0}" y1="0" '
+             f'x2="{KURDELE_X1}" y2="0"><stop offset="0" stop-color="#C80A0E" stop-opacity="0"/>'
+             f'<stop offset="0.5" stop-color="#D8060A" stop-opacity="0.9"/>'
+             f'<stop offset="1" stop-color="{RED}" stop-opacity="1"/></linearGradient>'
              '</defs>')
     head = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -352,30 +420,36 @@ text {{ font-kerning: normal; }}
 </style></head>
 <body>
 """
-    # 1) 4 sayfalik dosya: her kare ayri sayfa, cizgi kare sinirlarinda bolunmus
-    MODE["panoramik"] = False
-    html = (head.replace("PAGEW PAGEH", "1440px 1440px")
-            + "<!-- 4320 x 1080 pt panoramik tuval, 4 kareye bolunmus. Birimler pt. Uretim: uret.sh -->\n"
-            + page(1, kare1(), defs1) + page(2, kare2()) + page(3, kare3()) + page(4, kare4())
-            + "\n</body></html>\n")
-    # 2) Tek sayfalik panoramik dosya (4320 x 1080 pt): cizgi iki butun yol olarak en ustte
-    MODE["panoramik"] = True
-    groups = []
-    for k, fn in enumerate((kare1, kare2, kare3, kare4), start=1):
-        groups.append(f'<g id="kare-{k}" transform="translate({1080 * (k - 1)} 0)" '
-                      f'clip-path="url(#kare-kirp)">' + "".join(fn()) + "</g>")
-    line = (f'<g id="panoramik-cizgi">{_path(PANO_GLOBAL[0][0], PANO_GLOBAL[0][1], "cizgi-kirmizi")}'
-            f'{_path(PANO_GLOBAL[1][0], PANO_GLOBAL[1][1], "cizgi-beyaz")}</g>')
-    pano = (head.replace("PAGEW PAGEH", "5760px 1440px")
-            + "<!-- Tek parca 4320 x 1080 pt panoramik tuval. Birimler pt. Uretim: uret.sh -->\n"
-            + '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4320 1080" width="5760" height="1440">'
-            + defs1.replace("</defs>", '<clipPath id="kare-kirp"><rect width="1080" height="1080"/></clipPath></defs>')
-            + "".join(groups) + line + "</svg>\n</body></html>\n")
-    MODE["panoramik"] = False
-    (HERE / "carousel-panoramik.html").write_text(pano)
-    (HERE / "carousel.html").write_text(html)
-    print("carousel.html + carousel-panoramik.html yazildi")
-
+    for varyant, ek in (("A", ""), ("B", "-B")):
+        MODE["varyant"] = varyant
+        PANO, PANO_GLOBAL = pano_tanim(varyant)
+        check_pano()
+        # 1) 4 sayfalik dosya: her kare ayri sayfa, cizgi kare sinirlarinda bolunmus
+        MODE["panoramik"] = False
+        html = (head.replace("PAGEW PAGEH", "1440px 1440px")
+                + f"<!-- Varyant {varyant}. 4320 x 1080 pt panoramik tuval, 4 kareye bolunmus. Birimler pt. Uretim: uret.sh -->\n"
+                + page(1, kare1(), defs1) + page(2, kare2()) + page(3, kare3()) + page(4, kare4())
+                + "\n</body></html>\n")
+        # 2) Tek sayfalik panoramik dosya (4320 x 1080 pt): cizgi iki butun yol olarak en ustte
+        MODE["panoramik"] = True
+        groups = []
+        for k, fn in enumerate((kare1, kare2, kare3, kare4), start=1):
+            groups.append(f'<g id="kare-{k}" transform="translate({1080 * (k - 1)} 0)" '
+                          f'clip-path="url(#kare-kirp)">' + "".join(fn()) + "</g>")
+        line = (f'<g id="panoramik-cizgi">{kurdele_gecis()}'
+                f'{_path(PANO_GLOBAL[0][0], PANO_GLOBAL[0][1], "cizgi-kirmizi")}'
+                f'{_path(PANO_GLOBAL[1][0], PANO_GLOBAL[1][1], "cizgi-beyaz")}</g>')
+        pano = (head.replace("PAGEW PAGEH", "5760px 1440px")
+                + f"<!-- Varyant {varyant}. Tek parca 4320 x 1080 pt panoramik tuval. Birimler pt. Uretim: uret.sh -->\n"
+                + '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4320 1080" width="5760" height="1440">'
+                + defs1.replace("</defs>", '<clipPath id="kare-kirp"><rect width="1080" height="1080"/></clipPath></defs>')
+                + "".join(groups) + line + "</svg>\n</body></html>\n")
+        MODE["panoramik"] = False
+        (HERE / f"carousel{ek}.html").write_text(html)
+        (HERE / f"carousel{ek}-panoramik.html").write_text(pano)
+        print(f"carousel{ek}.html + carousel{ek}-panoramik.html yazildi")
+    MODE["varyant"] = "A"
+    PANO, PANO_GLOBAL = pano_tanim("A")
 
 if __name__ == "__main__":
     main()
