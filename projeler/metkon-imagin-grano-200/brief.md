@@ -12,3 +12,8 @@
 3. HOW IT WORKS · **Detect. Measure. Report.** · 01 Grain boundaries are detected automatically · 02 Grain size is calculated from the boundaries · 03 Results follow the method of the standard
 4. TWO METHODS · **Pick the one your spec calls for.** · Intercept: Counts intersections in each field, then calculates with the Abrams three-circle or linear method. · Area: Measures the area of each grain and sorts grains into fractions.
 5. STANDARDS · ASTM E112 · EN ISO 643 · **Standards-based grain size, ready for your next audit.** · Request a demo
+
+## Kararlar
+- Zemin: lacivert #0B1A3A (kullanıcı: "lacivert kullan").
+- Mikroyapı fotoğrafı yapay zekâyla üretildi (kullanıcı kartta "AI ile üret" seçti, 12 kredi): `gorsel/mikroyapi-ferrit.jpg`. Tespit edilen sınırlar bu fotoğraftan OpenCV ile çıkarılıp vektör olarak bindirilir.
+- 5 kare korunur (kaynakla aynı sayı). Son karede QR → ürün sayfası.
