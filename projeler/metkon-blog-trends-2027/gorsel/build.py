@@ -24,7 +24,6 @@ LOGO_DIR = ROOT / "musteriler/metkon/varliklar"
 RED = "#F20000"
 WHITE = "#FFFFFF"
 NAVY = "#0B1A3A"
-SOFT = "#C9D2E3"      # aciklama metni icin hafif kirik beyaz (lacivertte 11:1)
 LINE_W = 8
 M = 64
 TX = 106              # metin sol hizasi (referanslarda ~106 pt)
@@ -229,21 +228,26 @@ def ic_laminate():
 
 
 def ic_pcb():
-    # kesitlenmis lehim baglantisi: ust bilesen, kirmizi lehim kubbeleri, PCB katmanlari
-    return (f'<rect x="12" y="10" width="48" height="12" rx="1.5" {G}/>'
-            f'<path d="M18 22 V24 M54 22 V24" {G}/>'
-            f'<path d="M12 38 C12 27 26 27 26 38 Z M46 38 C46 27 60 27 60 38 Z" {R_}/>'
-            f'<path d="M4 38 H68 M4 48 H68 M4 58 H68 M4 66 H68 M4 38 V66 M68 38 V66" {G}/>'
-            f'<path d="M36 48 V66" {G} stroke-dasharray="2.5 3.5"/>')
+    # paket kesiti: ustte cip, katmanli alt tas, yariya kesilmis via (kaplamali duvarlar),
+    # kirmizi kesit cizgisi (A-A gosterimi gibi uclari kisa capali)
+    lay = "".join(f'<path d="M6 {y} H29 M43 {y} H66" {G}/>' for y in (35, 46))
+    return (f'<rect x="16" y="8" width="40" height="10" rx="1.5" {G}/>'
+            f'<rect x="6" y="24" width="60" height="34" rx="1.5" {G}/>' + lay +
+            f'<path d="M29 24 V58 M43 24 V58" {G}/>'
+            f'<path d="M24 24 H48 M24 58 H48" {G}/>'
+            f'<path d="M36 2 V70" {R_} stroke-dasharray="5 3.5"/>'
+            f'<path d="M30 2 H42 M30 70 H42" {R_}/>')
 
 
 def ic_am():
-    # eklemeli uretim: katman katman parca + kirmizi lazer/nozul
-    lay = "".join(f'<path d="M{14 + i * 2.5} {62 - i * 7} H{58 - i * 2.5}" {G}/>' for i in range(5))
-    return (lay + f'<path d="M12 66 H60" {G}/>'
-            f'<path d="M30 6 H42 L39 16 H33 Z" {R_}/>'
-            f'<path d="M36 16 V30" {R_} stroke-dasharray="3 3"/>'
-            f'<circle cx="36" cy="34" r="2" fill="{RED}"/>')
+    # eklemeli uretim: taban plakasi, katman katman yukselen parca, kirmizi lazer
+    lay = "".join(f'<path d="M{20.3 - (y - 26) * 0.0 + (60 - y) * 0.235:.2f} {y} H{51.7 + (y - 60) * 0.235 + 0:.2f}" {G}/>'
+                  for y in (34, 42, 50))
+    return (f'<path d="M6 60 H66 V66 H6 Z" {G}/>'
+            f'<path d="M14 60 L22 26 H50 L58 60" {G}/>' + lay +
+            f'<path d="M30 3 H42 L39 11 H33 Z" {R_}/>'
+            f'<path d="M36 11 V20" {R_} stroke-dasharray="3 2.5"/>'
+            f'<path d="M30 26 H42" stroke="{RED}" stroke-width="3.5" stroke-linecap="round"/>')
 
 
 def ic_chem():
@@ -267,7 +271,7 @@ TRENDS = [
     ("01", "AI image analysis moves from pilot to validated routine",
      "The question is no longer whether it works, but whether results survive an audit.", ic_ai),
     ("02", "Automation becomes a knowledge-retention strategy",
-     "Stored methods let a new technician match a veteran's results.", ic_cycle),
+     "Stored methods let a new technician match a veteran’s results.", ic_cycle),
     ("03", "Defense ramp-up puts throughput and traceability first",
      "Sample preparation is often the hidden bottleneck.", ic_trace),
     ("04", "Grid and data center demand brings electrical steel and copper into focus",
@@ -282,9 +286,9 @@ TRENDS = [
 
 # Foto yerlesimi: (dx, dy, olcek). Sol taraf zaten bos; nesneler metin sutununun disina kaydirildi.
 PHOTO = {1: ("k1-mikroskop.jpg", 180, 0, 1.0),
-         2: ("k2-numune-sirasi.jpg", 250, 0, 1.0),
-         3: ("k3-pcb-kesit.jpg", 250, 80, 0.95),
-         4: ("k4-laptop.jpg", 300, 120, 0.9)}
+         2: ("k2-numune-sirasi.jpg", 285, 20, 1.0),
+         3: ("k3-pcb-kesit.jpg", 300, 150, 0.9),
+         4: ("k4-laptop-r1.jpg", 300, 120, 0.9)}  # k4: sag alttaki numuneler yerel rotusla silindi}
 
 
 def bg(k):
@@ -294,13 +298,13 @@ def bg(k):
 
 def kare1():
     s = bg(1)
-    s.append(kicker("NEW ON THE BLOG", 172, 30))
+    s.append(kicker("NEW ON THE BLOG", 160, 30))
     hs, lh = 82, 90
     lines = [[("7", RED), (" metallography", WHITE)], [("trends to watch", WHITE)],
              [("in ", WHITE), ("2027", RED)]]
     for ln in lines:
         assert text_w("".join(p for p, _ in ln), F_STENCIL, hs) < 600
-    y0 = 172 + 36 + hs * CAP
+    y0 = 160 + 36 + hs * CAP
     tx = ['<text class="stencil" font-size="%d">' % hs]
     for i, ln in enumerate(lines):
         tx.append(f'<tspan x="{TX}" y="{y0 + i * lh:.2f}">' +
@@ -318,62 +322,88 @@ def kare1():
     y += 42 * (len(bl) - 1) + 50
     ll = wrap_dengeli("More parts to qualify. Fewer experienced technicians. Tighter audits. "
                       "Labs need results that are fast, repeatable and defensible.", F_LIGHT, 28, 560)
-    s.append(text_block(ll, TX, y, 28, 38, "light", SOFT))
+    s.append(text_block(ll, TX, y, 28, 38, "light", WHITE).replace('fill="#FFFFFF">', f'fill="#FFFFFF" fill-opacity="{DESC_OP}">', 1))
     last = y + 38 * (len(ll) - 1)
     assert last < FRAME_B - 40, last
     s.append(frame(L_FRAME))
     s.append(logo())
-    # Swipe + vektor ok (sag alt, cercevenin altinda)
-    sw = text_w("Swipe", F_BOLD, 26)
-    ax1 = 1016
-    ax0 = ax1 - 46
-    s.append(t(ax0 - 14, 1010, "Swipe", 26, "bold", WHITE, "end"))
-    s.append(f'<path d="M{ax0} 1001 H{ax1} M{ax1 - 11} 990 L{ax1} 1001 L{ax1 - 11} 1012" fill="none" '
-             f'stroke="{RED}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>')
+    s += swipe()
     return s
 
 
-TS, TLH = 31, 37        # trend basligi
-DS, DLH = 25, 32        # trend aciklamasi
-COL_X = 214             # metin sutunu
-COL_W = 520             # sag kenar ~734 (%68)
+def swipe():
+    """Sag alt: "Swipe" + vektor ok (Mic 32'de → yok), cercevenin altinda."""
+    ax1 = 1016
+    ax0 = ax1 - 46
+    return [t(ax0 - 14, 1010, "Swipe", 26, "bold", WHITE, "end"),
+            f'<path d="M{ax0} 1001 H{ax1} M{ax1 - 11} 990 L{ax1} 1001 L{ax1 - 11} 1012" fill="none" '
+            f'stroke="{RED}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>']
 
 
-def trend_rows(items, y_top, y_bot):
+def wrap_sutun(s_, fname, size, maxw):
+    """Sutun genisliginde greedy kirilim; son satir tek kelimeyse onceki satirdan kelime indirilir."""
+    lines = [ln.split(" ") for ln in wrap(s_, fname, size, maxw)]
+    while len(lines) > 1 and len(lines[-1]) < 2 and len(lines[-2]) > 2:
+        lines[-1].insert(0, lines[-2].pop())
+    # tek harfli kelime ("a", "A") satir sonunda kalmaz
+    for i in range(len(lines) - 1):
+        if len(lines[i][-1]) == 1 and lines[i][-1].isalpha() and len(lines[i]) > 2:
+            lines[i + 1].insert(0, lines[i].pop())
+    lines = [ln for ln in lines if ln]
+    out = [" ".join(ln) for ln in lines]
+    assert all(text_w(ln, fname, size) <= maxw + 0.01 for ln in out), out  # (indirilen kelime tasarsa hata)
+    assert len(out) == 1 or all(len(ln.split(" ")) >= 2 for ln in out), out   # yetim kelime yok
+    assert " ".join(out) == s_, (out, s_)
+    return out
+
+
+COL_X = 214             # metin sutunu (basliklar ve aciklamalar ayni genislikte)
+BD = 9                  # baslik ile aciklama arasi ek bosluk
+DESC_OP = 0.85          # aciklama: %85 opak beyaz
+# kare: (baslik pt, satir araligi, aciklama pt, satir araligi, sutun genisligi, ayirici sonu, ust, satir boslugu)
+TREND_AYAR = {2: (34, 38, 27, 32, 520, COL_X + 520, 206, 27),
+              3: (35, 41, 29, 35, 456, 680, 212, None)}
+
+
+def trend_rows(k, items, y_bot):
+    ts, tlh, ds, dlh, colw, div_end, y_top, gap = TREND_AYAR[k]
     blocks = []
     for num, head, desc, fn in items:
-        hl = wrap_dengeli(head, F_BOLD, TS, COL_W)
-        dl = wrap_dengeli(desc, F_LIGHT, DS, COL_W)
-        h = TS * CAP + TLH * (len(hl) - 1) + 14 + DLH * len(dl) - (DLH - DS * 0.25)
-        h = max(h, 118)
+        hl = wrap_sutun(head, F_BOLD, ts, colw)
+        dl = wrap_sutun(desc, F_LIGHT, ds, colw)
+        # ilk satir buyuk harf ustunden son aciklama satirinin alt payina kadar
+        h = ts * CAP + tlh * (len(hl) - 1) + BD + dlh * len(dl) + ds * 0.25
+        h = max(h, 2 + 24 + 72 - 0)      # numara + ikon sutunu
         blocks.append((num, hl, dl, fn, h))
     total = sum(b[4] for b in blocks)
-    gap = (y_bot - y_top - total) / (len(blocks) - 1)
-    assert gap >= 34, gap
-    gap = min(gap, 96)
+    if gap is None:                     # bos alani esit dagit
+        gap = min((y_bot - y_top - total) / (len(blocks) - 1), 90)
     out, y = [], y_top
     for i, (num, hl, dl, fn, h) in enumerate(blocks):
         if i:
-            # ince ayirici
-            out.append(f'<path d="M{TX} {y - gap / 2:.2f} H{COL_X + COL_W}" stroke="{WHITE}" '
+            out.append(f'<path d="M{TX} {y - gap / 2:.2f} H{div_end}" stroke="{WHITE}" '
                        f'stroke-opacity="0.22" stroke-width="1"/>')
-        base = y + TS * CAP
+        base = y + ts * CAP
         out.append(t(TX, base + 2, num, 38, "stencil", RED))
         out.append(icon(fn, TX, base + 24, 72))
-        out.append(text_block(hl, COL_X, base, TS, TLH, "bold", WHITE))
-        out.append(text_block(dl, COL_X, base + TLH * (len(hl) - 1) + 14 + DLH, DS, DLH, "light", SOFT))
+        out.append(text_block(hl, COL_X, base, ts, tlh, "bold", WHITE))
+        out.append(text_block(dl, COL_X, base + tlh * (len(hl) - 1) + BD + dlh, ds, dlh, "light", WHITE)
+                   .replace('fill="#FFFFFF">', f'fill="#FFFFFF" fill-opacity="{DESC_OP}">', 1))
         y += h + gap
-    return out, y - gap
+    end = y - gap
+    print(f"K{k}: satir boslugu {gap:.1f} pt, icerik sonu y {end:.1f}")
+    return out, end
 
 
 def kare_trend(k, items, label):
     s = bg(k)
-    s.append(kicker(label, 172, 30))
-    rows, end = trend_rows(items, 232, 872 if len(items) == 4 else 800)
+    s.append(kicker(label, 160, 30))
+    rows, end = trend_rows(k, items, 880)
     s += rows
     assert end < FRAME_B - 30, end
     s.append(frame(L_FRAME))
     s.append(logo())
+    s += swipe()
     return s
 
 
@@ -426,10 +456,10 @@ def badge():
 
 def kare4():
     s = bg(4)
-    s.append(kicker("READ THE FULL ARTICLE", 172, 30))
+    s.append(kicker("READ THE FULL ARTICLE", 160, 30))
     hs, lh = 62, 70
     hl = wrap_dengeli("Get the 2027 lab planning checklist, actions for each trend and FAQs.", F_STENCIL, hs, 600)
-    y = 172 + 34 + hs * CAP
+    y = 160 + 34 + hs * CAP
     s.append(text_block(hl, TX, y, hs, lh, "stencil", WHITE))
     top = y - hs * CAP - 4
     bot = y + lh * (len(hl) - 1) + 4
