@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mikroyapidan tane sinirlarini gercekten cikarir (OpenCV):
-gri -> adaptif esik -> morfoloji -> iskelet (Zhang-Suen) -> taneler (bagli bilesenler)
+gri -> Hessian cizgi guclendirme -> adaptif esik -> morfoloji -> iskelet (Zhang-Suen) -> kopru -> watershed
 -> cv2.findContours + approxPolyDP ile vektor poligonlar. Cikti: analiz.json (kaynak px koordinatlari).
 Yapay zeka yok, kredi yok. Kullanim: python3 analiz.py
 """
@@ -42,6 +42,7 @@ def zhang_suen(img):
     return im[1:-1, 1:-1]
 
 
+RIDGE_C = 6
 NB8 = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
 
 
@@ -106,8 +107,16 @@ def main():
     g = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
     H, W = g.shape
     g = cv2.GaussianBlur(g, (5, 5), 0)
-    # 1) adaptif esik: tane sinirlari yakin cevresinden koyu
-    th = cv2.adaptiveThreshold(g, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 21, 4)
+    # 0) cizgi (ridge) guclendirme: Hessian'in buyuk ozdegeri, sigma 2 px. Ince koyu sinirlari,
+    #    soluk olanlar dahil, sureklilik bozulmadan one cikarir; tane ici dokuyu bastirir.
+    gf = cv2.GaussianBlur(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 2.0)
+    xx = cv2.Sobel(gf, cv2.CV_32F, 2, 0, ksize=5)
+    yy = cv2.Sobel(gf, cv2.CV_32F, 0, 2, ksize=5)
+    xy = cv2.Sobel(gf, cv2.CV_32F, 1, 1, ksize=5)
+    ridge = np.clip((xx + yy) / 2 + np.sqrt(((xx - yy) / 2) ** 2 + xy ** 2), 0, None)
+    ridge = (ridge / np.percentile(ridge, 99.5) * 255).clip(0, 255).astype(np.uint8)
+    # 1) adaptif esik: cizgi tepkisi yerel ortalamanin belirgin ustunde olan pikseller
+    th = cv2.adaptiveThreshold(ridge, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 41, -RIDGE_C)
     # 2) morfoloji: tek piksel gurultuyu ac, ince kopukluklari kapat, kucuk lekeleri (por, kir) at
     th = cv2.morphologyEx(th, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(th, 8)
@@ -130,6 +139,18 @@ def main():
     mk = mk.astype(np.int32)
     elev = cv2.cvtColor(g, cv2.COLOR_GRAY2BGR)
     elev[skb == 1] = 0
+    mk0 = mk.copy()
+    cv2.watershed(elev, mk)
+    # serit/kirintilari (cok kucuk ya da cok ince bolgeler) at: isaretcisini sil, watershed'i yinele
+    lab0 = np.where(mk > 0, mk, 0)
+    ar = np.bincount(lab0.ravel(), minlength=n).astype(float)
+    per = np.bincount(lab0[:, :-1][mk[:, :-1] != mk[:, 1:]].ravel(), minlength=n) + \
+        np.bincount(lab0[:-1, :][mk[:-1, :] != mk[1:, :]].ravel(), minlength=n)
+    comp = 4 * np.pi * ar / np.maximum(per.astype(float), 1) ** 2
+    bad = (ar < 900) | ((ar < 6000) & (comp < 0.22))
+    bad[0] = False
+    print("atilan serit/kirinti:", int(bad[1:].sum()))
+    mk = np.where(bad[mk0], 0, mk0).astype(np.int32)
     cv2.watershed(elev, mk)
     lab = np.where(mk > 0, mk, 0).astype(np.int32)
     areas = np.bincount(lab.ravel(), minlength=n)

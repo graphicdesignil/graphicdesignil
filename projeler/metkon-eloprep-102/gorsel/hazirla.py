@@ -48,7 +48,8 @@ o.save(OUT / "urun-dekupe.png", optimize=True)
 print("urun-dekupe.png", o.size, "kirpma", bb)
 
 for f in ["7-HMI-Touch-Screen-Controls-2.png", "user-friendly-1.png", "Dual-Polishing-Etching-Units.png",
-          "External-Etching-Unit.png", "Exchangeable-Electrolyte-Container.png"]:
+          "External-Etching-Unit.png", "Exchangeable-Electrolyte-Container.png",
+          "easy-operation-5.png", "external-system.png", "Fully-Automatic-Operation-Cycle.png"]:
     p = Image.open(SRC / f).convert("RGB")
     p.save(OUT / (Path(f).stem + ".jpg"), quality=93, subsampling=0)
     print(f, p.size)

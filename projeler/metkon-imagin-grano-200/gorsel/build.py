@@ -42,6 +42,7 @@ def uid(p):
 # --- Gorunum: kaynak px dikdortgeni -> hedef pt dikdortgeni ---------------------------------
 class View:
     def __init__(self, name, src, dst):
+        assert src[0] >= 0 and src[1] >= 0 and src[0] + src[2] <= A["W"] and src[1] + src[3] <= A["H"], (name, src)
         """src = (sx, sy, sw, sh) kaynak px; dst = (dx, dy, dw) pt. En-boy orani src'den."""
         self.name = name
         self.sx, self.sy, self.sw, self.sh = src
@@ -99,6 +100,21 @@ def junctions(v):
     return out
 
 
+def reticle(cx, cy, r, skip=()):
+    """Ince beyaz halka + olcek cizgileri (rakamsiz). skip: atlanacak aci araliklari (derece)."""
+    rr = r + 16
+    ticks = []
+    for i in range(0, 360, 5):
+        if any(a0 <= i <= a1 for a0, a1 in skip):
+            continue
+        a = math.radians(i)
+        L = 14 if i % 30 == 0 else 7
+        ticks.append(f"M{cx + rr * math.cos(a):.1f} {cy + rr * math.sin(a):.1f} "
+                     f"L{cx + (rr + L) * math.cos(a):.1f} {cy + (rr + L) * math.sin(a):.1f}")
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{WHITE}" stroke-width="2"/>'
+            f'<path d="{" ".join(ticks)}" stroke="{WHITE}" stroke-opacity="0.55" stroke-width="1.6"/>')
+
+
 # --- K1 kapak: mikroskop gorus alani, yarisi ham yarisi tespit katmani -----------------------
 def kare1():
     s = [f'<rect width="1080" height="1080" fill="{NAVY}"/>']
@@ -130,16 +146,7 @@ def kare1():
     s.append(f'<path d="M{cx - ux * r:.1f} {cy - uy * r:.1f} L{cx + ux * r:.1f} {cy + uy * r:.1f}" '
              f'stroke="{WHITE}" stroke-width="3"/>')
     s.append("</g>")
-    # retikul halkasi: ince beyaz halka + olcek cizgileri (rakamsiz)
-    rr = r + 16
-    s.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{WHITE}" stroke-width="2"/>')
-    ticks = []
-    for i in range(0, 360, 5):
-        a = math.radians(i)
-        L = 14 if i % 30 == 0 else 7
-        ticks.append(f"M{cx + rr * math.cos(a):.1f} {cy + rr * math.sin(a):.1f} "
-                     f"L{cx + (rr + L) * math.cos(a):.1f} {cy + (rr + L) * math.sin(a):.1f}")
-    s.append(f'<path d="{" ".join(ticks)}" stroke="{WHITE}" stroke-opacity="0.55" stroke-width="1.6"/>')
+    s.append(reticle(cx, cy, r, skip=[(165, 200)]))   # sol: alt baslikla cakismasin
     # tarama cizgisinin uclarinda kirmizi isaret
     for sg in (1, -1):
         ex, ey = cx + ux * (r + 40) * sg, cy + uy * (r + 40) * sg
@@ -236,16 +243,18 @@ def kare2():
 
 
 # --- K3 HOW IT WORKS ---------------------------------------------------------------------------
-TONES = [0.85, 0.6, 0.38, 0.16]
+TONES = [(RED, 0.9), (RED, 0.5), (WHITE, 0.28), (NAVY, 0.0)]   # kucukten buyuge 4 alan sinifi
 
 
 def area_fill(v):
-    areas = np.array([g["area"] for g in GRAINS if not g["edge"]])
+    areas = np.array([g["area"] for g in v.grains() if not g["edge"]])   # siniflar gorunen tanelerden
     qs = np.quantile(areas, [0.25, 0.5, 0.75])
     out = []
     for g in v.grains(20):
         b = int(np.searchsorted(qs, g["area"]))
-        out.append(f'<path d="{v.poly_d(g)}" fill="{RED}" fill-opacity="{TONES[b]}"/>')
+        c, a = TONES[b]
+        if a:
+            out.append(f'<path d="{v.poly_d(g)}" fill="{c}" fill-opacity="{a}"/>')
     return "".join(out)
 
 
@@ -263,7 +272,7 @@ def kare3():
              ("03", "Results follow the method of the standard")]
     y_top, rh, gap = 318, 176, 22
     px, pw = 600, 955 - 600
-    src = (760, 1300, 600, int(600 * rh / pw))
+    src = (60, 1480, 900, int(900 * rh / pw))
     cr = 34
     ccx = TX + cr
     # adimlari baglayan dikey kirmizi cizgi
@@ -316,7 +325,9 @@ def circle_hits(cx, cy, r):
             while j < n and on[j]:
                 j += 1
             tm = th[(i + j - 1) // 2] if j - i < n else 0
-            hits.append((cx + r * math.cos(tm), cy + r * math.sin(tm)))
+            p = (cx + r * math.cos(tm), cy + r * math.sin(tm))
+            if not hits or math.dist(p, hits[-1]) > 22:       # ayni sinirin cift kesisimi tek sayilir
+                hits.append(p)
             i = j
         else:
             i += 1
@@ -336,11 +347,11 @@ def kare4():
     cards = [("Intercept", "Counts intersections in each field, then calculates with the Abrams three-circle "
               "or linear method."),
              ("Area", "Measures the area of each grain and sorts grains into fractions.")]
-    iy, ih = bot + 52, 300
+    iy, ih = bot + 52, 370
     for i, (head, desc) in enumerate(cards):
         x = TX + i * (cw + g_)
         side = 1000
-        src = (520 + i * 40, 1050 - i * 0, side, int(side * ih / cw))
+        src = (40, 1120, side, int(side * ih / cw))
         v = View(f"k4-{head.lower()}", src, (x, iy, cw))
         cid, cdef = v.rect_clip(12)
         s.append(cdef + f'<g clip-path="url(#{cid})">' + v.image())
@@ -388,17 +399,6 @@ def pill(x, y, label, size=30):
 
 def kare5():
     s = [f'<rect width="1080" height="1080" fill="{NAVY}"/>']
-    # sag ustte tespit agi, lacivert zemine eriyen (yalnizca kirmizi yollar + soluk foto)
-    v = View("k5-ag", (1000, 300, 1048, 1048), (440, -60, 700))
-    mid = uid("maske")
-    gid = uid("grad")
-    s.append(f'<radialGradient id="{gid}" cx="0.72" cy="0.32" r="0.62">'
-             f'<stop offset="0" stop-color="#fff" stop-opacity="1"/>'
-             f'<stop offset="0.55" stop-color="#fff" stop-opacity="0.55"/>'
-             f'<stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
-             f'<mask id="{mid}" maskContentUnits="userSpaceOnUse"><rect x="{v.dx}" y="{v.dy}" width="{v.dw}" '
-             f'height="{v.dh}" fill="url(#{gid})"/></mask>')
-    s.append(f'<g mask="url(#{mid})" opacity="0.5">{v.image()}{dim(v, 0.8)}{v.boundaries(RED, 2.2)}</g>')
     s.append(kicker("STANDARDS", 160, 30))
     x = TX
     for lab in ("ASTM E112", "EN ISO 643"):
@@ -417,6 +417,14 @@ def kare5():
     from ortak import BX0, BY0
     s.append(frame([(M, FRAME_B), (BX0, FRAME_B)]))
     s.append(frame([(FRAME_R, BY0), (FRAME_R, 0)]))
+    # sag altta tam tespit katmanli gorus alani (kapaktaki merceğin "sonuc" hali); rozet onun onunde
+    cx, cy, r = 830, 760, 290
+    v = View("k5-gorus-alani", (900, 260, 1100, 1100), (cx - r, cy - r, 2 * r))
+    clip = uid("daire")
+    s.append(f'<clipPath id="{clip}"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>')
+    s.append(f'<g clip-path="url(#{clip})">{v.image()}{dim(v, 0.78)}{v.boundaries(RED, 2.2)}'
+             + "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{WHITE}"/>' for x, y in junctions(v)) + "</g>")
+    s.append(reticle(cx, cy, r))
     s += badge()
     s.append(logo())
     return s
