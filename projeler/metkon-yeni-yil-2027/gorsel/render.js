@@ -21,7 +21,9 @@ async function open(browser, file, vw, vh, scale) {
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
-  for (const ek of ['', '-B']) {
+  // VARYANT=A veya VARYANT=B ile tek varyant uretilebilir
+  const sec = { A: [''], B: ['-B'] }[process.env.VARYANT] || ['', '-B'];
+  for (const ek of sec) {
     const NAME = BASE + ek;
     // 4 sayfalik PDF: 1440 CSS px = 15 in = 1080 pt
     let page = await open(browser, `carousel${ek}.html`, 1440, 1440);

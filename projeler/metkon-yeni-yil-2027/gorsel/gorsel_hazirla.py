@@ -56,6 +56,30 @@ def dendrit():
     print("dendrit on katman:", rgba.size)
 
 
+# A varyanti: kurdele ucunun cevresinden alinan on katman (px, 2000 x 2000 kaynakta)
+IGNE_CROP = (1560, 160, 1840, 260)
+
+
+def igne_on_katman():
+    """Kurdele ucu ve dal ignelerini (koyu arka plan haric) alfa maskesiyle ayirir.
+    Panoramik cizgi bu katmanin ARKASINDAN baslar: kurdelenin altindan cikip ignelerin
+    arasindan gecerek sag tarafta one cikar. Sag kenarda yumusak solma vardir."""
+    src = Image.open(HERE / "kapak-numune-susu-duzeltilmis.jpg").convert("RGB")
+    c = src.crop(IGNE_CROP)
+    a = np.asarray(c).astype(np.float32)
+    mx = a.max(-1)
+    alpha = np.clip((mx - 20) / 28, 0, 1)  # koyu arka plan (<20) saydam, igneler opak
+    w = a.shape[1]
+    fade = np.clip((w - 1 - np.arange(w)) / 80.0, 0, 1)  # son 80 px solar
+    alpha = alpha * fade[None, :]
+    al = Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7))
+    rgba = c.copy()
+    rgba.putalpha(al)
+    rgba.save(HERE / "kapak-numune-susu-on-katman.png", optimize=True)
+    print("igne on katman:", rgba.size)
+
+
 if __name__ == "__main__":
     kurdele()
+    igne_on_katman()
     dendrit()

@@ -38,7 +38,7 @@ TOP_Y = 112           # K1-K2 yatay panoramik cizgi y: A kapaginda kurdelenin uc
 # A varyanti: kurdelenin dalin uzerinden sarkan ucu kaynak gorselde x 1615-1658 px, y ~207 px
 # (2000 px -> 1080 pt: x 872-895 pt, y 112 pt). Cizgi bu uctan baslar; kisa bir gradyan gecisi
 # kurdeleyi cizgiye baglar.
-KURDELE_X0, KURDELE_X1 = 868, 900
+KURDELE_X0, KURDELE_X1 = 866, 900  # X0: cizgi baslangici (kurdele ucunun altinda)
 IMG_S = 1080 / 2000   # kaynak px -> pt
 
 # --- Font olcumu (satir kirmak icin) -----------------------------------------
@@ -165,7 +165,7 @@ H = LINE_W / 2
 
 def pano_tanim(varyant):
     """(kare parcalari, global yollar). Yalnizca K1'deki baslangic noktasi varyanta gore degisir."""
-    x0 = KURDELE_X1 - 4 if varyant == "A" else M
+    x0 = KURDELE_X0 if varyant == "A" else M
     parts = [
         # (kare, renk, yerel noktalar)
         (1, RED, [(x0, TOP_Y), (1080, TOP_Y)]),
@@ -194,19 +194,42 @@ def _path(col, pts, pid=""):
             f'stroke-width="{LINE_W}" stroke-linejoin="miter" stroke-linecap="butt"/>')
 
 
-def kurdele_gecis():
-    """A varyanti: kurdelenin ucundan cizgiye gradyanli kisa gecis (kurdele -> marka kirmizisi)."""
+def kurdele_golge():
+    """A: cizginin kurdeleden ciktigi ilk kisma hafif golge (vektor; saga dogru solar).
+    Cizgiden ONCE cizilir."""
     if MODE["varyant"] != "A":
         return ""
-    return (f'<path id="kurdele-gecis" d="M{KURDELE_X0} {TOP_Y} L{KURDELE_X1} {TOP_Y}" fill="none" '
-            f'stroke="url(#kurdele-gradyan)" stroke-width="{LINE_W}" stroke-linecap="butt"/>')
+    x0 = KURDELE_X0
+    return (f'<g id="kurdele-golge"><path d="M{x0} {TOP_Y + 3} L{x0 + 150} {TOP_Y + 3}" fill="none" '
+            f'stroke="url(#kurdele-golge-gr)" stroke-width="11" stroke-linecap="butt"/></g>')
+
+
+def kurdele_gecis():
+    """A varyanti: kurdele -> cizgi gecisi. Cizgilerden SONRA cizilir.
+    1) Saten tonu: ilk ~60 pt'te kurdelenin golgeli kirmizisindan #F20000'a gecen ust parca
+       ve ust kenarda solan ince bir parlama (saten isigi).
+    2) On katman: kurdele ucu ve dal igneleri gorselden alfa maskeyle ayrildi
+       (gorsel_hazirla.py, IGNE_CROP); cizgi kurdelenin altindan cikar, ignelerin arkasindan gecer."""
+    if MODE["varyant"] != "A":
+        return ""
+    x0 = KURDELE_X0
+    saten = (f'<path d="M{x0} {TOP_Y} L{x0 + 64} {TOP_Y}" fill="none" stroke="url(#kurdele-saten-gr)" '
+             f'stroke-width="{LINE_W}" stroke-linecap="butt"/>'
+             f'<path d="M{x0} {TOP_Y - 2.6} L{x0 + 56} {TOP_Y - 2.6}" fill="none" '
+             f'stroke="url(#kurdele-parlama-gr)" stroke-width="1.3" stroke-linecap="butt"/>')
+    gx0, gy0, gx1, gy1 = 1560, 160, 1840, 260
+    on = (f'<image href="kapak-numune-susu-on-katman.png" x="{gx0 * IMG_S:.2f}" y="{gy0 * IMG_S:.2f}" '
+          f'width="{(gx1 - gx0) * IMG_S:.2f}" height="{(gy1 - gy0) * IMG_S:.2f}"/>')
+    return f'<g id="kurdele-gecis">{saten}</g><g id="kurdele-on-katman">{on}</g>'
 
 
 def pano_line(k):
     if MODE["panoramik"]:
         return ""  # panoramik dosyada cizgi en ustte, butun olarak cizilir
     out = "".join(_path(col, pts) for kk, col, pts in PANO if kk == k)
-    return out + (kurdele_gecis() if k == 1 else "")
+    if k == 1:
+        out = kurdele_golge() + out + kurdele_gecis()
+    return out
 
 
 def check_pano():
@@ -395,11 +418,17 @@ def main():
              f'<stop offset="0" stop-color="{DARK}" stop-opacity="0"/>'
              f'<stop offset="0.6" stop-color="{DARK}" stop-opacity="0.8"/>'
              f'<stop offset="1" stop-color="{DARK}" stop-opacity="0.9"/></linearGradient>'
-             # A: kurdele -> cizgi gecisi (kurdelenin duzeltilmis kirmizisindan marka kirmizisina)
-             f'<linearGradient id="kurdele-gradyan" gradientUnits="userSpaceOnUse" x1="{KURDELE_X0}" y1="0" '
-             f'x2="{KURDELE_X1}" y2="0"><stop offset="0" stop-color="#C80A0E" stop-opacity="0"/>'
-             f'<stop offset="0.5" stop-color="#D8060A" stop-opacity="0.9"/>'
-             f'<stop offset="1" stop-color="{RED}" stop-opacity="1"/></linearGradient>'
+             # A: kurdele -> cizgi gecisi (golge, saten tonu, parlama)
+             f'<linearGradient id="kurdele-golge-gr" gradientUnits="userSpaceOnUse" x1="{KURDELE_X0}" y1="0" '
+             f'x2="{KURDELE_X0 + 150}" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.5"/>'
+             '<stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>'
+             f'<linearGradient id="kurdele-saten-gr" gradientUnits="userSpaceOnUse" x1="{KURDELE_X0}" y1="0" '
+             f'x2="{KURDELE_X0 + 64}" y2="0"><stop offset="0" stop-color="#A3070B"/>'
+             '<stop offset="0.35" stop-color="#C9060A"/>'
+             f'<stop offset="1" stop-color="{RED}"/></linearGradient>'
+             f'<linearGradient id="kurdele-parlama-gr" gradientUnits="userSpaceOnUse" x1="{KURDELE_X0}" y1="0" '
+             f'x2="{KURDELE_X0 + 56}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/>'
+             '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
              '</defs>')
     head = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -436,9 +465,9 @@ text {{ font-kerning: normal; }}
         for k, fn in enumerate((kare1, kare2, kare3, kare4), start=1):
             groups.append(f'<g id="kare-{k}" transform="translate({1080 * (k - 1)} 0)" '
                           f'clip-path="url(#kare-kirp)">' + "".join(fn()) + "</g>")
-        line = (f'<g id="panoramik-cizgi">{kurdele_gecis()}'
+        line = (f'{kurdele_golge()}<g id="panoramik-cizgi">'
                 f'{_path(PANO_GLOBAL[0][0], PANO_GLOBAL[0][1], "cizgi-kirmizi")}'
-                f'{_path(PANO_GLOBAL[1][0], PANO_GLOBAL[1][1], "cizgi-beyaz")}</g>')
+                f'{_path(PANO_GLOBAL[1][0], PANO_GLOBAL[1][1], "cizgi-beyaz")}</g>{kurdele_gecis()}')
         pano = (head.replace("PAGEW PAGEH", "5760px 1440px")
                 + f"<!-- Varyant {varyant}. Tek parca 4320 x 1080 pt panoramik tuval. Birimler pt. Uretim: uret.sh -->\n"
                 + '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4320 1080" width="5760" height="1440">'

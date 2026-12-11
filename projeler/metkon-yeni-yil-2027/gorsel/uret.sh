@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tam uretim: HTML -> PDF/PNG -> kare PDF'leri + .ai
+# Tam uretim: HTML -> PDF/PNG -> kare PDF'leri + .ai   (tek varyant: VARYANT=A ./uret.sh)
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 otf2ttf.py

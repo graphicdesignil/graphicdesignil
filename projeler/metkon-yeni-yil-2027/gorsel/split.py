@@ -5,7 +5,10 @@ from pathlib import Path
 import pymupdf
 
 OUT = Path(__file__).resolve().parent.parent / "teslim"
-for NAME in ("metkon-yeni-yil-2027", "metkon-yeni-yil-2027-B"):
+import os
+ADLAR = {"A": ("metkon-yeni-yil-2027",), "B": ("metkon-yeni-yil-2027-B",)}.get(
+    os.environ.get("VARYANT", ""), ("metkon-yeni-yil-2027", "metkon-yeni-yil-2027-B"))
+for NAME in ADLAR:
     src = OUT / f"{NAME}.pdf"
     doc = pymupdf.open(src)
     assert doc.page_count == 4, doc.page_count
