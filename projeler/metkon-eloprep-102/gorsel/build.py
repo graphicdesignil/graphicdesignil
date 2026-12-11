@@ -290,8 +290,8 @@ def diagram(x0, y0):
     g.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="6" fill="{WHITE}" stroke="{BLACK}" stroke-width="{sw}"/>')
     g.append(t(bx + bw / 2, by + bh / 2 + CAP * 26 / 2, "0–120 V", 26, "bold", BLACK, "middle"))
     # beher
-    kx0, kx1, ky0, ky1 = x0 + 250, x0 + 520, y0 + 60, y0 + 178
-    lvl = ky0 + 24
+    kx0, kx1, ky0, ky1 = x0 + 250, x0 + 520, y0 + 50, y0 + 150
+    lvl = ky0 + 20
     r = 16
     wave = " ".join(f"Q{kx0 + 6 + (i + 0.5) * (kx1 - kx0 - 12) / 8:.1f} {lvl + (5 if i % 2 else -5):.1f} "
                     f"{kx0 + 6 + (i + 1) * (kx1 - kx0 - 12) / 8:.1f} {lvl:.1f}" for i in range(8))
@@ -305,15 +305,15 @@ def diagram(x0, y0):
     sx = kx0 + 80
     g.append(f'<path d="M{bx + bw} {by + 16} L{sx} {by + 16} L{sx} {lvl + 6}" fill="none" stroke="{RED}" '
              f'stroke-width="{sw + 1}" stroke-linejoin="round"/>')
-    g.append(f'<rect x="{sx - 20}" y="{lvl - 8}" width="40" height="62" rx="3" fill="{BLACK}"/>')
+    g.append(f'<rect x="{sx - 20}" y="{lvl - 8}" width="40" height="46" rx="3" fill="{BLACK}"/>')
     # katot (-): beherin dibinde levha, kesikli siyah kablo
-    cy_ = ky1 - 26
+    cy_ = ky1 - 22
     g.append(f'<rect x="{kx0 + 40}" y="{cy_ - 5}" width="{kx1 - kx0 - 80}" height="10" rx="2" fill="{INK}"/>')
     g.append(f'<path d="M{bx + 30} {by + bh} L{bx + 30} {cy_} L{kx0 + 40} {cy_}" fill="none" stroke="{BLACK}" '
              f'stroke-width="{sw}" stroke-dasharray="9 6"/>')
     # cozunen iyonlar (kirmizi) numuneden katoda
-    for dx, dy, rr in ((-30, 70, 4.5), (6, 82, 4), (42, 66, 5), (70, 88, 3.5), (100, 74, 4), (-6, 100, 3.5),
-                       (130, 92, 4.5)):
+    for dx, dy, rr in ((32, 30, 4.5), (52, 44, 4), (78, 34, 5), (96, 52, 3.5), (122, 40, 4), (-34, 46, 3.5),
+                       (148, 54, 4.5), (-52, 32, 4)):
         g.append(f'<circle cx="{sx + dx}" cy="{lvl + dy}" r="{rr}" fill="{RED}"/>')
     # etiketler
     g.append(t(sx + 36, by - 2, "+ Specimen (anode)", 26, "bold", BLACK))
