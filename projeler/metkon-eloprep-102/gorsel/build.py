@@ -256,8 +256,7 @@ def product(x, y_bottom, w):
     h = ph * s
     y = y_bottom - h
     # filigran yalnizca urun govdesinin arkasindan temizlenir (ust sol kosedeki bos alan haric)
-    add_box(x + w * 0.2, y, x + w, y_bottom)
-    add_box(x, y + h * 0.18, x + w, y_bottom)
+    # filigran urunun arkasinda kalir (urun opak); kutu eklenmez
     return (f'<image id="urun-dekupe" href="img/urun-dekupe.png" x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" '
             f'height="{h:.2f}" preserveAspectRatio="none"/>'), (x, y, x + w, y_bottom)
 
@@ -316,7 +315,8 @@ def diagram(x0, y0):
                        (148, 54, 4.5), (-52, 32, 4)):
         g.append(f'<circle cx="{sx + dx}" cy="{lvl + dy}" r="{rr}" fill="{RED}"/>')
     # etiketler
-    g.append(t(sx + 36, by - 2, "+ Specimen (anode)", 26, "bold", BLACK))
+    g.append(t(sx + 36, by - 2, "+", 26, "bold", RED))
+    g.append(t(sx + 36 + text_w("+ ", F_BOLD, 26), by - 2, "Specimen (anode)", 26, "bold", BLACK))
     g.append(t(bx + 44, cy_ - 14, "Cathode –", 26, "bold", BLACK))
     g.append("</g>")
     add_box(x0, y0, kx1, ky1)
@@ -365,13 +365,14 @@ def kare2():
     colw = (FRAME_R - 30 - M - 34) / 2
     b1, y = bullets(SMART, M, 214, colw)
     s.append(b1)
-    yh = y + 74
+    yh = y + 92
     s.append(t(62, yh, "Two units, one controller.", 49, "stencil", RED))
     b2, y = bullets(FLEX, M, yh + 56, colw)
     s.append(b2)
     # fotograf sirasi: genis Dual uniteler + 3 kucuk (HMI, elektrolit kabi, harici daglama)
-    ytop = y + 34
-    h = 915 - ytop
+    h = min(915 - (y + 40), 375 * MAX_UP / PX_PER_PT)
+    ytop = 915 - h
+    print("K2 metin sonu", round(y), "foto ust", round(ytop), "h", round(h))
     gap = 12
     total = FRAME_R - M
     wd = 340
@@ -433,7 +434,7 @@ def kare3():
     s = bg()
     s += title("Key specs", "Built for control and safety.")
     x0, x1 = M, FRAME_R - 24
-    rh, rg = 56, 9
+    rh, rg = 60, 10
     w_red, w_ant, g = 74, 392, 8
     y = 186
     size = 28
@@ -450,13 +451,13 @@ def kare3():
         s.append(t(xg + 20, base, v, size, "bold", BLACK))
         assert text_w(v, F_BOLD, size) < x1 - xg - 30
     add_box(x0, y, x1, y + 5 * rh + 4 * rg)
-    yn = y + 5 * rh + 4 * rg + 44
+    yn = y + 5 * rh + 4 * rg + 48
     s.append(t(62, yn, "Cooling water switches on automatically at the set temperature.", 28, "light"))
     # kapanis
     cl = wrap_dengeli("Faster, cleaner preparation for sensitive alloys.", F_STENCIL, 52, 640)
-    yc = yn + 96
+    yc = yn + 124
     s.append(text_block(cl, 62, yc, 52, 58, "stencil", RED))
-    yp = yc + 58 * (len(cl) - 1) + 40
+    yp = yc + 58 * (len(cl) - 1) + 52
     cta = "Talk to an application specialist"
     cw = text_w(cta, F_BOLD, 30)
     ph_ = 60
